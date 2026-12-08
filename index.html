@@ -1,0 +1,1966 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 지금 올려도 될까요? v0.0.5 (2026-12-08) — 버전을 올릴 때는 스크립트의 CHANGELOG 맨 앞에 항목을 더하고 <title> 도 같이 바꾼다(헤더·도움말의 .ver 글자는 CHANGELOG 맨 앞 버전으로 채워진다) -->
+<!-- 이 파일은 데이터를 담지 않는다. 여는 사람의 GitHub 토큰으로 api.github.com 에서만 읽고, 다른 곳으로는 아무것도 보내지 않는다. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>지금 올려도 될까요? v0.0.5</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%23fff%22%20stroke%3D%22%2314171f%22%20stroke-width%3D%222%22%2F%3E%3Cg%20fill%3D%22%2314171f%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%224%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2210%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2216%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2222%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2225%22%20r%3D%225.5%22%20fill%3D%22%231d4ed8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
+<style>
+/* VOICE 업무용이지만 경주 중계판 · IDEA CI 하나가 차 한 대, 결승선이 머지 · PICTURE 경주로 · COLOUR 흰 바탕, 아스팔트 회색 차선, 파랑 내 차, 주황 위험, 빨강 완파 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1115);--panel:light-dark(#f4f5f7,#171a21);--ink:light-dark(#14171f,#e8eaf0);--muted:light-dark(#5d6575,#9aa3b5);--line:light-dark(#e2e5ea,#2a2f3a);
+  --road:light-dark(#3a3f4a,#22262e);--road2:light-dark(#4a505c,#2c313b);--paint:light-dark(#f2f2f2,#9aa0aa);
+  --blue:light-dark(#1d4ed8,#7aa7ff);--blue-soft:light-dark(#dbe6ff,#1b2a4d);--red:light-dark(#d62a20,#ff6b61);--red-soft:light-dark(#fde8e6,#3a1714);
+  --orange:light-dark(#e2620c,#ffa05c);--orange-soft:light-dark(#ffedd9,#3a2210);--yellow:light-dark(#b07d00,#f3c64b);--yellow-soft:light-dark(#fdf4d6,#332a0e);
+  --green:light-dark(#0f7a43,#55d58f);--green-soft:light-dark(#e2f6ea,#10291b);--grey:light-dark(#8a909c,#6b7280);
+  --t-blue:light-dark(#3182f6,#4c9bff);--t-blue-h:light-dark(#1b64da,#6aadff);--t-weak:light-dark(#e8f3ff,#1d2b44);--t-weak-h:light-dark(#cfe4ff,#24375a);
+  --t-fill:light-dark(#f2f4f6,#262a33);--t-fill-h:light-dark(#e5e8eb,#323744);--t-ink2:light-dark(#4e5968,#c9cfda)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:12px}
+h1{font-size:20px;letter-spacing:-.02em;margin:0;flex:1 1 auto}
+h2{font-size:15px;margin:22px 0 8px}
+.muted{color:var(--muted)}.small{font-size:13px}
+input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+input[type=checkbox]{accent-color:var(--t-blue)}
+/* 단추: 토스처럼 테두리 없이 면 색으로 나눈다 — 회색 면(기본) · 파란 면(primary) · 연한 파랑(.weak).
+   마우스를 올리면 면이 한 단계 진해지고, 누르면 살짝 작아진다. 기본 규칙은 :where 로 우선순위를 0 으로 둬서 판정·탭·구간 단추의 선택 표시가 그대로 이긴다. */
+:where(button){font:inherit;font-weight:600;color:var(--t-ink2);background:var(--t-fill);border:1px solid transparent;border-radius:10px;padding:7px 14px;cursor:pointer;
+  transition:background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .1s ease}
+:where(button:hover:not(:disabled)){background:var(--t-fill-h)}
+:where(button:active:not(:disabled)){transform:scale(.97)}
+:where(button:focus-visible){outline:2px solid var(--t-blue);outline-offset:2px}
+:where(button:disabled){opacity:.38;cursor:default}
+button.primary{background:var(--t-blue);border-color:transparent;color:#fff}
+button.primary:hover:not(:disabled){background:var(--t-blue-h)}
+button.weak{background:var(--t-weak);color:var(--t-blue-h)}
+button.weak:hover:not(:disabled){background:var(--t-weak-h)}
+.mine button:active{transform:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--panel);color:var(--muted);white-space:nowrap}
+.t-red{background:var(--red-soft);color:var(--red)}.t-orange{background:var(--orange-soft);color:var(--orange)}.t-yellow{background:var(--yellow-soft);color:var(--yellow)}.t-green{background:var(--green-soft);color:var(--green)}.t-blue{background:var(--blue-soft);color:var(--blue)}
+/* 로그인 */
+#gate{max-width:560px;margin:48px auto;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+#gate h2{font-size:18px;margin:0 0 8px}
+#gate code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+.formrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.formrow input{flex:1 1 260px}
+/* 상태별 현황 */
+.board{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.stat{border:1px solid var(--line);border-radius:99px;padding:3px 12px;display:flex;gap:6px;align-items:baseline}
+.stat b{font-size:16px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.s-run b{color:var(--blue)}.s-wait b{color:var(--green)}.s-crash b{color:var(--red)}.s-fail b{color:var(--grey)}.s-risk b{color:var(--orange)}
+/* 경주로 */
+.track{margin-top:12px;border-radius:12px;background:var(--road);position:relative;padding:5px;display:grid;gap:5px}
+.lane{display:grid;grid-template-columns:120px 1fr 112px;align-items:center;min-height:40px;border-radius:8px;overflow:hidden;background:var(--road2);cursor:pointer;transition:opacity .2s}
+.lane .who{padding:3px 10px;color:#fff;font-size:12px;line-height:1.25}
+.lane .who b{font-size:13px}
+.lane .who .au{display:block;color:#c9ced8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.road{position:relative;height:40px}
+.finish{position:relative;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;color:#fff;padding-left:18px;line-height:1.15;white-space:nowrap;overflow:visible}
+.finish::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/10px 10px}
+.finish small{font-size:12px;color:#d3d8e0}
+.finish b{font-size:15px;font-variant-numeric:tabular-nums}
+.lane.ls-done{background:repeating-linear-gradient(135deg,var(--road2) 0 10px,color-mix(in srgb,var(--road2) 80%,#a78bfa) 10px 20px)}
+.lane.ls-done .car{opacity:.45}
+.lane .donetxt{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:#e4dcff;background:rgba(20,16,40,.55);border-radius:99px;padding:2px 9px;white-space:nowrap}
+.finish .st-doom{color:#ffb4a8}
+.lane.doom .warn{right:36px}
+.lane .barrier{position:absolute;right:10px;top:50%;width:15px;height:32px;transform:translateY(-50%);z-index:1;animation:warnGlow 1.1s ease-in-out infinite}
+.lane .barrier::before{content:"";position:absolute;inset:-12px -16px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,70,40,.45),rgba(255,70,40,0));animation:warnHalo 1.1s ease-in-out infinite;z-index:-1}
+.lane .barrier::after{content:"";position:absolute;left:50%;width:7px;height:7px;margin-left:-3.5px;top:-2px;border-radius:50%;background:#ffcf6b;box-shadow:0 34px 0 #ffcf6b;filter:blur(.5px);animation:warnLamp 1.1s steps(2,jump-none) infinite}
+@keyframes warnGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,90,50,.5))}50%{filter:drop-shadow(0 0 7px rgba(255,90,50,.95))}}
+@keyframes warnHalo{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes warnLamp{0%{opacity:.15}100%{opacity:1}}
+.lane .barrier svg{width:100%;height:100%;display:block}
+.mine .ms-run.doom{background:var(--red-soft);color:var(--red)}
+.finish .st-done{color:#cbbcff}
+.finish .st-fail{color:#c9ced8}.finish .st-crash{color:#ff8a80}
+.car{position:absolute;top:8px;width:48px;height:24px;transform:translateX(-100%);transition:left 1.2s ease}
+.car svg{width:100%;height:100%;overflow:visible}
+.car .label{position:absolute;left:100%;top:50%;transform:translate(4px,-50%);font-size:11px;font-weight:700;white-space:nowrap;padding:0 6px;border-radius:99px;background:#fff;color:#111}
+.car .speed{display:none}
+.car.lab-l .label{left:auto;right:100%;transform:translate(-16px,-50%)}
+.car.run .speed{display:inline;animation:dash .35s linear infinite}
+.car.run svg{animation:bob .5s ease-in-out infinite alternate}
+.car.crash svg{filter:saturate(.6)}
+.car.crash .smoke{animation:smoke 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.car.fail svg{filter:saturate(.4)}
+.car.fail .smoke{animation:smoke 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{to{transform:translateY(-1px)}}
+@keyframes dash{from{transform:translateX(4px);opacity:.2}to{transform:translateX(-6px);opacity:.7}}
+@keyframes smoke{0%{opacity:.8;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-18px) scale(1.4)}}
+.demobar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px;padding:8px 12px;border:1px dashed var(--orange);border-radius:10px;background:var(--orange-soft)}
+.demobar button{padding:4px 10px;font-size:13px}
+.demobar button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+/* 상태가 바뀌는 순간의 효과 */
+#fxlayer{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+.track.quake{animation:quake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes quake{10%,90%{transform:translate(-1px,0)}20%,80%{transform:translate(3px,-1px)}30%,50%,70%{transform:translate(-6px,2px)}40%,60%{transform:translate(6px,-2px)}}
+.fw{position:absolute;width:0;height:0;pointer-events:none;z-index:3}
+.fw i{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c);animation:fw 1.2s cubic-bezier(.2,.7,.3,1) var(--d) 3 both}
+@keyframes fw{0%{transform:rotate(var(--a)) translateX(0) scale(1.4);opacity:1}75%{opacity:1}100%{transform:rotate(var(--a)) translateX(var(--r)) translateY(6px) scale(.6);opacity:0}}
+#toast{position:relative;z-index:4;height:0;overflow:visible}
+#toast div{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:var(--green);color:#fff;font-weight:700;padding:6px 16px;border-radius:99px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25);animation:toast .5s ease-out}
+@keyframes toast{from{transform:translate(-50%,-10px);opacity:0}}
+.blast{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;pointer-events:none;z-index:2;
+  background:radial-gradient(circle,#fff 0 12%,#ffe08a 18%,#ff8a1f 34%,rgba(214,42,32,.85) 50%,transparent 66%);animation:blast .9s ease-out 4}
+.blast::before{content:"";position:absolute;inset:-18px;border-radius:50%;
+  background:repeating-conic-gradient(from 10deg,#ffd23f 0 6deg,transparent 6deg 30deg);-webkit-mask:radial-gradient(circle,transparent 30%,#000 32% 60%,transparent 62%);mask:radial-gradient(circle,transparent 30%,#000 32% 60%,transparent 62%);animation:blast .9s ease-out 4}
+.blast::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid #ff8a1f;animation:ring .9s ease-out 4}
+@keyframes blast{0%{transform:scale(.2);opacity:1}60%{opacity:1}100%{transform:scale(1.25);opacity:0}}
+@keyframes ring{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.1);opacity:0}}
+.lane.fx-boom{animation:laneBoom .45s steps(2,jump-none) .5s 7}
+@keyframes laneBoom{0%{background:var(--road2)}100%{background:color-mix(in srgb,var(--red) 55%,var(--road2))}}
+.lane.fx-boom .car svg{animation:shake .12s linear .2s 8}
+@keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,-1px)}100%{transform:translate(0,0)}}
+.lane.fx-pass{animation:lanePass .7s ease-in-out 4 alternate}
+@keyframes lanePass{from{background:var(--road2)}to{background:color-mix(in srgb,var(--green) 45%,var(--road2))}}
+.lane .warn{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+/* 선택 */
+.track.focus .lane{opacity:.35}
+.track.focus .lane.sel,.track.focus .lane.rival{opacity:1}
+.lane.sel{box-shadow:inset 0 0 0 3px var(--blue);background:color-mix(in srgb,var(--blue) 22%,var(--road))!important}
+.lane.sel{min-height:58px}
+.lane.sel .who::before{content:"선택 중";display:block;width:fit-content;font-size:11px;font-weight:700;background:var(--blue);color:#fff;border-radius:99px;padding:0 7px;margin-bottom:2px}
+.lane.rival{box-shadow:inset 0 0 0 3px var(--orange)}
+.lane.rival.crashy{box-shadow:inset 0 0 0 3px var(--red)}
+.nowrace{padding:22px;color:#c9ced8;text-align:center}
+.flags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:13px}
+/* 맞대결 */
+#duel{margin-top:10px}
+.duel{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:10px 14px;display:grid;gap:6px}
+.duel .vs{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.duel .files{font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--muted);overflow-wrap:anywhere}
+/* 내 PR */
+.pick{display:flex;gap:8px;align-items:center;margin-top:22px}
+.pick input{width:160px;font-size:15px}
+.mine{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:10px}
+.mine button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 14px;background:none}
+.mine button:first-child{border-top:0}
+.mine button:hover{background:var(--panel)}
+.mine button b{min-width:56px;font-variant-numeric:tabular-nums}
+.mine button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mine button.sel{background:var(--blue-soft);box-shadow:inset 4px 0 var(--blue);font-weight:600}
+.mine button.sel::after{content:"선택 중";margin-left:auto;font-size:12px;color:var(--blue);white-space:nowrap}
+.empty{padding:14px;color:var(--muted)}
+.err{color:var(--red);white-space:pre-wrap}
+@media(max-width:640px){.lane{grid-template-columns:84px 1fr 80px}.finish small{display:none}.car .label{display:none}}
+/* ── 디자인 다듬기 ── */
+.others-h{margin-top:26px}
+.others-h h2 span{font-weight:500;margin-left:4px}
+.mine .stall .ttl .au{font-style:normal;color:#9aa3b5;font-size:12px;margin-left:6px}
+.mine .more{display:block;width:auto;margin:10px auto 0;font-size:13px;font-weight:600;padding:5px 16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;text-align:center}
+.mine .more:hover{border-color:var(--muted);background:var(--panel)}
+#notifyBtn{display:inline-flex;align-items:center;justify-content:center;padding:6px 8px;position:relative}
+#notifyBtn svg{width:18px;height:18px}
+/* 글은 화면 읽기 프로그램용으로만 남긴다. 상태는 마우스를 올리면 나오는 설명과 색으로 보인다 */
+#notifyLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#notifyBtn.on{color:var(--blue);border-color:var(--blue-soft);background:var(--blue-soft)}
+#alerts{position:fixed;top:66px;right:20px;z-index:45;display:grid;gap:8px;width:min(360px,calc(100vw - 32px))}
+.alert{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);animation:alertIn .35s ease-out}
+@keyframes alertIn{from{transform:translateX(16px);opacity:0}}
+.alert b{display:block;font-size:14px}
+.alert p{margin:4px 0 8px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.alert-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.alert-act a{font-size:13px;font-weight:600;padding:3px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.alert-act a:first-child{background:var(--red);border-color:var(--red);color:#fff}
+.alert-act a:hover{text-decoration:none;border-color:var(--muted)}
+.alert-act button{margin-left:auto;font-size:13px;padding:3px 10px;background:none;border:0;color:var(--muted)}
+/* 내 PR 차고지: 위에서 본 주차장 */
+.mine{border:0;background:none;overflow:visible}
+.garage{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));padding:20px 0 6px;border-radius:14px;
+  background:radial-gradient(ellipse at 30% 0%,rgba(255,255,255,.06),transparent 60%),linear-gradient(#353a43,#2b2f37);box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 28px rgba(15,17,21,.18);overflow:hidden}
+.garage::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(135deg,#f2c230 0 11px,#23262c 11px 22px)}
+.mine .stall{position:relative;display:grid;justify-items:center;align-content:start;gap:7px;min-height:196px;padding:12px 12px 14px;border:0;border-left:2px solid rgba(255,255,255,.55);border-radius:0;background:none;color:#fff;text-align:center;font:inherit;width:auto}
+.mine .stall:first-child{border-left-color:transparent}
+.mine .stall::before{content:"";position:absolute;top:4px;left:32%;right:32%;height:5px;border-radius:3px;background:#f2c230;opacity:.85}
+.mine .stall:hover{background:rgba(255,255,255,.05)}
+.mine .stall span{white-space:normal;overflow:visible}
+.mine .stall .pcar{width:40px;height:80px;display:grid;place-items:center;margin-top:6px}
+.mine .stall .pcar svg{width:80px;height:40px;transform:rotate(-90deg);overflow:visible;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.mine .stall .plate{font:700 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.04em;background:#f3f3ee;color:#111;border:1.5px solid #111;border-radius:4px;padding:0 8px;box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.mine .stall .ttl{font-size:12.5px;line-height:1.4;color:#d9dde5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.mine .stall .ms{margin:0}
+.mine .stall.sel{background:radial-gradient(ellipse at 50% 38%,rgba(122,167,255,.38),transparent 72%);box-shadow:inset 0 -3px 0 #7aa7ff;font-weight:inherit}
+.mine .stall.sel::after{content:"선택 중";position:absolute;top:14px;right:8px;margin:0;font-size:11px;font-weight:700;color:#fff;background:#3b6fe0;border-radius:99px;padding:0 7px}
+.mine .stall.empty{cursor:default}
+.mine .stall.empty .P{margin-top:34px;width:44px;height:44px;border:2px solid rgba(255,255,255,.18);border-radius:8px;display:grid;place-items:center;font:800 24px/1 system-ui;color:rgba(255,255,255,.18)}
+.garage-msg{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;color:#c9ced8}
+/* 가로 주차 줄 */
+.garage{display:block;padding:0 0 0 10px}
+.garage::before{left:0;right:auto;top:0;bottom:0;width:7px;height:auto;background:repeating-linear-gradient(45deg,#f2c230 0 9px,#23262c 9px 18px)}
+.mine .stall{display:grid;grid-template-columns:70px auto minmax(0,1fr) auto;align-items:center;align-content:center;justify-items:start;gap:12px;min-height:50px;width:100%;padding:6px 16px 6px 12px;border-left:0;border-top:2px solid rgba(255,255,255,.4)}
+.mine .stall:first-child{border-top-color:transparent}
+.mine .stall::before{top:22%;bottom:22%;left:6px;right:auto;width:4px;height:auto}
+.mine .stall .pcar{width:58px;height:29px;margin:0;justify-self:center;align-self:center}
+.mine .stall .pcar svg{width:58px;height:29px;transform:rotate(180deg)}
+/* 초안: 정비 중인 차 */
+.mine .stall .pcar.service{position:relative;border-radius:6px;background:repeating-linear-gradient(45deg,rgba(242,194,48,.22) 0 5px,transparent 5px 10px)}
+.mine .stall .pcar.service>svg:first-child{color:#aab2c0!important}
+.mine .ms.ms-park{white-space:nowrap}
+.mine .stall .ttl{-webkit-line-clamp:1;min-height:0;text-align:left;font-size:13.5px}
+.mine .stall.sel{background:linear-gradient(90deg,rgba(122,167,255,.32),rgba(122,167,255,.08) 70%,transparent);box-shadow:inset 3px 0 0 #7aa7ff}
+.mine .stall.sel::after{position:static;order:5;grid-column:auto}
+.mine .stall.sel{grid-template-columns:70px auto minmax(0,1fr) auto auto}
+.mine .stall.empty{display:flex;justify-content:center;align-items:center;gap:10px}
+.mine .stall.empty::before{display:none}
+.mine .stall.empty .P{margin:0!important}
+.mine .stall.empty .ttl{text-align:center}
+.mine .stall.empty .P{margin:0 0 0 14px;width:28px;height:28px;font-size:15px;border-radius:6px}
+.mine .stall.empty .ttl{color:#9aa3b5}
+/* 다른 PR 줄: 제목은 한 줄로 줄이고(…) 작성자는 상태 앞 오른쪽에 붙여 늘 보인다 */
+.mine .stall .ttl{justify-self:stretch;word-break:break-all}
+.mine .stall.wa{grid-template-columns:70px auto minmax(0,1fr) auto auto}
+.mine .stall.wa.sel{grid-template-columns:70px auto minmax(0,1fr) auto auto auto}
+.mine .stall .au{justify-self:end;white-space:nowrap;font-size:12px;color:#9aa3b5;max-width:14em;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){.mine .stall{grid-template-columns:62px minmax(0,1fr) auto}.mine .stall .plate{display:none}}
+/* 다른 탭을 보는 동안은 모든 움직임을 멈춘다 */
+body.bg *,body.bg *::before,body.bg *::after{animation-play-state:paused!important}
+/* 설정 사이드바 */
+#settingsBtn{position:fixed;right:0;top:calc(var(--hh,57px) + 14px);z-index:57;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;background:var(--bg);color:var(--ink);font-size:12px;font-weight:600;box-shadow:-4px 4px 14px rgba(0,0,0,.1);transition:right .22s ease,color .15s}
+#settingsBtn[hidden]{display:none}
+#settingsBtn span{writing-mode:vertical-rl;letter-spacing:.1em}
+#settingsBtn svg{width:16px;height:16px;transition:transform .22s ease}
+#settingsBtn:hover{color:var(--blue)}
+#settingsBtn[aria-expanded="true"]{right:min(320px,100vw);color:var(--blue)}
+#settingsBtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+#sideMask{position:fixed;inset:var(--hh,57px) 0 0 0;z-index:55;background:rgba(15,17,21,.28)}
+#side{position:fixed;top:var(--hh,57px);right:0;bottom:0;z-index:56;width:min(320px,100vw);background:var(--bg);border-left:1px solid var(--line);box-shadow:-12px 0 32px rgba(0,0,0,.16);padding:16px 18px;overflow-y:auto;transform:translateX(105%);transition:transform .22s ease;visibility:hidden}
+#side.open{transform:none;visibility:visible}
+.side-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.side-h b{font-size:17px}
+.side-h button{width:32px;height:32px;padding:0;font-size:20px;line-height:1;border-radius:8px}
+.side-sec h3{margin:0 0 4px;font-size:14px}
+.side-sec p{margin:0 0 12px}
+.rides{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rides [data-ride]{cursor:pointer;display:grid;justify-items:center;gap:6px;padding:10px 8px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);font:inherit;font-size:13px;color:var(--ink)}
+.rides [data-ride]:hover{border-color:var(--muted)}
+.rides [data-ride][aria-checked="true"]{border-color:var(--blue);background:var(--blue-soft)}
+.rides [data-ride][aria-checked="true"] b{color:var(--blue)}
+.rides .prev{display:grid;place-items:center;width:100%;height:54px;border-radius:8px;background:linear-gradient(#454b57,#3b404b)}
+.rides .prev svg{width:80px;height:40px;overflow:visible}
+.rides .speed{display:none}
+.ride-img{display:block;width:100%;height:100%;object-fit:contain}
+.ride-img.flip{scale:-1 1}
+.car .ride-img{scale:1.4;transform-origin:50% 100%}
+.car .ride-img.flip{scale:-1.4 1.4}
+.ride-img.wreck{filter:grayscale(1) brightness(.75);rotate:200deg}
+.car .ride-img.wreck{transform-origin:50% 50%}
+.car.run .ride-img{animation:bob .5s ease-in-out infinite alternate}
+.mine .stall .pcar .ride-img{width:58px;height:29px}
+.rides .prev .ride-img{width:80px;height:40px}
+body.ride-custom .mine .stall .pcar svg{transform:none}
+.ride-img-ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;font-size:13px}
+.ride-img-ctl label{display:inline-flex;align-items:center;gap:5px}
+.ride-img-ctl label[hidden],.ride-img-ctl button[hidden]{display:none}
+.upbtn{cursor:pointer;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600}
+.upbtn:hover{border-color:var(--muted)}
+.ride-img-ctl button{font-size:13px;padding:5px 10px}
+#rideImgMsg{margin-top:8px}
+/* 보기 탭: 스크롤바가 생겼다 없어져도 폭이 그대로, 내용이 짧아도 아래 칸이 줄지 않게 */
+html{scrollbar-gutter:stable}
+.live{min-height:calc(100vh - 60px)}
+.ride-img-ctl[hidden]{display:none}
+.rname{max-width:100%;padding:1px 6px;border-radius:5px;outline:none;cursor:text;white-space:nowrap;overflow:hidden}
+.rname:hover{background:var(--bg)}
+.rname:focus{background:var(--bg);box-shadow:0 0 0 1.5px var(--blue)}
+body:not(.ride-race) .mine .stall .pcar svg{transform:none}
+.mine .stall .pcar .speed{display:none}
+.car .legA,.car .legB,.car .armA,.car .armB{transform-box:view-box}
+.car.run .wheel,.car.loader .wheel{animation:wheelspin .45s linear infinite;transform-box:fill-box;transform-origin:center}
+.car.run .legA,.car.loader .legA{animation:swingA .3s ease-in-out infinite alternate}
+.car.run .legB,.car.loader .legB{animation:swingB .3s ease-in-out infinite alternate}
+.car.run .armA,.car.loader .armA{animation:swingB .3s ease-in-out infinite alternate;transform-origin:43px 10px}
+.car.run .armB,.car.loader .armB{animation:swingA .3s ease-in-out infinite alternate;transform-origin:43px 10px}
+@keyframes wheelspin{to{transform:rotate(360deg)}}
+@keyframes swingA{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes swingB{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+/* 불러오는 중 */
+body.loading header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:28%;background:var(--blue);border-radius:2px;animation:loadbar 1.1s ease-in-out infinite}
+@keyframes loadbar{0%{left:-28%}100%{left:100%}}
+.primary .spin{border-color:#ffffff55;border-top-color:#fff}
+.spin{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.skel{display:block;border-radius:5px;background:linear-gradient(90deg,var(--panel) 25%,var(--line) 50%,var(--panel) 75%) 0 0/200% 100%;animation:shimmer 1.3s linear infinite}
+.skel.dark{background-image:linear-gradient(90deg,rgba(255,255,255,.08) 25%,rgba(255,255,255,.2) 50%,rgba(255,255,255,.08) 75%)}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.skel-lane{cursor:default}
+.car.loader{left:0;animation:drive 2.2s linear infinite}
+.car.loader svg{animation:bob .5s ease-in-out infinite alternate}
+@keyframes drive{from{left:0}to{left:calc(100% + 48px)}}
+.loadmsg{text-align:center;color:#c9ced8;font-size:12px;padding:4px 0 2px}
+.skel-row{display:flex;gap:14px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
+.skel-row:first-child{border-top:0}
+.lane .who .go{display:inline-grid;place-items:center;width:20px;height:20px;margin-left:6px;border-radius:6px;font-size:12px;color:#fff;background:rgba(255,255,255,.12);vertical-align:1px;text-decoration:none}
+.lane .who .go:hover{background:rgba(255,255,255,.3);text-decoration:none}
+.duel .openpr{margin-left:auto;font-size:13px;font-weight:600;padding:3px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);white-space:nowrap}
+.duel .openpr:hover{border-color:var(--muted);text-decoration:none}
+body{background:light-dark(#f6f7f9,#0f1115)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+header .wrap{padding-block:10px}
+h1{display:flex;align-items:center;gap:10px;font-size:19px}
+h1::before{content:"";width:22px;height:22px;border-radius:5px;flex:none;background:repeating-conic-gradient(var(--ink) 0 25%,var(--bg) 0 50%) 0 0/11px 11px;box-shadow:0 0 0 1.5px var(--ink)}
+#updated{font-size:12px;font-variant-numeric:tabular-nums}
+header button{background:transparent;border-color:transparent;font-size:14px}
+header button:hover{background:var(--panel);border-color:var(--line)}
+#helpBtn{position:fixed;right:20px;bottom:20px;z-index:40;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;font-weight:700;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.08),0 8px 20px rgba(0,0,0,.12)}
+#helpBtn:hover{border-color:var(--muted);transform:translateY(-1px)}
+.helpmode #helpBtn{background:var(--ink);border-color:var(--ink);color:var(--bg);font-size:22px}
+#topBtn{position:fixed;right:74px;bottom:20px;z-index:40;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.08),0 8px 20px rgba(0,0,0,.12)}
+#topBtn:hover{border-color:var(--muted);transform:translateY(-1px)}#topBtn[hidden]{display:none}
+#gate{background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06)}
+/* 상태별 숫자 한 줄 */
+.board{gap:0;margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stat{flex:1 1 0;border:0;border-left:1px solid var(--line);border-radius:0;padding:10px 14px;flex-direction:column;gap:0;align-items:flex-start}
+.stat:first-child{border-left:0}
+.stat b{font-size:22px;line-height:1.1}
+.stat span{font-size:12px;white-space:nowrap}
+.stat:has(b:is([data-z])){opacity:.45}
+/* 경주로 */
+.track{margin-top:12px;padding:6px;gap:6px;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 28px rgba(15,17,21,.18)}
+.lane{border-radius:9px;min-height:44px}
+.road{height:44px;background:linear-gradient(90deg,rgba(255,255,255,.18) 50%,transparent 0) 0 50%/22px 2px repeat-x}
+.car{top:10px}
+.lane .who{border-right:1px solid rgba(255,255,255,.08);height:100%;display:flex;flex-direction:column;justify-content:center}
+.lane .who b,.lane .who b a{color:#fff}
+.finish b{color:#fff}
+.lane.ls-run .finish b{color:#cfe0ff}
+.lane.ls-wait .finish b{color:#8ff0b6}
+.lane.sel{min-height:60px}
+.lane.sel .road{height:60px}
+.lane.sel .car{top:18px}
+.flags{margin-top:10px;font-size:12px}
+.flags .tag{background:var(--bg);border:1px solid var(--line);font-weight:600}
+/* 맞대결 */
+.duel{background:var(--bg);border-color:var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+/* 내 PR */
+.pick{margin-top:28px}
+.pick h2{margin:0;flex:1;font-size:15px}
+.pick input{width:150px;font-size:14px;background:var(--bg)}
+.mine{background:var(--bg);border-radius:12px}
+.mine button{padding:11px 16px;gap:12px}
+.mine button b{min-width:0;font:600 13px/1.4 ui-monospace,Consolas,monospace;color:var(--muted)}
+.mine button.sel b{color:var(--blue)}
+.mine .ms{margin-left:auto;flex:none;font-style:normal;font-size:12px;font-weight:600;padding:1px 9px;border-radius:99px;background:var(--panel);color:var(--muted);white-space:nowrap}
+.mine .ms-run{background:var(--blue-soft);color:var(--blue)}.mine .ms-wait{background:var(--green-soft);color:var(--green)}
+.mine .ms-crash{background:var(--red-soft);color:var(--red)}.mine .ms-fail{background:var(--panel);color:var(--muted)}
+.mine button.sel::after{margin-left:0}
+/* 도움말 화면 */
+.helpmode .layout,.helpmode #app{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start;max-width:1320px}
+.helpmode header .wrap{max-width:1320px}
+.demobar{position:sticky;top:64px;display:flex;flex-direction:column;align-items:stretch;gap:2px;margin-top:16px;padding:0;border:0;background:none}
+.demobar .help-h{padding:2px 4px 12px}
+.demobar .help-h b{display:block;font-size:16px}
+.demobar .help-h span{font-size:12px;color:var(--muted)}
+.demobar button[data-demo]{display:grid;grid-template-columns:22px 1fr;column-gap:8px;text-align:left;border:0;background:none;padding:8px 10px;border-radius:9px;font-size:14px}
+.demobar button[data-demo]:hover{background:var(--panel)}
+.demobar button[data-demo] i{font-style:normal;font-size:12px;font-weight:700;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--muted)}
+.demobar button[data-demo] b{font-weight:500;align-self:center}
+.demobar button[data-demo] .d{display:none;grid-column:2;font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:4px}
+.demobar button.on{background:var(--bg)!important;border:0;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 2px 8px rgba(0,0,0,.06)}
+.demobar button.on i{background:var(--ink);color:var(--bg)}
+.demobar button.on b{font-weight:700}
+.demobar button.on .d{display:block}
+.demobar .help-k{font-size:12px;color:var(--muted);margin:12px 4px 0;line-height:1.5}
+.demobar .help-close{margin-top:10px;align-self:flex-start}
+.helpmode .live{position:relative}
+@media(max-width:860px){.helpmode #app{grid-template-columns:1fr;gap:8px}.demobar{position:static}}
+@media(max-width:640px){.board{flex-wrap:wrap}.stat{flex-basis:33%;border-top:1px solid var(--line)}}
+/* ── GitHub(Primer) 모양: 색·글꼴·단추·입력칸·탭·상자·목록. 경주로(.track·.lane·.car)는 그대로 둔다 ── */
+:root{
+  --bg:light-dark(#ffffff,#0d1117);--panel:light-dark(#f6f8fa,#151b23);--ink:light-dark(#1f2328,#f0f6fc);--muted:light-dark(#59636e,#9198a1);--line:light-dark(#d1d9e0,#3d444d);
+  --blue:light-dark(#0969da,#4493f8);--blue-soft:light-dark(#ddf4ff,#121d2f);--red:light-dark(#d1242f,#f85149);--red-soft:light-dark(#ffebe9,#25171c);
+  --orange:light-dark(#bc4c00,#db6d28);--orange-soft:light-dark(#fff1e5,#2a1c13);--yellow:light-dark(#9a6700,#d29922);--yellow-soft:light-dark(#fff8c5,#272115);
+  --green:light-dark(#1a7f37,#3fb950);--green-soft:light-dark(#dafbe1,#12261e);--purple:light-dark(#8250df,#ab7df8);
+  --t-blue:light-dark(#0969da,#4493f8);--t-blue-h:light-dark(#0860c4,#539bf5);--t-weak:light-dark(#ddf4ff,#121d2f);--t-weak-h:light-dark(#c8ebff,#16263f);
+  --t-fill:light-dark(#f6f8fa,#212830);--t-fill-h:light-dark(#eff2f5,#262c36);--t-ink2:light-dark(#25292e,#f0f6fc);
+  --b-border:light-dark(#d1d9e0,#3d444d);--b-prim:light-dark(#1f883d,#238636);--b-prim-h:light-dark(#1c8139,#29903b);--hl:#fd8c73}
+body{background:var(--bg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Apple SD Gothic Neo","Malgun Gothic",Helvetica,Arial,sans-serif}
+header{background:var(--panel);border-bottom-color:var(--line);backdrop-filter:none}
+h1{font-size:16px;font-weight:600}
+h2{font-size:16px;font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
+/* 단추: 회색 면 + 얇은 테두리 + 6px 모서리. 주요 단추는 초록 */
+:where(button){font-weight:500;font-size:14px;line-height:20px;color:var(--ink);background:var(--t-fill);border:1px solid var(--b-border);border-radius:6px;padding:5px 16px}
+:where(button:hover:not(:disabled)){background:var(--t-fill-h)}
+:where(button:active:not(:disabled)){transform:none;background:light-dark(#e6eaef,#2a313c)}
+:where(button:focus-visible),:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+:where(button:disabled){opacity:.5}
+button.primary{background:var(--b-prim);border-color:light-dark(rgba(31,35,40,.15),rgba(240,246,252,.1));color:#fff;box-shadow:0 1px 0 rgba(31,35,40,.1)}
+button.primary:hover:not(:disabled){background:var(--b-prim-h)}
+button.weak{background:var(--t-fill);color:var(--ink);border-color:var(--b-border)}
+button.weak:hover:not(:disabled){background:var(--t-fill-h)}
+/* 입력칸 */
+input{border-radius:6px;border-color:var(--b-border);padding:5px 12px;line-height:20px;background:var(--bg)}
+input:focus-visible{outline:none;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+input[type=checkbox]{accent-color:var(--blue)}
+/* 꼬리표: 테두리만 있는 둥근 표시 */
+.tag,.mine .ms{font-weight:500;font-size:12px;line-height:18px;padding:0 7px;border:1px solid var(--line);border-radius:2em;background:transparent;color:var(--muted)}
+.t-red,.mine .ms-crash,.mine .ms-run.doom{background:transparent;border-color:var(--red);color:var(--red)}
+.t-orange{background:transparent;border-color:var(--orange);color:var(--orange)}
+.t-yellow{background:transparent;border-color:var(--yellow);color:var(--yellow)}
+.t-green,.mine .ms-wait{background:transparent;border-color:var(--green);color:var(--green)}
+.t-blue,.mine .ms-run{background:transparent;border-color:var(--blue);color:var(--blue)}
+.mine .ms-fail{background:transparent;border-color:var(--line);color:var(--muted)}
+/* 상자: 흰 바탕 + 회색 테두리 + 6px 모서리, 머리줄은 연회색 */
+#gate,.board,.duel,.alert{border-radius:6px}
+#gate{box-shadow:none;border-color:var(--line)}
+.board{border-color:var(--line)}
+.stat b{font-size:20px;font-weight:600}
+/* 도움말 목록 */
+.demobar button[data-demo]{border-radius:6px}
+.demobar button.on{box-shadow:0 0 0 1px var(--line)}
+/* 내 PR · 다른 PR: 어두운 주차장 대신 GitHub PR 목록처럼 흰 상자 안의 줄 */
+.pick h2,.others-h h2{font-size:16px;font-weight:600}
+.garage{background:var(--bg);border:1px solid var(--line);border-radius:6px;box-shadow:none;padding:0;overflow:hidden}
+.garage::before{display:none}
+.mine .stall{border-top:1px solid var(--line);color:var(--ink);min-height:48px;padding:8px 16px}
+.mine .stall:first-child{border-top-color:transparent}
+.mine .stall::before{display:none}
+.mine .stall:hover{background:var(--panel)}
+/* 차 그림: 뒤 칸 없이 흰 목록 위에 바로 두고, 얇은 윤곽선으로 흰 차·회색 차도 보이게 한다 */
+.mine .stall .pcar{width:58px;height:30px;background:none}
+.mine .stall .pcar>svg,.mine .stall .pcar>.ride-img{filter:drop-shadow(0 0 .6px light-dark(rgba(31,35,40,.9),rgba(240,246,252,.7))) drop-shadow(0 1px 1px light-dark(rgba(31,35,40,.25),rgba(0,0,0,.5)))}
+.mine .stall .pcar svg,.mine .stall .pcar .ride-img{width:50px;height:25px}
+/* 초안: 노란 빗금 칸으로 구별한다. 차에는 윤곽선이 있어 빗금 위에서도 보인다 */
+.mine .stall .pcar.service{background:repeating-linear-gradient(45deg,rgba(212,167,44,.3) 0 5px,transparent 5px 10px);border-radius:6px}
+.mine .stall .plate{font:500 12px/18px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0;background:none;border:0;color:var(--muted);padding:0}
+.mine .stall .ttl{color:var(--ink);font-weight:600;font-size:14px}
+.mine .stall .au,.mine .stall .ttl .au{color:var(--muted)}
+.mine .stall.sel{background:var(--blue-soft);box-shadow:inset 2px 0 0 var(--blue)}
+.mine .stall.sel::after{background:var(--blue);border-radius:2em}
+.mine .stall.empty .ttl{color:var(--muted)}
+.mine .stall.empty .P{border-color:var(--line);color:var(--muted)}
+.garage-msg{color:var(--muted)}
+/* 제목 옆 버전 꼬리표 */
+h1 .ver,.demobar .help-h .ver{display:inline-block;vertical-align:2px;margin-left:4px;flex:none;font-size:12px;font-weight:500;line-height:18px;padding:0 7px;border:1px solid var(--line);border-radius:2em;color:var(--muted);letter-spacing:0}
+/* 아이콘: 모두 16px, 선 굵기 2, 둥근 끝 */
+.ico{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+/* 창이 좁아도 헤더 단추가 다음 줄로 밀리지 않게: 제목·갱신 시각이 먼저 줄어든다 */
+header .wrap{flex-wrap:nowrap}
+header h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button,#notifyBtn{flex:none;white-space:nowrap}
+#updated{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#settingsBtn svg path{stroke-width:2}
+/* 헤더 단추: 같은 높이·테두리·모서리, 아이콘 + 글자 */
+header .wrap{gap:8px}
+h1::before{width:20px;height:20px;border-radius:4px}
+header button,#notifyBtn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--b-border);border-radius:6px;background:transparent;color:var(--ink);font-size:13px;font-weight:500}
+header button:hover,#notifyBtn:hover{background:var(--t-fill-h);border-color:var(--b-border)}
+#notifyBtn{width:32px;padding:0;justify-content:center}
+#notifyBtn.on{background:transparent;border-color:var(--blue);color:var(--blue)}
+#notifyBtn svg{width:16px;height:16px}
+#updated{margin-right:4px}
+/* 떠 있는 단추(도움말·맨 위로·설정): 같은 테두리·그림자·6px 모서리 */
+#helpBtn,#topBtn{width:40px;height:40px;display:inline-grid;place-items:center;border-radius:6px;border:1px solid var(--b-border);background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(31,35,40,.12),0 8px 24px rgba(66,74,83,.12)}
+#topBtn{right:68px}
+#helpBtn .ico,#topBtn .ico{width:18px;height:18px}
+#helpBtn:hover,#topBtn:hover{background:var(--t-fill-h);border-color:var(--b-border);transform:none}
+.helpmode #helpBtn{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#settingsBtn{border-color:var(--b-border);border-radius:6px 0 0 6px;box-shadow:0 1px 3px rgba(31,35,40,.12),0 8px 24px rgba(66,74,83,.12);font-weight:500}
+#settingsBtn:hover{background:var(--t-fill-h);color:var(--ink)}
+/* 불러오는 중에도 내 PR 목록은 같은 상자 안에 */
+/* CI 평균 소요 한 줄 · 전체/일부 실행 꼬리표 */
+.cistat{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-top:8px;font-size:12px;color:var(--muted)}
+.cistat:empty{display:none}
+.cistat b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.cistat .cs{display:inline-flex;gap:4px;align-items:baseline}
+.cistat .cs::before{content:"";width:8px;height:8px;border-radius:50%;align-self:center;margin-right:2px}
+.cistat .cs-full::before{background:var(--blue)}
+.cistat .cs-part::before{border:1.5px solid var(--muted);width:5px;height:5px}
+.mine .stall .mss{display:inline-flex;gap:6px;align-items:center;justify-self:end}
+.mine .stall .ms.sc{border-style:dashed}
+.mine .stall .ms.sc.full{border-style:solid;border-color:var(--blue);color:var(--blue)}
+/* 맨 아래 흐르는 띠 — 마우스를 올리면 멈춘다 */
+.ticker{position:fixed;left:0;right:0;bottom:0;z-index:38;padding-left:128px;border-top:1px solid var(--line);background:var(--panel);box-shadow:0 -4px 12px light-dark(rgba(31,35,40,.06),rgba(0,0,0,.3));overflow:hidden;white-space:nowrap;font-size:13px;color:var(--ink)}
+/* 띠가 보일 때: 본문 끝이 띠에 가리지 않게 아래 여백을 두고, 떠 있는 단추를 띠 위로 올린다 */
+body:has(#ticker:not(:empty)){padding-bottom:44px}
+body:has(#ticker:not(:empty)) :is(#helpBtn,#topBtn){bottom:54px}
+.ticker:empty{display:none}
+.ticker::before{content:"🏁 오늘의 레이스";position:absolute;left:0;top:0;bottom:0;z-index:1;display:flex;align-items:center;padding:0 12px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600}
+.tk-run{display:inline-flex;padding:8px 0;animation:tk linear infinite}
+.tk-run>span{padding-right:56px}
+.tk-run i{font-style:normal;color:var(--muted);margin:0 16px}
+.ticker:hover .tk-run{animation-play-state:paused}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tk-run{animation:none}.tk-run>span+span{display:none}}
+#mine:has(>.skel-row){border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:hidden}
+.mine{background:none;border-radius:0}
+/* 전체 보기: 목록 상자의 맨 아랫줄 (GitHub 목록 끝의 더 보기 줄) */
+.mine .garage .more{display:flex;justify-content:center;width:100%;margin:0;padding:8px 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--panel);color:var(--blue);font-size:13px;font-weight:500;box-shadow:none}
+.mine .garage .more:hover{background:var(--t-fill-h);border-color:var(--line);text-decoration:underline}
+/* 머지 순서 추천 */
+.morder{background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.mrow{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:10px 14px;border-top:1px solid var(--line);cursor:pointer}
+.mrow:first-child{border-top:0}
+.mrow:hover{background:var(--panel)}
+.mrow.sel{background:var(--blue-soft);box-shadow:inset 3px 0 var(--blue)}
+.mno{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.mrow.t0 .mno{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.mhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mnum{font:600 13px/1.4 ui-monospace,Consolas,monospace}
+.mttl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 200px}
+.mnote{display:block;margin-top:2px}
+.pick select{margin-left:auto;font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.garage .mgroup{display:block;grid-column:1/-1;padding:8px 14px;background:var(--panel);border-top:1px solid var(--line);font-size:13px}.mgroup:first-child{border-top:0}
+.mmore{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--panel);color:var(--blue);font-size:13px}
+.mheld{margin-top:8px}.mheld summary{cursor:pointer}.mheld div{padding:2px 0 2px 14px}
+.mrule{margin-top:6px}.mrule summary{cursor:pointer}.mrule p{margin:4px 0 0}
+/* 새 버전 알림 · 변경 내역 */
+.alert.news{border-left-color:var(--blue)}
+.alert.news ul{margin:4px 0 8px;padding-left:18px;font-size:13px}
+.alert.news .alert-act button.newslog{margin-left:0;color:var(--blue);font-weight:600}
+#changelog{display:none}
+.help-log #changelog{display:block}
+.help-log .live>:not(#changelog){display:none!important}
+.logv{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 16px;margin-top:10px}
+.logv h3{margin:0 0 4px;font-size:15px}
+.logv ul{margin:6px 0 0;padding-left:20px}
+.logv li{margin:4px 0}
+
+/* ── v0.0.5 경주로 차 연출 ── */
+.track{--fin:84px}
+.lane{grid-template-columns:120px 1fr var(--fin)}
+@media(max-width:640px){.track{--fin:68px}.lane{grid-template-columns:84px 1fr var(--fin)}}
+.finish{z-index:2;background:rgba(15,17,21,.3);align-items:center;justify-content:center;padding-left:10px;text-align:center;font-size:12px}
+.finish b{font-size:14px}
+.finish::before{width:8px}
+.road{overflow:hidden}
+.lane.ls-wait .road,.lane.ls-crash .road{overflow:visible;clip-path:inset(0 -400px 0 0)}
+.car{z-index:1}
+.lane.ls-wait .car{transform:translateX(-100%) translateY(4px)}
+.lane.ls-wait .car .label{display:none}
+/* 후미등·연기 */
+.tl{position:absolute;right:94%;width:0;height:2px;border-radius:2px;background:linear-gradient(270deg,rgba(232,120,110,.8),rgba(232,120,110,0));opacity:0}
+.tl.a{top:6px}.tl.b{bottom:6px}
+.car.run .tl{width:44px;opacity:1;animation:tlFlut .6s ease-in-out infinite alternate}
+@keyframes tlFlut{to{width:38px;opacity:.8}}
+.ex,.ts,.smk{position:absolute;border-radius:50%;pointer-events:none;opacity:0}
+.ex{right:96%;top:50%;width:9px;height:9px;margin-top:-4px;background:radial-gradient(circle,rgba(205,210,220,.55),rgba(205,210,220,0) 70%)}
+.car.run .ex{animation:exh 1s ease-out infinite}.car.run .ex.d{animation-delay:.5s}
+@keyframes exh{0%{transform:translateX(0) scale(.5);opacity:.5}100%{transform:translateX(-28px) scale(1.9);opacity:0}}
+.road.rd-run{animation:roadFlow 1.1s linear infinite}
+@keyframes roadFlow{to{background-position:-22px 50%}}
+/* 스키드 자국 */
+.skid{position:absolute;top:0;height:100%;pointer-events:none;overflow:visible}
+.skid path{fill:none;stroke:rgba(12,14,18,.5);stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.skid.sk-ok{left:70%;width:calc(30% + var(--fin) - 10px)}
+.skid.sk-hit{left:calc(var(--p) - 190px);width:190px}
+/* 결승 통과 */
+.lane.ls-wait .tl{animation:none;opacity:0}
+.lane.ls-wait.play .car{animation:arriveW 1.6s cubic-bezier(.15,.8,.2,1) both,driftW 1.6s ease-in-out both}
+.lane.ls-wait.play .tl{animation:brakeOn 1.6s ease-out both}
+.lane.ls-wait.play .skid{animation:skOk 1.6s cubic-bezier(.15,.8,.2,1) both}
+@keyframes arriveW{from{left:70%}to{left:calc(100% + var(--fin) - 10px)}}
+@keyframes driftW{0%{transform:translateX(-100%)}55%{transform:translateX(-100%) translateY(4px) rotate(3deg)}100%{transform:translateX(-100%) translateY(4px) rotate(0)}}
+@keyframes brakeOn{0%{width:40px;opacity:.9}35%{width:8px;opacity:1}100%{width:6px;opacity:0}}
+@keyframes skOk{from{clip-path:inset(0 30% 0 0)}to{clip-path:inset(0 -3% 0 0)}}
+.ts{left:calc(100% - 46px);width:22px;height:22px;margin-left:-11px;top:50%;margin-top:-11px;background:radial-gradient(circle,rgba(212,216,224,.7),rgba(212,216,224,0) 70%)}
+.lane.ls-wait.play .ts{animation:tsm 1.5s ease-out .5s forwards}
+.lane.ls-wait.play .ts.b{animation-delay:.75s}.lane.ls-wait.play .ts.c{animation-delay:1s}
+@keyframes tsm{0%{transform:translate(0,0) scale(.4);opacity:.7}100%{transform:translate(-34px,var(--y,0px)) scale(1.9);opacity:0}}
+/* 충돌: 끼어든 차에 부딪혀 터지고 사고차가 남는다 */
+.lane.ls-crash .car.crash,.lane.ls-crash .car.pre,.lane.ls-crash .car.oth{transform:none;margin-left:-48px}
+.lane.ls-crash .car.crash{rotate:0deg;translate:0 3px}
+.lane.ls-crash .car.pre,.lane.ls-crash .car.oth{display:none}
+.lane.ls-crash.play .car.pre,.lane.ls-crash.play .car.oth{display:block}
+.lane.ls-crash.play .car.pre{animation:preRun 1.6s cubic-bezier(.35,0,.8,.55) both,preSwerve 1.6s ease-in-out both,preGone .01s linear 1.6s forwards}
+@keyframes preRun{from{left:calc(var(--p) - 360px)}to{left:var(--p)}}
+@keyframes preSwerve{0%,68.8%{translate:0 0;rotate:0deg}86.3%{translate:0 6px;rotate:10deg}100%{translate:0 3px;rotate:-3deg}}
+@keyframes preGone{to{opacity:0}}
+.lane.ls-crash.play .car.oth{animation:othX 4.5s linear .9s both,othY 2.4s ease-out .9s both}
+@keyframes othX{from{left:calc(var(--p) - 130px)}to{left:calc(var(--p) + 700px)}}
+@keyframes othY{0%{translate:0 -46px;rotate:38deg}29%{translate:0 0;rotate:0deg}33%{translate:0 -2px;rotate:8deg}41%{translate:0 0;rotate:-2deg}50%,100%{translate:0 0;rotate:0deg}}
+.car.oth .tl{width:40px;opacity:1}.car.pre .tl{width:70px;opacity:1}
+.lane.ls-crash.play .car.crash{opacity:0;animation:showPost .01s linear 1.6s forwards,postSlide 1.5s cubic-bezier(.1,.7,.2,1) 1.6s both}
+@keyframes showPost{to{opacity:1}}
+@keyframes postSlide{from{left:var(--p);rotate:0deg}to{left:calc(var(--p) + 30px);rotate:0deg}}
+.lane.ls-crash.play .skid{animation:skHit 1.6s linear both}
+@keyframes skHit{0%,68%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+.lane.ls-crash.play{animation:hitFlash 1s ease-out 1.6s both,laneShake .45s ease-out 1.6s both}
+@keyframes hitFlash{0%{box-shadow:inset 0 0 0 0 rgba(255,107,97,0)}30%{box-shadow:inset 0 0 0 2px rgba(255,107,97,.6)}100%{box-shadow:inset 0 0 0 0 rgba(255,107,97,0)}}
+@keyframes laneShake{0%{transform:translate(0,0)}15%{transform:translate(-4px,1px)}35%{transform:translate(4px,-1px)}55%{transform:translate(-2px,1px)}100%{transform:translate(0,0)}}
+.smk{z-index:3;left:calc(var(--p) + 6px + var(--x,0px));top:34%;width:9px;height:13px;margin:-7px 0 0 -4px;border-radius:50%;background:radial-gradient(ellipse,rgba(205,208,214,.75),rgba(180,184,192,.35) 55%,rgba(180,184,192,0) 80%);animation:csm 1.9s ease-out var(--d,0s) infinite}
+.lane.ls-crash.play .smk{animation-delay:calc(1.7s + var(--d,0s))}
+@keyframes csm{0%{transform:translate(0,4px) scale(.6,.7);opacity:.7}50%{opacity:.55}100%{transform:translate(var(--dx,2px),-26px) scale(1.2,1.5);opacity:0}}
+.burst{display:none;position:absolute;left:calc(var(--p) - 8px);top:50%;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:3}
+.lane.ls-crash.play .burst{display:block}
+.burst *{transform-box:fill-box;transform-origin:center;opacity:0}
+.bf{animation:bf .3s ease-out 1.55s forwards}
+@keyframes bf{0%{transform:scale(.3);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.bs{animation:bs .45s ease-out 1.55s forwards}
+@keyframes bs{0%{transform:scale(.3) rotate(0);opacity:1}60%{opacity:.9}100%{transform:scale(1.5) rotate(25deg);opacity:0}}
+.bb{animation:bb .85s ease-out 1.58s forwards}.b2{animation-delay:1.64s}.b3{animation-delay:1.7s}
+@keyframes bb{0%{transform:scale(.2);opacity:0}15%{opacity:1}100%{transform:scale(1.8) translateY(-6px);opacity:0}}
+.br{animation:br .55s ease-out 1.55s forwards}
+@keyframes br{0%{transform:scale(.4);opacity:.9;stroke-width:3}100%{transform:scale(3.2);opacity:0;stroke-width:.5}}
+.sk{transform-origin:0 50%;animation:sk .55s cubic-bezier(.1,.7,.3,1) 1.55s forwards}
+@keyframes sk{0%{transform:translateX(0) scaleX(.2);opacity:1}70%{opacity:1}100%{transform:translateX(var(--d,30px)) scaleX(1.2);opacity:0}}
+.db{display:none;position:absolute;left:var(--p);top:50%;width:7px;height:3px;margin:-1px 0 0 -40px;background:#c9463d;opacity:0;pointer-events:none}
+.lane.ls-crash.play .db{display:block;animation:dbr 1s ease-out 1.55s forwards}
+@keyframes dbr{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+/* CI 실패: 멈춘 차에서 불과 연기 */
+.fire{position:absolute;left:var(--p);top:0;width:0;height:0;pointer-events:none;z-index:2;overflow:visible}
+.fire svg{position:absolute;left:0;top:26px;width:1px;height:1px;overflow:visible}
+.tg{transform-box:fill-box;transform-origin:50% 100%;animation:tg .6s ease-in-out infinite alternate}
+@keyframes tg{0%{transform:scale(1,1) skewX(0)}28%{transform:scale(.9,1.2) skewX(-6deg)}57%{transform:scale(1.08,.88) skewX(5deg)}100%{transform:scale(.95,1.3) skewX(-3deg)}}
+.fgl{animation:fgl .28s ease-in-out infinite alternate}
+@keyframes fgl{from{opacity:.55}to{opacity:1}}
+.em{opacity:0;animation:em 1.5s ease-out infinite}
+@keyframes em{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--x),-30px);opacity:0}}
+.smk.g{left:calc(var(--p) - 24px);top:30%;background:radial-gradient(ellipse,rgba(150,152,158,.7),rgba(130,134,140,.35) 55%,rgba(130,134,140,0) 80%)}
+.lane.ls-fail .car.fail{filter:grayscale(.3)}
+.ride-race .lane.ls-fail .car.fail{filter:grayscale(.3) drop-shadow(0 0 4px rgba(255,120,30,.5))}
+.car.crash .ride-img{rotate:-18deg}
+.car.fail .ride-img{filter:grayscale(.6)}
+.lane.ls-crash .car.oth .ride-img{filter:hue-rotate(150deg) saturate(1.3)}
+.dej.dej-ov{position:absolute;left:0;top:-8px;width:100%;height:100%;pointer-events:none}
+/* 상황별 내 이미지 칸 */
+.slots{display:grid;gap:8px;margin-top:10px}
+.slot{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line,#d0d7de);border-radius:8px}
+.slot .sp{width:56px;height:34px;border-radius:7px;border:1px dashed rgba(128,128,128,.5);display:grid;place-items:center;background:#3a3f4a;overflow:hidden;flex:none}
+.slot .sp svg{width:46px;height:23px}.slot .sp img{width:100%;height:100%;object-fit:contain}
+.slot b{display:block;font-size:13px}.slot .s{font-size:12px;opacity:.7}
+.slot label{font-size:12px;cursor:pointer;font-weight:600;text-decoration:underline}.slot input{display:none}
+.slot .del{font:inherit;font-size:12px;border:0;background:none;padding:0 0 0 8px;cursor:pointer;opacity:.7}
+/* 자전거·리어카·달리기: 먼지, 몸의 기울기·덜컹임, 통과하면 껑충 */
+.dust{position:absolute;right:90%;bottom:1px;width:8px;height:5px;border-radius:50%;background:rgba(196,176,146,.75);opacity:0;pointer-events:none}
+.car.run .dust{animation:dustA .8s ease-out infinite}.car.run .dust.d{animation-delay:.27s}.car.run .dust.e{animation-delay:.54s}
+@keyframes dustA{0%{transform:translate(0,0) scale(.5);opacity:.65}100%{transform:translate(-24px,-7px) scale(1.7);opacity:0}}
+.ride-bike .car.run svg{rotate:-5deg;transform-origin:50% 100%}
+.ride-cart .car.run svg{animation:cartBump .32s ease-in-out infinite alternate}
+@keyframes cartBump{0%{transform:translateY(0) rotate(-1deg)}100%{transform:translateY(-2px) rotate(1.5deg)}}
+.ride-run .car.run svg{animation:runBob .3s ease-in-out infinite alternate}
+@keyframes runBob{0%{transform:translateY(1px)}100%{transform:translateY(-3px)}}
+.ride-bike .lane.ls-wait.play .car svg,.ride-cart .lane.ls-wait.play .car svg,.ride-run .lane.ls-wait.play .car svg{animation:hopW .5s ease-out 1.5s 3}
+@keyframes hopW{0%,100%{transform:translateY(0)}45%{transform:translateY(-9px)}}
+.ride-bike .lane.ls-crash .car.crash,.ride-cart .lane.ls-crash .car.crash,.ride-run .lane.ls-crash .car.crash{rotate:0deg}
+/* 자전거·리어카·달리기: 불 대신 허리를 짚고 선 사람 */
+.dej{width:100%;height:100%;overflow:visible}
+.dej .head{transform-box:fill-box;transform-origin:50% 100%;animation:dHead 2.4s ease-in-out infinite}
+@keyframes dHead{0%,45%,100%{transform:rotate(0)}12%{transform:rotate(-9deg)}27%{transform:rotate(8deg)}38%{transform:rotate(-4deg)}}
+.dej .pp{transform-box:fill-box;transform-origin:50% 100%;animation:dSway 2.4s ease-in-out infinite}
+@keyframes dSway{0%,100%{transform:translateY(0)}50%{transform:translateY(.8px)}}
+.dej .sweat{animation:dSweat 1.5s ease-in infinite}
+@keyframes dSweat{0%{transform:translateY(-1px);opacity:0}20%{opacity:1}100%{transform:translateY(9px);opacity:0}}
+.dej .dt{opacity:0;animation:dDot 1.8s ease-in-out infinite}.dej .dt.d2{animation-delay:.3s}.dej .dt.d3{animation-delay:.6s}
+@keyframes dDot{0%,10%{opacity:0}30%,70%{opacity:1}100%{opacity:0}}
+.dej .ang{transform-box:fill-box;transform-origin:50% 50%;animation:dAng .45s ease-in-out infinite alternate}
+@keyframes dAng{from{transform:scale(.85)}to{transform:scale(1.25)}}
+.ride-bike .car.crash svg,.ride-bike .car.fail svg,.ride-cart .car.crash svg,.ride-cart .car.fail svg,.ride-run .car.crash svg,.ride-run .car.fail svg{filter:none}
+.ride-bike .lane.ls-fail .car.fail,.ride-cart .lane.ls-fail .car.fail,.ride-run .lane.ls-fail .car.fail{filter:none}
+.bd{animation:bb .8s ease-out 1.58s forwards}
+.skid .fp{fill:rgba(12,14,18,.5);stroke:none}
+.skid.thin path{stroke-width:1.5}
+.skid.dsh path{stroke-dasharray:7 3;stroke-width:2.6}
+.ride-bike .car,.ride-cart .car,.ride-run .car{width:68px;height:34px;top:5px}
+.ride-bike .lane.sel .car,.ride-cart .lane.sel .car,.ride-run .lane.sel .car{top:13px}
+.ride-bike .lane.ls-crash .car.crash,.ride-bike .lane.ls-crash .car.pre,.ride-bike .lane.ls-crash .car.oth,.ride-cart .lane.ls-crash .car.crash,.ride-cart .lane.ls-crash .car.pre,.ride-cart .lane.ls-crash .car.oth,.ride-run .lane.ls-crash .car.crash,.ride-run .lane.ls-crash .car.pre,.ride-run .lane.ls-crash .car.oth{margin-left:-68px}
+.flame{transform-box:fill-box;transform-origin:100% 50%;opacity:0}
+.car.run .flame{opacity:1;animation:flm .14s ease-in-out infinite alternate}
+@keyframes flm{from{transform:scaleX(.65)}to{transform:scaleX(1.3)}}
+.tailband{transform-box:fill-box;transform-origin:100% 50%}
+.car.run .tailband{animation:tbF .18s ease-in-out infinite alternate}
+@keyframes tbF{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+.dej .pain{animation:dPain .7s ease-in-out infinite alternate}
+@keyframes dPain{from{opacity:.25;transform:translateX(1px)}to{opacity:1;transform:translateX(-1px)}}
+.dej .pp{animation:dWince 2.4s ease-in-out infinite}
+@keyframes dWince{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(.7px) rotate(2.5deg)}60%{transform:translateY(.3px) rotate(1deg)}}
+@media (prefers-reduced-motion:reduce){.lane,.lane *,.road{animation:none!important}
+.lane.ls-crash .car.crash{opacity:1}.lane.ls-crash .car.pre,.lane.ls-crash .car.oth{display:none!important}.lane.ls-crash .burst,.lane.ls-crash .db{display:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>지금 올려도 될까요?<span class="ver" title="이 파일의 버전">v0.0.5</span></h1>
+  <span class="small muted" id="updated"></span>
+  <button id="refresh" hidden><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.25 8a5.25 5.25 0 0 1-9.4 3.2M2.75 8a5.25 5.25 0 0 1 9.4-3.2M12.5 1.75v3h-3M3.5 14.25v-3h3"/></svg>갱신</button>
+  <button id="logout" hidden><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.75H3.75a1 1 0 0 0-1 1v8.5a1 1 0 0 0 1 1H6M10.25 5l3 3-3 3M13.25 8H6.5"/></svg>로그아웃</button>
+  <button id="notifyBtn" type="button" hidden title="내 PR 이 충돌할 것 같으면 알립니다"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75A4.25 4.25 0 0 0 3.75 6v2.75L2.5 11.25h11L12.25 8.75V6A4.25 4.25 0 0 0 8 1.75zM6.5 13.25a1.5 1.5 0 0 0 3 0"/></svg><span id="notifyLabel">알림 켜기</span></button>
+</div></header>
+
+<section id="gate" hidden>
+  <h2>GitHub 토큰으로 들어가기</h2>
+  <p class="small muted">터미널에서 <code>gh auth token</code> 을 실행해 나온 값을 붙여 넣습니다. 토큰은 GitHub 에만 보냅니다.</p>
+  <form id="loginForm">
+    <div class="formrow"><input type="password" id="token" autocomplete="off" placeholder="토큰" aria-label="GitHub 토큰"></div>
+    <div class="formrow"><input type="text" id="repoInput" aria-label="저장소" placeholder="owner/repo"></div>
+    <div class="formrow">
+      <label class="small"><input type="checkbox" id="remember"> 이 브라우저에 기억</label>
+      <span style="flex:1"></span><button class="primary" type="submit">들어가기</button>
+    </div>
+    <div id="gateErr" class="err small" style="margin-top:8px"></div>
+  </form>
+</section>
+
+<main id="app" class="wrap" hidden>
+  <nav class="demobar" id="demobar" hidden aria-label="상황별 예시">
+    <div class="help-h"><b>도움말 <span class="ver" title="이 파일의 버전">v0.0.5</span></b><span>상황을 고르면 오른쪽에 그때 화면이 나옵니다. PR 은 모두 지어낸 예시입니다.</span></div>
+    <button type="button" data-demo="normal"><i>1</i><b>평소</b><span class="d"></span></button>
+    <button type="button" data-demo="select"><i>2</i><b>내 PR 고르기</b><span class="d"></span></button>
+    <button type="button" data-demo="fail"><i>3</i><b>CI 가 실패하는 순간</b><span class="d"></span></button>
+    <button type="button" data-demo="crash"><i>4</i><b>main 과 충돌하는 순간</b><span class="d"></span></button>
+    <button type="button" data-demo="doomed"><i>5</i><b>충돌인데 CI 가 도는 중</b><span class="d"></span></button>
+    <button type="button" data-demo="pass"><i>6</i><b>CI 가 통과하는 순간</b><span class="d"></span></button>
+    <button type="button" data-demo="merge"><i>7</i><b>머지되는 순간</b><span class="d"></span></button>
+    <button type="button" data-demo="beaten"><i>8</i><b>같은 파일이 먼저 머지됨</b><span class="d"></span></button>
+    <button type="button" data-demo="overdue"><i>9</i><b>예상보다 오래 걸림</b><span class="d"></span></button>
+    <button type="button" data-demo="order"><i>10</i><b>머지 순서 추천</b><span class="d"></span></button>
+    <button type="button" data-demo="changelog"><i>11</i><b>변경 내역</b><span class="d"></span></button>
+    <p class="help-k">차 줄을 더블클릭하면 폭발, Shift+더블클릭은 통과 폭죽, Alt+더블클릭은 머지 축하를 다시 볼 수 있습니다.</p>
+    <button type="button" id="helpClose" class="help-close">도움말 닫기</button>
+  </nav>
+  <div class="live">
+  <div class="board" id="board"></div>
+  <div class="cistat" id="cistat"></div>
+  <canvas id="fxlayer" aria-hidden="true"></canvas>
+  <div id="toast"></div>
+  <div class="track" id="track"></div>
+  <div class="flags" id="flags"></div>
+  <div id="duel"></div>
+  <div class="pick"><h2>내 PR</h2><select id="mineSort" aria-label="내 PR 정렬" title="머지 순서 추천: 같은 파일을 고치는 내 PR 을 한 묶음으로 모아, 겹침 없이 통과한 PR → 묶음 → CI 진행 중 → CI 시작 전 순으로 보여 줍니다. CI 시작 전 PR 은 이 순서대로 CI 를 돌리면 됩니다. 충돌·실패·초안은 맨 아래입니다."><option value="new">최신순</option><option value="order">머지 순서 추천</option></select><input id="prNum" inputmode="numeric" placeholder="PR 번호로 선택" aria-label="PR 번호"><button id="go">선택</button></div>
+  <div class="mine" id="mine"></div>
+  <div class="pick others-h"><h2>다른 PR <span class="small muted" id="othersCount"></span></h2></div>
+  <div class="mine" id="others"></div>
+  <section id="changelog" aria-label="버전별 변경 내역"><h2>버전별 변경 내역</h2><div id="changelogBody"></div></section>
+  <div class="ticker" id="ticker" aria-label="오늘의 레이스 — 오늘의 CI 기록 중계"></div>
+  </div>
+</main>
+
+<div id="alerts" aria-live="polite"></div>
+<div id="sideMask" hidden></div>
+<button id="settingsBtn" type="button" hidden title="설정 펼치기" aria-label="설정 펼치기" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>설정</span></button>
+<aside id="side" aria-label="설정" aria-hidden="true">
+  <div class="side-h"><b>설정</b><button id="sideClose" type="button" aria-label="설정 닫기">×</button></div>
+  <section class="side-sec">
+    <h3>탈것</h3>
+    <p class="small muted">경주 화면과 PR 목록에 나오는 탈것을 바꿉니다. 이 브라우저에만 기억됩니다.</p>
+    <div class="rides" id="rides" role="radiogroup" aria-label="탈것"></div>
+    <div class="ride-img-ctl">
+      <label class="upbtn">내 이미지 올리기<input type="file" id="rideFile" accept="image/png,image/gif,image/webp,image/jpeg,image/svg+xml" hidden></label>
+      <button type="button" id="rideImgDel" hidden>이미지 지우기</button>
+    </div>
+    <h3 style="margin-top:14px">상황별 이미지</h3>
+    <p class="small muted">달리는 중·결승 통과·충돌·CI 실패마다 다른 이미지를 올릴 수 있습니다. 올리지 않은 상황은 위에서 고른 탈것이 나옵니다.</p>
+    <div class="slots" id="slots"></div>
+    <p class="small muted" id="rideImgMsg">움직이는 GIF·WebP 도 됩니다. 오른쪽을 보는 그림이 자연스럽고, 1.5MB 까지 이 브라우저에만 저장됩니다. 칸의 이름을 누르면 바로 고칠 수 있습니다.</p>
+  </section>
+</aside>
+<button id="helpBtn" type="button" title="도움말 · 상황별 예시" aria-label="도움말"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M6.25 6.25a1.75 1.75 0 1 1 2.45 1.6c-.45.2-.7.6-.7 1.1v.3M8 11.25h.01"/></svg></button>
+<button id="topBtn" type="button" title="맨 위로" aria-label="맨 위로" hidden><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 위에서 내려다본 포뮬러 차, 오른쪽이 앞 -->
+    <symbol id="car" viewBox="0 0 80 40">
+      <g class="speed" stroke="#fff" stroke-linecap="round" opacity=".55">
+        <line x1="-14" y1="11" x2="-2" y2="11" stroke-width="1.6"/><line x1="-20" y1="20" x2="-4" y2="20" stroke-width="2"/><line x1="-12" y1="29" x2="-2" y2="29" stroke-width="1.6"/>
+      </g>
+      <ellipse cx="41" cy="21.5" rx="37" ry="13" fill="#000" opacity=".25"/>
+      <!-- 뒷날개 -->
+      <rect x="2" y="7" width="7" height="26" rx="1.5" fill="currentColor"/>
+      <rect x="3.5" y="8.5" width="4" height="23" rx="1" fill="#000" opacity=".25"/>
+      <!-- 바퀴 -->
+      <rect x="10" y="1" width="15" height="9" rx="2.5" fill="#15171c"/><rect x="10" y="30" width="15" height="9" rx="2.5" fill="#15171c"/>
+      <rect x="53" y="3" width="12" height="7" rx="2" fill="#15171c"/><rect x="53" y="30" width="12" height="7" rx="2" fill="#15171c"/>
+      <rect x="12" y="3" width="11" height="1.2" fill="#555b66"/><rect x="12" y="35.8" width="11" height="1.2" fill="#555b66"/>
+      <!-- 서스펜션 -->
+      <path d="M22 9 L30 15 M22 31 L30 25 M58 9 L54 15 M58 31 L54 25" stroke="#2a2e36" stroke-width="1.4"/>
+      <!-- 차체 -->
+      <path d="M8 16 Q8 13 12 13 L28 12 Q32 9 38 9 L46 10 Q50 11 52 14 L70 17 Q74 18 74 20 Q74 22 70 23 L52 26 Q50 29 46 30 L38 31 Q32 31 28 28 L12 27 Q8 27 8 24 Z" fill="currentColor"/>
+      <path d="M30 13.5 Q36 12 44 13 L44 27 Q36 28 30 26.5 Z" fill="#000" opacity=".18"/>
+      <path d="M52 18.5 L72 19.4 L72 20.6 L52 21.5 Z" fill="#fff" opacity=".35"/>
+      <!-- 운전석·헬멧 -->
+      <ellipse cx="41" cy="20" rx="7" ry="4.6" fill="#15171c"/>
+      <circle cx="40" cy="20" r="3.4" fill="#ffd23f"/><path d="M41.5 17.6 Q44 20 41.5 22.4" stroke="#15171c" stroke-width="1.3" fill="none"/>
+      <!-- 앞날개 -->
+      <rect x="72" y="8" width="6" height="24" rx="1.5" fill="currentColor"/>
+      <rect x="73.5" y="9.5" width="3" height="21" rx="1" fill="#fff" opacity=".3"/>
+    </symbol>
+    <!-- 바리케이드, 위에서 본 모습: 빨강·흰 줄무늬 막대와 양끝 고깔 -->
+    <symbol id="barrier" viewBox="0 0 20 40">
+      <rect x="7.5" y="4.5" width="8" height="34" rx="2" fill="#000" opacity=".25"/>
+      <rect x="6" y="3" width="8" height="34" rx="2" fill="#fff"/>
+      <path d="M6 7 h8 v5 h-8z M6 17 h8 v5 h-8z M6 27 h8 v5 h-8z" fill="#e5332a"/>
+      <circle cx="10" cy="2.6" r="2.6" fill="#ff8a1f"/><circle cx="10" cy="37.4" r="2.6" fill="#ff8a1f"/>
+      <circle cx="10" cy="2.6" r="1" fill="#fff"/><circle cx="10" cy="37.4" r="1" fill="#fff"/>
+    </symbol>
+    <!-- 부서진 차, 위에서 본 모습 -->
+    <symbol id="wreck" viewBox="0 0 80 40">
+      <path d="M-10 26 Q10 24 24 30 M-10 30 Q8 29 22 35" stroke="#000" stroke-width="3" opacity=".35" fill="none"/>
+      <ellipse cx="40" cy="21" rx="30" ry="14" fill="#000" opacity=".3"/>
+      <g transform="rotate(-24 40 20)">
+        <path d="M14 15 L24 12 L28 9 L36 11 L40 7 L47 10 L52 13 L58 12 L61 16 L66 18 L62 21 L67 24 L58 26 L54 30 L45 28 L40 33 L34 29 L26 30 L22 26 L13 25 L16 20 Z" fill="currentColor"/>
+        <path d="M28 15 L34 13 L33 18 M44 12 L48 17 L44 19 M36 25 L41 22 L44 27 M52 21 L57 22" stroke="#fff" stroke-width="1.1" fill="none" opacity=".75"/>
+        <ellipse cx="40" cy="20" rx="6" ry="4" fill="#15171c"/><circle cx="39.5" cy="20" r="3" fill="#ffd23f"/>
+        <rect x="18" y="7" width="13" height="8" rx="2.5" fill="#15171c" transform="rotate(18 24 11)"/>
+        <rect x="52" y="28" width="11" height="6" rx="2" fill="#15171c" transform="rotate(-30 57 31)"/>
+      </g>
+      <!-- 떨어져 나간 날개·바퀴·파편 -->
+      <rect x="66" y="27" width="5" height="16" rx="1.2" fill="currentColor" transform="rotate(62 68 35)"/>
+      <rect x="2" y="2" width="5" height="14" rx="1.2" fill="currentColor" transform="rotate(-35 4 9)"/>
+      <rect x="70" y="4" width="10" height="6" rx="2" fill="#15171c" transform="rotate(40 75 7)"/>
+      <path d="M60 8 l3 -2 l1 3 Z M20 34 l3 1 l-2 3 Z M74 22 l3 1 l-1 2 Z M8 22 l2 -2 l1 3 Z" fill="currentColor"/>
+      <path d="M44 12 L47 4 L49 10 L52 2 L54 11 Z" fill="#ff8a1f"/><path d="M46 12 L49 7 L51 12 Z" fill="#ffe08a"/>
+      <circle class="smoke" cx="44" cy="10" r="6" fill="#9aa0aa" opacity=".7"/>
+      <circle class="smoke" cx="52" cy="6" r="5" fill="#b8bdc6" opacity=".6" style="animation-delay:.8s"/>
+      <circle class="smoke" cx="38" cy="6" r="4" fill="#c9ced8" opacity=".5" style="animation-delay:1.6s"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script type="application/json" id="sharedRide">null</script>
+<script>
+{
+const DEFAULT_REPO = '';
+const REFRESH_MS = 60000, DEFAULT_VERIFY_MIN = 40;
+const RECENT_DONE_MS = 3 * 3600e3, RECENT_FAIL_MS = 3600e3, RECENT_MERGE_MS = 3600e3;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (u) => (typeof u === 'string' && u.startsWith('https://github.com/') ? u : '#');
+const t = (iso) => (iso ? new Date(iso).getTime() : null);
+const hhmm = (ms) => new Date(ms).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
+const mins = (ms) => Math.max(0, Math.round(ms / 60000));
+const store = {
+  get(k) { try { return sessionStorage.getItem(k) ?? localStorage.getItem(k); } catch { return null; } },
+  set(k, v, persist) { try { (persist ? localStorage : sessionStorage).setItem(k, v); } catch {} },
+  clear(k) { try { sessionStorage.removeItem(k); localStorage.removeItem(k); } catch {} },
+};
+
+let TOKEN = store.get('prci.token');
+let REPO = store.get('prci.repo') || DEFAULT_REPO;
+let DATA = null, timer = null;
+let DEMO = false;
+function demoData() {
+  const now = Date.now(), ago = (m) => new Date(now - m * 60000).toISOString();
+  const run = (m) => ({ status: "IN_PROGRESS", conclusion: null, startedAt: ago(m), completedAt: null });
+  const done = (m, d, c) => ({ status: "COMPLETED", conclusion: c, startedAt: ago(m), completedAt: ago(m - d) });
+  const pr = (number, author, title, files, verify, extra = {}) => ({ number, title, url: "https://github.com/", draft: false, branch: "demo/" + number, author, conflicting: false, files, committedDate: ago(60), verify, ...extra });
+  return {
+    viewer: "나", fetchedAt: now,
+    open: [
+      pr(101, "나", "예시: 문서 편집기 저장 속도 개선", ["src/RenderService.ts", "src/save.ts"], run(18), { scope: { full: false, pkgs: 3 } }),
+      pr(102, "김개발", "예시: 렌더 캐시 정리", ["src/RenderService.ts"], run(24)),
+      pr(103, "이개발", "예시: 저장 메시지 크기 줄이기", ["src/save.ts"], run(6)),
+      pr(104, "박개발", "예시: 표 블록 오류 수정", ["src/table.ts"], done(40, 22, "FAILURE")),
+      pr(105, "최개발", "예시: 목록 정렬 고치기", ["src/list.ts"], done(25, 20, "SUCCESS"), { scope: { full: false, pkgs: 2 } }),
+      pr(106, "정개발", "예시: 사이드바 아이콘 교체", ["src/sidebar.ts"], run(12)),
+      pr(107, "나", "예시: 초안 작업", ["src/draft.ts"], null, { draft: true }),
+    ],
+    merged: [20, 24, 27, 30, 33, 35].map((d, i) => ({ number: 90 + i, title: "예시 머지", url: "https://github.com/", mergedAt: ago(70 + i * 9), author: "누군가", files: ["src/other" + i + ".ts"], verify: done(70 + i * 9 + d, d, "SUCCESS"), scope: d >= 30 ? { full: true, pkgs: 38 } : { full: false, pkgs: 1 + i } })),
+  };
+}
+const DEMO_DESC = {
+  normal: "지어낸 PR 입니다. 실행 중인 차는 진행한 만큼 앞에 있고, 실패는 회색 부서진 차, 통과는 초록 차로 나옵니다.",
+  select: "#101(내 PR)을 고른 화면. 같은 파일을 고친 PR 만 남고 주황 테두리로 보입니다. 아래 상자에 누가 먼저 끝나는지 나옵니다.",
+  fail: "#103 의 CI 가 실패한 순간. 폭발과 함께 줄이 빨갛게 깜박이고, 회색 부서진 차와 오른쪽 칸 「CI 실패」로 남습니다.",
+  crash: "#106 이 main 과 충돌한 순간(같은 파일이 main 에 먼저 들어감). 폭발 뒤 빨간 부서진 차로 남고, 오른쪽 칸에 「실패」가 나오고, 고르면 아래 상자에 충돌이 실패 이유로 나옵니다. main 을 받아 충돌을 풀어야 머지됩니다.",
+  doomed: "#102 가 main 과 충돌했지만 CI 는 아직 도는 상황. 차는 계속 달리지만 결승선 앞에 바리케이드가 서고, 오른쪽 칸에 「충돌 · 실패 예상」이 나옵니다. main 을 받아 충돌을 풀어야 머지됩니다.",
+  pass: "#102 가 통과한 순간. 결승선 부근에 폭죽이 터지고 줄이 초록으로 빛납니다.",
+  merge: "#105 가 머지된 순간. 경주로 전체에 폭죽과 머지 완료 알림이 나옵니다.",
+  beaten: "#101 검증 중에 같은 파일(src/RenderService.ts)을 고친 #99 가 먼저 머지된 상황. #99 는 보라색 빗금 줄에 「이미 머지됨」으로, 테두리는 빨강입니다.",
+  overdue: "#101 이 지난 기록보다 오래 돌고 있는 상황. 오른쪽 칸에 지난 시각 대신 예상 초과 +N분이 나옵니다.",
+  order: "「내 PR」 정렬을 「머지 순서 추천」으로 바꾼 화면(예시에서는 #101·#102·#103·#105 가 내 PR). 겹침 없이 통과한 #105 가 맨 앞이고, 같은 파일을 고치는 #101·#102 는 한 묶음으로 모여 통과한 #102 가 먼저입니다. 같은 파일이 없는 #103 은 CI 진행 중 묶음에 있습니다. 초안(#107)은 순서에서 빠지고 이유가 접혀 있습니다.",
+  changelog: "버전별로 무엇이 바뀌었는지 모아 둔 목록. 새 버전을 처음 열면 화면 오른쪽 위 알림으로도 한 번 알려 줍니다.",
+};
+function markDemoOn(kind) { for (const b of $("demobar").querySelectorAll("[data-demo]")) b.classList.toggle("on", b.dataset.demo === kind); }
+for (const b of document.querySelectorAll("#demobar [data-demo]")) b.querySelector(".d").textContent = DEMO_DESC[b.dataset.demo];
+function demoAct(kind) {
+  document.body.classList.toggle("help-log", kind === "changelog");
+  if (kind === "changelog") { markDemoOn(kind); scrollTo(0, 0); return; }
+  PREV = null; FX.clear(); CELEB.clear(); SELECTED = null; DATA = demoData(); render(); // 기준 상태를 먼저 기억시킨다
+  const now = new Date().toISOString(), find = (n) => DATA.open.find((p) => p.number === n);
+  if (kind === "select") SELECTED = 101;
+  if (kind === "fail") { const p = find(103); p.verify = { ...p.verify, status: "COMPLETED", conclusion: "FAILURE", completedAt: now }; }
+  if (kind === "crash") { const p = find(106); p.conflicting = true; p.verify = { ...p.verify, status: "COMPLETED", conclusion: "FAILURE", completedAt: now }; }
+  if (kind === "doomed") { SELECTED = 102; find(102).conflicting = true; }
+  if (kind === "pass") { const p = find(102); p.verify = { ...p.verify, status: "COMPLETED", conclusion: "SUCCESS", completedAt: now }; }
+  if (kind === "merge") { const p = find(105); DATA.open = DATA.open.filter((x) => x !== p); DATA.merged.unshift({ ...p, mergedAt: now }); }
+  if (kind === "beaten") { SELECTED = 101; DATA.merged.unshift({ number: 99, title: "예시: 렌더 서비스 정리", url: "https://github.com/", mergedAt: new Date(Date.now() - 5 * 60000).toISOString(), author: "한개발", files: ["src/RenderService.ts"], verify: null }); }
+  if (kind === "overdue") { SELECTED = 101; find(101).verify.startedAt = new Date(Date.now() - 48 * 60000).toISOString(); }
+  if (kind === "order") { MINE_SORT = "order"; $("mineSort").value = "order"; for (const n of [102, 103, 105]) find(n).author = "나"; const p = find(102); p.verify = { ...p.verify, status: "COMPLETED", conclusion: "SUCCESS", completedAt: now }; }
+  DATA.fetchedAt = Date.now(); render();
+  markDemoOn(kind);
+  if (kind === "order") $("mine").scrollIntoView({ block: "center" });
+}
+let PREV = null; const FX = new Map(); // 직전 갱신의 차 상태, 진행 중인 효과(번호 → {type, until})
+let SELECTED = (() => { const m = /^#pr-(\d+)$/.exec(location.hash); return m ? Number(m[1]) : null; })();
+
+const CHECKS = `statusCheckRollup{ contexts(first:40){ nodes{ __typename ... on CheckRun{ name title summary status conclusion startedAt completedAt detailsUrl checkSuite{ workflowRun{ workflow{ name } } } } } } }`;
+const QUERY = `query($owner:String!,$name:String!){
+  viewer{ login }
+  repository(owner:$owner,name:$name){
+    open: pullRequests(states:OPEN, first:100, orderBy:{field:UPDATED_AT,direction:DESC}){ nodes{
+      number title url isDraft headRefName headRefOid mergeable author{login}
+      commits(last:1){ nodes{ commit{ committedDate ${CHECKS} } } } } }
+    merged: pullRequests(states:MERGED, first:40, orderBy:{field:UPDATED_AT,direction:DESC}){ nodes{ number mergedAt } } } }`;
+// 매번 받는 것은 위 가벼운 질의(약 2점)뿐이다. 파일 목록은 새 커밋이 올라온 PR 만, 머지된 PR 은 처음 보는 것만 따로 받아 기억한다.
+const FILE_CACHE = new Map(), MERGED_CACHE = new Map();
+const MERGED_FIELDS = `number title url mergedAt author{login} files(first:100){ nodes{ path } } commits(last:1){ nodes{ commit{ ${CHECKS} } } }`;
+
+async function post(query, variables, needRepo = true) {
+  const r = await fetch('https://api.github.com/graphql', {
+    method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(30000),
+    headers: { Authorization: `bearer ${TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, variables }),
+  });
+  if (r.status === 401) throw Object.assign(new Error('토큰이 맞지 않거나 만료됐습니다.'), { auth: true });
+  const j = await r.json();
+  if (j.errors?.length) throw new Error(j.errors.map((e) => e.message).join('\n'));
+  if (needRepo && !j.data?.repository) throw Object.assign(new Error('저장소를 볼 권한이 없습니다.'), { auth: true });
+  return j.data;
+}
+// 받은 파일 목록·머지된 PR 정보를 이 브라우저에 남겨, 다음에 열 때 다시 받지 않는다. 토큰은 넣지 않는다. 로그아웃하면 지운다.
+const CACHE_KEY = () => 'prci.cache.v1:' + REPO;
+// 머지된 PR 에서 화면이 쓰는 체크(verify · CI: 패키지 …)만 남겨 크기를 줄인다
+function slimMerged(v) {
+  const c = v.commits?.nodes[0]?.commit, ns = c?.statusCheckRollup?.contexts?.nodes || [];
+  const keep = ns.filter((n) => n.name === 'verify' || /^CI: 패키지/.test(n.name || ''));
+  return { ...v, commits: { nodes: c ? [{ commit: { ...c, statusCheckRollup: { contexts: { nodes: keep } } } }] : [] } };
+}
+function saveCache() {
+  try { localStorage.setItem(CACHE_KEY(), JSON.stringify({ at: Date.now(), f: [...FILE_CACHE], m: [...MERGED_CACHE] })); } catch {}
+}
+function loadCache() {
+  if (loadCache.done === REPO) return; loadCache.done = REPO;
+  try {
+    const j = JSON.parse(localStorage.getItem(CACHE_KEY()) || 'null');
+    if (!j || Date.now() - j.at > 7 * 86400e3) return;
+    for (const [k, v] of j.f || []) if (!FILE_CACHE.has(k)) FILE_CACHE.set(k, v);
+    for (const [k, v] of j.m || []) if (!MERGED_CACHE.has(k)) MERGED_CACHE.set(k, v);
+  } catch {}
+}
+async function gql() {
+  const [owner, name] = REPO.split('/');
+  loadCache();
+  const d = await post(QUERY, { owner, name });
+  const open = d.repository.open.nodes, mergedList = d.repository.merged.nodes.filter((m) => m.mergedAt);
+  const need = [
+    ...open.filter((p) => FILE_CACHE.get(p.number)?.oid !== p.headRefOid).map((p) => `o${p.number}: pullRequest(number:${Number(p.number)}){ files(first:100){ nodes{ path } } }`),
+    ...mergedList.filter((m) => !MERGED_CACHE.has(m.number)).map((m) => `m${m.number}: pullRequest(number:${Number(m.number)}){ ${MERGED_FIELDS} }`),
+  ];
+  // 40개씩 나눈 질의를 차례로 보내면 처음 열 때 8초쯤 걸린다 — 동시에 보낸다(많아야 서너 개).
+  const chunks = [];
+  for (let i = 0; i < need.length; i += 40) chunks.push(need.slice(i, i + 40));
+  const roundMerged = new Map();
+  const results = await Promise.all(chunks.map((c) => post(`query($owner:String!,$name:String!){ repository(owner:$owner,name:$name){ ${c.join('\n')} } }`, { owner, name })));
+  for (const r of results) {
+    for (const [k, v] of Object.entries(r.repository)) {
+      if (!v) continue;
+      const n = Number(k.slice(1));
+      if (k[0] === 'o') FILE_CACHE.set(n, { oid: open.find((p) => p.number === n)?.headRefOid, files: v.files });
+      else {
+        // 머지 순간에 CI 가 아직 돌고 있었으면 기억하지 않는다 — 다음 갱신에서 끝난 결과를 다시 받는다(머지 2시간 뒤에는 그대로 둔다)
+        const vv = verifyIn(v.commits?.nodes[0]?.commit), slim = slimMerged(v);
+        roundMerged.set(n, slim);
+        if (!vv || vv.status === 'COMPLETED' || Date.now() - t(v.mergedAt) > 2 * 3600e3) MERGED_CACHE.set(n, slim);
+      }
+    }
+  }
+  const keepOpen = new Set(open.map((p) => p.number)), keepMerged = new Set(mergedList.map((m) => m.number));
+  for (const k of FILE_CACHE.keys()) if (!keepOpen.has(k)) FILE_CACHE.delete(k);
+  for (const k of MERGED_CACHE.keys()) if (!keepMerged.has(k)) MERGED_CACHE.delete(k);
+  saveCache();
+  for (const p of open) p.files = FILE_CACHE.get(p.number)?.files || { nodes: [] };
+  d.repository.merged.nodes = mergedList.map((m) => MERGED_CACHE.get(m.number) || roundMerged.get(m.number)).filter(Boolean);
+  return d;
+}
+
+// 같은 커밋에 verify 가 여럿일 수 있다(앞 실행은 건너뜀, 다시 돌린 실행은 도는 중). 건너뛴 것은 빼고 가장 늦게 시작한 실행을 쓴다.
+const verifyIn = (c) => {
+  const all = (c?.statusCheckRollup?.contexts?.nodes || []).filter((n) => n.__typename === 'CheckRun' && n.name === 'verify' && n.checkSuite?.workflowRun?.workflow?.name === 'CI');
+  const real = all.filter((n) => !['SKIPPED', 'NEUTRAL'].includes(n.conclusion));
+  const pick = (real.length ? real : all).slice().sort((a, b) => (Date.parse(b.startedAt) || 0) - (Date.parse(a.startedAt) || 0));
+  return pick[0] || null;
+};
+// CI 가 따로 다는 「CI: 패키지 …」 체크의 선별 사유로 전체/일부 실행을 가른다. 사유에 「전체」가 있으면 전체 실행. 그 체크가 없으면 모름(null).
+const scopeIn = (c) => {
+  const ns = (c?.statusCheckRollup?.contexts?.nodes || []).filter((n) => n.__typename === 'CheckRun' && /^CI: 패키지/.test(n.name || ''));
+  if (!ns.length) return null;
+  const pkgs = ns.reduce((a, n) => a + (Number(/(\d+)개 실행/.exec(n.title || '')?.[1]) || 0), 0);
+  return { full: ns.some((n) => /전체/.test(n.summary || '')), pkgs };
+};
+const scopeText = (s) => (s.full ? '전체 패키지' : `패키지 ${s.pkgs}개만`);
+function shape(d) {
+  return {
+    viewer: d.viewer.login, fetchedAt: Date.now(),
+    open: d.repository.open.nodes.map((p) => {
+      const c = p.commits.nodes[0]?.commit;
+      const v = verifyIn(c);
+      return { number: p.number, title: p.title, url: p.url, draft: p.isDraft, branch: p.headRefName, author: p.author?.login || '?',
+        conflicting: p.mergeable === 'CONFLICTING', mergeable: p.mergeable, files: p.files.nodes.map((f) => f.path), committedDate: c?.committedDate, verify: v || null, scope: scopeIn(c) };
+    }),
+    merged: d.repository.merged.nodes.filter((m) => m.mergedAt).map((m) => ({ number: m.number, title: m.title, url: m.url, mergedAt: m.mergedAt, author: m.author?.login || '?', files: m.files.nodes.map((f) => f.path), verify: verifyIn(m.commits?.nodes[0]?.commit), scope: scopeIn(m.commits?.nodes[0]?.commit) })),
+  };
+}
+
+// 열린 PR + 최근 머지 PR 의 통과한 verify 실행 시간들 (오름차순)
+let SAMPLES = [];
+// 2026-12-01 에 모은 최근 CI 실행 40건의 verify 시간(분). 화면에서 얻는 기록이 적을 때 함께 쓴다.
+const PRIOR_MIN = [6.6,6.7,8.6,10.6,13.4,14.7,17.5,18.5,18.6,19,19.8,20.2,20.4,26.1,26.4,27.4,27.5,27.9,28.3,28.8,30.1,31.1,33.1,33.1,33.7,33.8,34.3,34.9,37.2,38.5,38.6,38.8,38.8,40,40,41.6,42.3,43,43,44.6];
+// 화면에서 얻은 기록은 2배 무게. 무게를 단 중앙값.
+const pool = () => [...SAMPLES.map((d) => ({ d, w: 2 })), ...PRIOR_MIN.map((m) => ({ d: m * 60000, w: 1 }))].sort((a, b) => a.d - b.d);
+function wmedian(xs) { const tot = xs.reduce((a, x) => a + x.w, 0); let acc = 0; for (const x of xs) { acc += x.w; if (acc >= tot / 2) return x.d; } return xs.at(-1)?.d; }
+function medianMs(data) {
+  SAMPLES = [...data.open, ...data.merged].map((p) => p.verify).filter((v) => v && v.status === 'COMPLETED' && v.conclusion === 'SUCCESS' && v.startedAt && v.completedAt)
+    .map((v) => t(v.completedAt) - t(v.startedAt)).filter((x) => x > 120000).sort((a, b) => a - b);
+  return wmedian(pool()) || DEFAULT_VERIFY_MIN * 60000;
+}
+// 이미 elapsed 만큼 돈 실행은, 그보다 오래 걸렸던 실행들의 중앙값으로 다시 짐작한다. 그런 기록이 3건 미만이면 예상 초과.
+function estimate(elapsed, med) {
+  const later = pool().filter((x) => x.d > elapsed + 30000);
+  if (later.length >= 3) return { total: wmedian(later), overdue: false };
+  if (!SAMPLES.length && elapsed < med) return { total: med, overdue: false };
+  return { total: elapsed, overdue: true };
+}
+// 상태 카드 아래 한 줄: 최근 머지된 PR 의 CI 평균 소요를 전체 실행·일부 실행으로 나눠 보인다.
+function ciStatLine(data) {
+  const xs = data.merged.filter((m) => m.verify?.status === 'COMPLETED' && m.verify.conclusion === 'SUCCESS' && m.verify.startedAt && m.verify.completedAt)
+    .map((m) => ({ d: t(m.verify.completedAt) - t(m.verify.startedAt), s: m.scope }));
+  if (!xs.length) return '';
+  const avg = (a) => mins(a.reduce((s, x) => s + x.d, 0) / a.length);
+  const seg = (cls, label, tip, a) => (a.length ? `<span class="cs ${cls}" title="${tip} ${a.length}건의 평균">${label} <b>${avg(a)}분</b></span>` : '');
+  return `<span title="최근 머지된 PR ${xs.length}건에서 CI 가 걸린 시간의 평균">CI 평균 <b>${avg(xs)}분</b></span>${seg('cs-full', '전체 패키지', '패키지 테스트를 전부 돌린 PR', xs.filter((x) => x.s?.full))}${seg('cs-part', '일부 패키지', '바뀐 곳과 관련된 패키지만 돌린 PR', xs.filter((x) => x.s && !x.s.full))}`;
+}
+// 맨 아래 흐르는 띠 「오늘의 레이스」: 경주 중계처럼 오늘의 순위표·실시간 주행·사고·머지 순위를 읽어 준다.
+// 이 PC 날짜로 오늘 끝난, 통과한 CI 기록이 순위의 바탕이다. prs 는 열린 PR 전체(p.r 상태 포함), live 는 그중 최근 것만.
+function tickerItems(data, prs = [], live = []) {
+  const now = Date.now(), today = new Date().toDateString(), seenN = new Set();
+  const isToday = (ms) => ms != null && new Date(ms).toDateString() === today;
+  const runs = [...data.open, ...data.merged]
+    .filter((p) => p.verify?.status === 'COMPLETED' && p.verify.conclusion === 'SUCCESS' && p.verify.startedAt && p.verify.completedAt)
+    .map((p) => ({ p, d: t(p.verify.completedAt) - t(p.verify.startedAt), at: t(p.verify.completedAt) }))
+    .filter((x) => x.d > 120000 && !seenN.has(x.p.number) && seenN.add(x.p.number));
+  const td = runs.filter((x) => isToday(x.at)).sort((a, b) => a.d - b.d);
+  const past = runs.filter((x) => !isToday(x.at)).sort((a, b) => a.d - b.d);
+  const who = (x) => `#${x.p.number} ${x.p.author}`;
+  const whoP = (p) => `#${p.number} ${p.author}`;
+  const sc = (x) => (x.p.scope ? ` (${x.p.scope.full ? '전체 패키지' : '패키지 ' + x.p.scope.pkgs + '개만'})` : '');
+  const clock = (ms) => { const s = Math.round(ms / 1000), m = Math.floor(s / 60); return `${m}분${s % 60 ? ` ${s % 60}초` : ''}`; };
+  const MEDAL = ['🥇', '🥈', '🥉'];
+  const GAP = ' ';
+  const items = [];
+
+  // ① 순위표 — 1위는 기록, 나머지는 1위와의 차이(+분:초)
+  if (td.length) {
+    const lead = td[0];
+    const board = td.slice(0, 3).map((x, i) => `${MEDAL[i]} ${who(x)} ${i ? '+' + clock(x.d - lead.d) : clock(x.d)}`).join(GAP);
+    items.push(`🏁 오늘의 순위 — ${board}`);
+    // 코스 레코드: 오늘 이전 기록 중 가장 빠른 것과 비교
+    if (past.length) {
+      const rec = past[0];
+      if (lead.d < rec.d) items.push(`🚀 최단 기록 경신! ${who(lead)} ${clock(lead.d)} — 종전 최단 기록 ${who(rec)} ${clock(rec.d)}보다 ${clock(rec.d - lead.d)} 빨랐습니다`);
+    }
+    const full = td.filter((x) => x.p.scope?.full);
+    if (full.length && full[0] !== lead) items.push(`🏆 전체 패키지 클래스 1위 — ${who(full[0])} · ${clock(full[0].d)}`);
+  } else {
+    items.push('🚦 오늘의 레이스는 아직 출발 전입니다 — 아직 1위가 없습니다. 오늘의 첫 번째 결승선 주인공이 되어 보세요');
+  }
+
+  // ② 완주율 — 오늘 끝난 CI 중 통과한 것과 못 한 것
+  const retired = data.open.filter((p) => p.verify?.status === 'COMPLETED' && !['SUCCESS', 'SKIPPED', 'NEUTRAL'].includes(p.verify.conclusion) && isToday(t(p.verify.completedAt)));
+  if (td.length || retired.length) {
+    const rate = Math.round((td.length / (td.length + retired.length)) * 100);
+    items.push(`🏳️ 오늘 ${td.length}대 결승선 통과${retired.length ? ` · ${retired.length}대 CI 실패 — 완주율 ${rate}%` : ' · CI 실패 0대 — 전원 완주 중'}`);
+  }
+
+  // ③ 지금 코스 위 — 실행 중인 차를 진행도 순으로
+  const running = prs.filter((p) => p.r?.state === 'run' && !p.r.doomed && p.r.label !== '대기').sort((a, b) => b.r.prog - a.r.prog);
+  if (running.length) {
+    const eta = (p) => { const left = (p.r.eta || now) - now; return left < 60000 ? '결승선이 코앞입니다' : `결승까지 약 ${mins(left)}분`; };
+    items.push(`🏎 지금 코스 위 ${running.length}대 — 선두 ${whoP(running[0])} ${Math.round(running[0].r.prog * 100)}% · ${eta(running[0])}`);
+    // 1위 도전: 지금 달리는 차 중 오늘 1위보다 빨리 들어올 것 같은 차
+    if (td.length) {
+      const ch = running.find((p) => p.r.start && p.r.eta && p.r.eta - p.r.start < td[0].d && td[0].d - (now - p.r.start) > 0);
+      if (ch) items.push(`🎯 1위 도전 — ${whoP(ch)} · ${clock(td[0].d - (now - ch.r.start))} 안에 들어오면 오늘 1위가 바뀝니다 (지금 1위 ${clock(td[0].d)})`);
+    }
+    if (running[1]) items.push(`👀 추격 중 — ${whoP(running[1])} ${Math.round(running[1].r.prog * 100)}%${running[2] ? `${GAP}${whoP(running[2])} ${Math.round(running[2].r.prog * 100)}%` : ''}`);
+  }
+  const queued = prs.filter((p) => p.r?.state === 'run' && !p.r.doomed && p.r.label === '대기').length;
+  if (queued) items.push(`🚥 출발선에서 신호를 기다리는 차 ${queued}대 (CI 대기열)`);
+  const doomed = prs.filter((p) => p.r?.doomed);
+  if (doomed.length) items.push(`⚠️ 충돌 위험 — ${doomed.slice(0, 2).map(whoP).join(' · ')}${doomed.length > 2 ? ` 외 ${doomed.length - 2}대` : ''} 은 달리는 중이지만 main 과 같은 파일이 부딪힙니다`);
+
+  // ④ 피트 레인 · 사고
+  const waiting = prs.filter((p) => !p.draft && p.r?.state === 'wait').length;
+  if (waiting) items.push(`🚦 결승선을 넘고 머지를 기다리는 차 ${waiting}대 — 머지 대기 중`);
+  const wrecks = live.filter((p) => p.r?.state === 'crash' || p.r?.state === 'fail');
+  if (wrecks.length >= 3) items.push(`🚓 사고 다발 주의! 코스 위 사고 ${wrecks.length}건 — ${wrecks.slice(0, 2).map(whoP).join(' · ')} 외`);
+  else if (wrecks.length) items.push(`🚩 사고 발생 — ${wrecks.map((p) => `${whoP(p)} (${p.r.state === 'crash' ? '충돌' : p.r.label})`).join(' · ')}`);
+  else if (prs.length) items.push('🟢 코스 위 사고 없음 — 깨끗한 레이스입니다');
+
+  // ⑤ 내 차
+  const mineP = prs.filter((p) => p.mine && !p.draft);
+  if (mineP.length) {
+    const say = (p) => {
+      const s = p.r.state;
+      return `${whoP(p)} ${s === 'run' ? (p.r.doomed ? '달리는 중이지만 충돌 위험' : p.r.label === '대기' ? '출발선 대기' : `${Math.round(p.r.prog * 100)}% 주행 중`) : s === 'wait' ? '결승선 통과 · 머지 대기' : s === 'crash' ? '사고 — main 과의 충돌을 풀어야 합니다' : s === 'fail' ? p.r.label : '출발 대기'}`;
+    };
+    items.push(`🔵 내 차 — ${mineP.slice(0, 2).map(say).join(GAP)}${mineP.length > 2 ? `${GAP}외 ${mineP.length - 2}대` : ''}`);
+  }
+
+  // ⑥ 머지 레이스 — 오늘 main 에 들어간 PR 의 순위
+  const mergedToday = data.merged.filter((m) => isToday(t(m.mergedAt))).sort((a, b) => t(a.mergedAt) - t(b.mergedAt));
+  if (mergedToday.length) {
+    const n = mergedToday.length, by = new Map();
+    for (const m of mergedToday) by.set(m.author, (by.get(m.author) || 0) + 1);
+    const ranked = [...by].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const total = `팀 전체 ${n}건${n >= 30 ? ' — 기록적인 하루!' : n >= 20 ? ' — 20건 돌파!' : n >= 10 ? ' — 10건 돌파!' : ''}`;
+    items.push(`🏆 머지 레이스 (${total}) — ${ranked.slice(0, 3).map(([a, c], i) => `${MEDAL[i]} ${a} ${c}건`).join(GAP)}${ranked.length > 3 ? `${GAP}외 ${ranked.length - 3}명` : ''}`);
+    const mine = by.get(data.viewer);
+    if (mine && !ranked.slice(0, 3).some(([a]) => a === data.viewer)) items.push(`💪 내 오늘 머지 ${mine}건 — 수고했어요`);
+    const first = mergedToday[0], last = mergedToday.at(-1);
+    items.push(`🔔 출발 신호 — 오늘의 첫 머지 #${first.number} ${first.author} · ${hhmm(t(first.mergedAt))}`);
+    if (n > 1) items.push(`🏴 가장 최근 머지 — #${last.number} ${last.author} · ${hhmm(t(last.mergedAt))}`);
+    const fileCnt = new Map();
+    for (const m of mergedToday) for (const f of new Set(m.files || [])) fileCnt.set(f, (fileCnt.get(f) || 0) + 1);
+    if (fileCnt.size) items.push(`📁 오늘 main 에 들어간 변경 파일 ${fileCnt.size}개`);
+    const hot = [...fileCnt].sort((a, b) => b[1] - a[1])[0];
+    if (hot && hot[1] >= 2) items.push(`🔥 오늘 가장 많이 고쳐진 파일 — ${hot[0].split('/').slice(-2).join('/')} (${hot[1]}건)`);
+  }
+  return items.filter(Boolean);
+}
+function renderTicker(data, prs, live) {
+  const items = tickerItems(data, prs, live).map(esc).join('<i>·</i>');
+  const dur = Math.max(20, Math.round(items.replace(/<[^>]+>/g, '').length * 0.28));
+  const el = $('ticker');
+  // 내용이 같으면 그대로 둔다 — 20초마다 렌더링할 때 흐르던 글이 처음으로 튀지 않게
+  const key = items + '|' + dur;
+  if (el.dataset.k === key) return;
+  // 진행도가 바뀌어 글이 달라져도 흐르던 자리에서 이어지게, 지나온 비율만큼 시작을 앞당긴다
+  let delay = 0;
+  if (el.dataset.t0 && el.dataset.dur) {
+    const frac = (((Date.now() - Number(el.dataset.t0)) / 1000) % Number(el.dataset.dur)) / Number(el.dataset.dur);
+    delay = -frac * dur;
+  }
+  el.innerHTML = `<div class="tk-run" style="animation-duration:${dur}s;animation-delay:${delay.toFixed(2)}s"><span>${items}</span><span aria-hidden="true">${items}</span></div>`;
+  el.dataset.k = key;
+  el.dataset.t0 = String(Date.now() + delay * 1000);
+  el.dataset.dur = String(dur);
+}
+const FW_COLORS = ["#ffd23f", "#ff6b6b", "#7aa7ff", "#55d58f", "#f0abfc", "#ffffff"];
+function fireworks(spots, r) { // spots: [[x%, y%], ...]
+  return spots.map(([x, y], k) => "<span class=\"fw\" style=\"left:" + x + "%;top:" + y + "%\">" +
+    Array.from({ length: 16 }, (_, i) => "<i style=\"--a:" + (i * 22.5 + k * 9) + "deg;--r:" + r + "px;--c:" + FW_COLORS[(i + k) % FW_COLORS.length] + ";--d:" + (k * .35).toFixed(2) + "s\"></i>").join("") + "</span>").join("");
+}
+// 폭발: 화면 전체 캔버스 위에 입자를 뿌린다
+const FXP = []; let fxRun = false;
+const rnd = (a, b) => a + Math.random() * (b - a);
+function fxCanvas() {
+  const c = $("fxlayer"), dpr = window.devicePixelRatio || 1;
+  if (c.width !== innerWidth * dpr || c.height !== innerHeight * dpr) { c.width = innerWidth * dpr; c.height = innerHeight * dpr; }
+  const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); return g;
+}
+function explode(x, y, carColor, scale = 1) {
+  if (document.hidden) return; // 다른 탭을 보는 중이면 효과를 띄우지 않는다
+  const P = (o) => FXP.push({ age: 0, rot: rnd(0, 6.28), vr: 0, ...o });
+  P({ type: "flash", x, y, max: 10, size: 90 * scale });
+  P({ type: "ring", x, y, max: 26, size: 10, grow: 6 * scale, color: "255,240,200" });
+  P({ type: "ring", x, y, max: 34, size: 6, grow: 4.2 * scale, color: "255,140,40", delay: 5 });
+  for (let i = 0; i < 34 * scale; i++) { const a = rnd(0, 6.28), v = rnd(.6, 3.6) * scale;
+    P({ type: "fire", x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - .4, max: rnd(26, 46), size: rnd(10, 24) * scale, delay: rnd(0, 4) }); }
+  for (let i = 0; i < 46 * scale; i++) { const a = rnd(0, 6.28), v = rnd(4, 11) * scale;
+    P({ type: "spark", x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, max: rnd(22, 40), size: rnd(1.2, 2.4) }); }
+  const cols = [carColor, carColor, "#15171c", "#e9ecf1", "#ffd23f"];
+  for (let i = 0; i < 16 * scale; i++) { const a = rnd(-3.0, -.15), v = rnd(3, 8) * scale;
+    P({ type: "debris", x, y, vx: Math.cos(a) * v * (Math.random() < .5 ? -1 : 1), vy: Math.sin(a) * v, vr: rnd(-.4, .4), max: rnd(50, 80), w: rnd(4, 10), h: rnd(2, 5), color: cols[i % cols.length] }); }
+  for (let i = 0; i < 16 * scale; i++)
+    P({ type: "smoke", x: x + rnd(-14, 14), y: y + rnd(-6, 6), vx: rnd(-.5, .5), vy: rnd(-1.4, -.4), max: rnd(70, 110), size: rnd(8, 16) * scale, delay: rnd(8, 22), shade: rnd(70, 130) | 0 });
+  if (!fxRun) { fxRun = true; requestAnimationFrame(fxTick); }
+}
+function fxTick() {
+  const g = fxCanvas(); g.clearRect(0, 0, innerWidth, innerHeight);
+  g.translate(-scrollX, -scrollY); // 입자 위치는 페이지 기준
+  for (let i = FXP.length - 1; i >= 0; i--) {
+    const p = FXP[i];
+    if (p.delay > 0) { p.delay--; continue; }
+    p.age++; const k = p.age / p.max;
+    if (k >= 1) { FXP.splice(i, 1); continue; }
+    if (p.vx !== undefined) { p.x += p.vx; p.y += p.vy; }
+    g.save();
+    if (p.type === "flash") {
+      g.globalCompositeOperation = "lighter";
+      const r = p.size * (.6 + k), gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+      gr.addColorStop(0, "rgba(255,255,255," + (1 - k) + ")"); gr.addColorStop(.4, "rgba(255,230,160," + (.8 * (1 - k)) + ")"); gr.addColorStop(1, "rgba(255,120,30,0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, r, 0, 6.28); g.fill();
+    } else if (p.type === "ring") {
+      p.size += p.grow * (1 - k); g.strokeStyle = "rgba(" + p.color + "," + (1 - k) + ")"; g.lineWidth = 4 * (1 - k) + .5;
+      g.beginPath(); g.arc(p.x, p.y, p.size, 0, 6.28); g.stroke();
+    } else if (p.type === "fire") {
+      p.vx *= .93; p.vy = p.vy * .93 - .05; g.globalCompositeOperation = "lighter";
+      const r = p.size * (.5 + k * .9), a = (1 - k) * .9, gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+      gr.addColorStop(0, "rgba(255,245,200," + a + ")"); gr.addColorStop(.35, "rgba(255,170,40," + a + ")"); gr.addColorStop(.7, "rgba(220,50,20," + (a * .6) + ")"); gr.addColorStop(1, "rgba(120,20,10,0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, r, 0, 6.28); g.fill();
+    } else if (p.type === "spark") {
+      p.vx *= .96; p.vy = p.vy * .96 + .22; g.globalCompositeOperation = "lighter";
+      g.strokeStyle = "rgba(255," + (200 + 55 * (1 - k) | 0) + ",120," + (1 - k) + ")"; g.lineWidth = p.size; g.lineCap = "round";
+      g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * 2.2, p.y - p.vy * 2.2); g.stroke();
+    } else if (p.type === "debris") {
+      p.vx *= .985; p.vy += .28; p.rot += p.vr; g.translate(p.x, p.y); g.rotate(p.rot);
+      g.globalAlpha = k > .75 ? (1 - k) * 4 : 1; g.fillStyle = p.color; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    } else if (p.type === "smoke") {
+      p.vx *= .99; p.vy *= .985; const r = p.size * (1 + k * 2.4);
+      g.fillStyle = "rgba(" + p.shade + "," + p.shade + "," + (p.shade + 6) + "," + (.45 * (1 - k)) + ")";
+      g.beginPath(); g.arc(p.x, p.y, r, 0, 6.28); g.fill();
+    }
+    g.restore();
+  }
+  if (FXP.length) requestAnimationFrame(fxTick); else { fxRun = false; fxCanvas().clearRect(0, 0, innerWidth, innerHeight); }
+}
+// 차가 화면에 보일 때만 터뜨린다. 숨어 있으면(다른 탭) 위치가 0,0 으로 읽혀 왼쪽 위 구석에서 터지므로 false 를 돌려 다음에 다시 시도한다.
+// 위치는 페이지 기준으로 넘겨, 터지는 중에 스크롤해도 차를 따라간다.
+function boomAt(car) {
+  const r = car.getBoundingClientRect();
+  if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight) return false;
+  const x = r.left + r.width / 2 + scrollX, y = r.top + r.height / 2 + scrollY;
+  const color = getComputedStyle(car.querySelector("svg") || car).color || "#e9ecf1";
+  explode(x, y, color, 1);
+  setTimeout(() => explode(x + rnd(-18, 18), y + rnd(-8, 8), color, .5), 350);
+  const tr = $("track"); tr.classList.remove("quake"); void tr.offsetWidth; tr.classList.add("quake");
+  return true;
+}
+const CELEB = new Map(); // 방금 머지된 PR 번호 → 효과 끝 시각
+const etaText = (r) => (r.overdue ? `예상 초과 +${mins(Date.now() - r.start - r.med)}분` : `${hhmm(r.eta)} 완료 예상`);
+
+// 차 상태: run 달리는 중 / wait 결승 통과(머지 대기) / crash 충돌 완파 / fail 리타이어(CI 실패) / park 출발 전
+const FROZEN = new Map();
+function whyLong(p) {
+  const by = p.r?.by;
+  if (p.r?.doomed || p.r?.state === 'crash') return `main 과 같은 파일이 충돌합니다${by ? ` — #${by.number} 이 ${hhmm(t(by.mergedAt))}에 먼저 머지됨` : ''}. main 을 받아 충돌을 풀어야 머지됩니다.`;
+  if (p.r?.state === 'fail') return `CI 결과: ${p.r.why || p.r.label}`;
+  return '';
+}
+function culpritOf(p) {
+  const since = t(p.verify?.startedAt) || t(p.committedDate) || 0;
+  const ov = (DATA?.merged || []).filter((m) => (m.files || []).some((x) => p.files.includes(x))).sort((a, b) => t(a.mergedAt) - t(b.mergedAt));
+  return ov.find((m) => t(m.mergedAt) > since) || ov.at(-1) || null;
+}
+const FAIL_WHY = { FAILURE: '검사 실패', TIMED_OUT: '시간 초과', CANCELLED: '취소됨', STARTUP_FAILURE: '시작 실패', ACTION_REQUIRED: '조치 필요', STALE: '오래됨' };
+function race(p, med, now) {
+  const v = p.verify;
+  const doomed = p.conflicting && v && v.status !== 'COMPLETED' && v.startedAt;
+  if (p.conflicting && !doomed) {
+    // 충돌이 난 순간에 세운다: 실행 시작 뒤 같은 파일로 머지된 PR 중 가장 이른 시각, 없으면 처음 본 시각
+    let prog = 1;
+    if (v && v.startedAt) {
+      const st = t(v.startedAt), key = p.number + '@' + v.startedAt;
+      const hits = (DATA?.merged || []).filter((m) => t(m.mergedAt) > st && (m.files || []).some((x) => p.files.includes(x))).map((m) => t(m.mergedAt));
+      if (!FROZEN.has(key)) FROZEN.set(key, now);
+      const stop = Math.min(hits.length ? Math.min(...hits) : Infinity, FROZEN.get(key), v.completedAt ? t(v.completedAt) : Infinity);
+      prog = Math.min(.97, Math.max(0, (stop - st) / med));
+    }
+    return { state: 'crash', prog, start: v?.startedAt ? t(v.startedAt) : null, end: v?.completedAt ? t(v.completedAt) : null, label: '실패', by: culpritOf(p), ci: !v ? 'CI 없음' : v.status !== 'COMPLETED' ? 'CI 실행 중' : v.conclusion === 'SUCCESS' ? 'CI 통과' : v.conclusion === 'CANCELLED' ? 'CI 취소' : 'CI 실패' };
+  }
+  if (!v || ['SKIPPED', 'NEUTRAL'].includes(v.conclusion)) return { state: 'park', prog: 0, label: p.draft ? '초안' : '시작 전' };
+  if (v.status !== 'COMPLETED') {
+    const queued = !v.startedAt || ['QUEUED', 'PENDING', 'WAITING', 'REQUESTED'].includes(v.status);
+    const start = queued ? now : t(v.startedAt);
+    if (queued) return { state: 'run', prog: 0, start, eta: now + med, med, label: '대기', doomed: !!doomed, by: doomed ? culpritOf(p) : null };
+    const e = estimate(now - start, med);
+    return { state: 'run', prog: Math.min(doomed ? .86 : .97, e.overdue ? .97 : (now - start) / e.total), start, med, overdue: e.overdue,
+      eta: e.overdue ? now + 60000 : start + e.total, label: `${mins(now - start)}분째`, doomed: !!doomed, by: doomed ? culpritOf(p) : null };
+  }
+  const start = t(v.startedAt), end = t(v.completedAt);
+  if (v.conclusion === 'SUCCESS') return { state: 'wait', prog: 1, start, end, label: '통과' };
+  return { state: 'fail', prog: Math.min(.97, (end - start) / med), start, end, label: v.conclusion === 'CANCELLED' ? 'CI 취소' : 'CI 실패', why: FAIL_WHY[v.conclusion] || String(v.conclusion || '').toLowerCase() };
+}
+const overlap = (a, b) => { const s = new Set(a); return b.filter((f) => s.has(f)); };
+const link = (p) => `<a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener noreferrer">#${esc(p.number)}</a>`;
+
+// p 와 겹치는 상대들. level: red(검증 중 머지됨) / orange(먼저 결승할 상대) / yellow(나중 결승 상대·그 외)
+function rivalsOf(p, prs) {
+  const out = [];
+  const since = p.r.start || t(p.committedDate) || 0;
+  for (const m of DATA.merged) {
+    if (t(m.mergedAt) <= since) continue;
+    const f = overlap(p.files, m.files);
+    if (!f.length) continue;
+    // GitHub 가 충돌 없음(MERGEABLE)이라 하면 같은 파일이어도 참고로만 보인다. 충돌(CONFLICTING)이나 아직 계산 중(UNKNOWN)이면 위험으로 본다.
+    if (p.mergeable === 'MERGEABLE') out.push({ level: 'yellow', who: m, merged: true, files: f, short: '먼저 머지됨 · 충돌 없음', why: `${hhmm(t(m.mergedAt))}에 같은 파일로 먼저 머지됨 — GitHub 기준 충돌 없음` });
+    else out.push({ level: 'red', who: m, merged: true, files: f, short: '먼저 머지됨', why: `${hhmm(t(m.mergedAt))}에 먼저 머지됨 — 같은 파일이 main 에 들어감${p.mergeable === 'UNKNOWN' ? ' · GitHub 가 충돌 여부를 계산하는 중' : ''}` });
+  }
+  const myEta = p.r.state === 'run' ? p.r.eta : Infinity;
+  for (const q of prs) {
+    if (q.number === p.number || q.draft) continue;
+    const f = overlap(p.files, q.files);
+    if (!f.length) continue;
+    let level = 'yellow', why = '같은 파일을 고치는 중 · CI 안 돎', short = '시작 전';
+    if (q.r.doomed) { short = '실패 예상'; why = 'main 과 충돌해 CI 가 끝나도 머지되지 않음'; }
+    else if (q.r.state === 'run' && q.r.eta < myEta) { level = 'orange'; short = '먼저 완료 예상'; why = `${etaText(q.r)} — 나보다 먼저 끝나 머지되면 내가 충돌`; }
+    else if (q.r.state === 'wait') { level = 'orange'; short = '곧 머지'; why = '통과 — 곧 머지되면 내가 충돌'; }
+    else if (q.r.state === 'run') { short = '내가 먼저 완료'; why = `${etaText(q.r)} — 내가 먼저 머지되면 상대가 충돌`; }
+    else if (q.r.state === 'crash') { short = '실패'; why = '상대는 main 과 충돌해 실패 — 먼저 머지되지 않음'; }
+    else if (q.r.state === 'fail') { short = 'CI 실패'; why = '상대는 실패로 멈춤 — 다시 돌리기 전까지는 위험 낮음'; }
+    out.push({ level, who: q, files: f, why, short });
+  }
+  const rank = { red: 0, orange: 1, yellow: 2 };
+  return out.sort((a, b) => rank[a.level] - rank[b.level]);
+}
+
+// ── 탈것 ──
+const SKIN = '#f2c9a0', DARK = '#15171c', LEG1 = '#e6e9ef', LEG2 = '#9aa3b5';
+const SPEED = '<g class="speed" stroke="#fff" stroke-linecap="round" opacity=".55"><line x1="-14" y1="14" x2="-2" y2="14" stroke-width="1.6"/><line x1="-20" y1="22" x2="-4" y2="22" stroke-width="2"/><line x1="-12" y1="30" x2="-2" y2="30" stroke-width="1.6"/></g>';
+const SHADOW = (cx, rx) => '<ellipse cx="' + cx + '" cy="37" rx="' + rx + '" ry="2.6" fill="#000" opacity=".3"/>';
+const WHEEL = (cx, cy, r) => '<g class="wheel"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + DARK + '" stroke-width="2.6"/><path d="M' + (cx - r + 1.5) + ' ' + cy + ' H' + (cx + r - 1.5) + ' M' + cx + ' ' + (cy - r + 1.5) + ' V' + (cy + r - 1.5) + '" stroke="#8d97a8" stroke-width=".9"/><circle cx="' + cx + '" cy="' + cy + '" r="1.4" fill="#8d97a8"/></g>';
+const leg = (cls, d, c) => { const [hx, hy] = d.slice(1).split(/[ L]/).map(Number); return '<g class="' + cls + '" style="transform-origin:' + hx + 'px ' + hy + 'px"><path d="' + d + '" stroke="' + c + '" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'; };
+const HEAD = (x, y) => '<circle cx="' + x + '" cy="' + y + '" r="3.8" fill="' + SKIN + '"/><path d="M' + (x - 3.8) + ' ' + (y - .5) + ' Q' + x + ' ' + (y - 6) + ' ' + (x + 3.8) + ' ' + (y - .5) + ' Z" fill="' + DARK + '"/>';
+// 손잡이를 끄는 사람 (엉덩이 x,21)
+const PULLER = (x, hy) => leg('legB', 'M' + x + ' 21 L' + (x - 4) + ' 28 L' + (x - 7) + ' 35', LEG2)
+  + '<path d="M' + x + ' 21 L' + (x + 3) + ' 10" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>'
+  + leg('legA', 'M' + x + ' 21 L' + (x + 5) + ' 28 L' + (x + 4) + ' 35', LEG1)
+  + '<path d="M' + (x + 2.5) + ' 12 L' + (x - 1) + ' ' + hy + '" stroke="' + SKIN + '" stroke-width="2.2" stroke-linecap="round"/>' + HEAD(x + 5, 5.5);
+const STARS = (x, y) => '<path d="M' + x + ' ' + (y - 3) + ' l1 2 2 .3 -1.5 1.4 .4 2 -1.9 -1 -1.9 1 .4 -2 -1.5 -1.4 2 -.3z" fill="#ffd23f"/><path d="M' + (x + 8) + ' ' + (y - 1) + ' l.8 1.5 1.6 .2 -1.2 1.1 .3 1.6 -1.5 -.8 -1.5 .8 .3 -1.6 -1.2 -1.1 1.6 -.2z" fill="#ffd23f"/>';
+const DUST = '<circle class="smoke" cx="30" cy="30" r="6" fill="#9aa0aa" opacity=".6"/><circle class="smoke" cx="46" cy="28" r="5" fill="#b8bdc6" opacity=".5" style="animation-delay:.8s"/><circle class="smoke" cx="20" cy="27" r="4" fill="#c9ced8" opacity=".45" style="animation-delay:1.6s"/>';
+
+const BIKE_BODY = WHEEL(18, 29, 7.5) + WHEEL(60, 29, 7.5)
+  + '<path d="M18 29 L32 29 L46 17 L28 17 Z M32 29 L26 12 M46 17 L60 29 M46 17 L47 11" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/>'
+  + '<path d="M44 10.5 h6" stroke="' + DARK + '" stroke-width="2.4" stroke-linecap="round"/><rect x="22" y="10.5" width="8" height="2.6" rx="1.3" fill="' + DARK + '"/>';
+const CART_WHEEL = (cx, cy, r) => '<g class="wheel"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + DARK + '" stroke-width="2.4"/>'
+  + [0, 45, 90, 135].map((d) => '<path d="M' + (cx - r + 1.5) + ' ' + cy + ' H' + (cx + r - 1.5) + '" stroke="#8d97a8" stroke-width=".7" transform="rotate(' + d + ' ' + cx + ' ' + cy + ')"/>').join('')
+  + '<circle cx="' + cx + '" cy="' + cy + '" r="1.6" fill="#8d97a8"/></g>';
+const CART_FRAME = '<path d="M10 20 L9.5 33" stroke="' + DARK + '" stroke-width="1.8"/>'
+  + '<path d="M8 20 H50 M8 12 H48 M8 12 V20 M18 12 V20 M28 12 V20 M38 12 V20 M48 12 L50 20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'
+  + '<path d="M50 17 L62 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M62 15 V21" stroke="' + DARK + '" stroke-width="2.2" stroke-linecap="round"/>'
+  + '<path d="M29 20 V28" stroke="' + DARK + '" stroke-width="1.8"/>' + CART_WHEEL(29, 28, 8);
+const CART_BODY = '<rect x="10" y="5" width="12" height="15" fill="#c8a26a" stroke="#8a6b3c"/><rect x="23" y="8" width="12" height="12" fill="#d8b47a" stroke="#8a6b3c"/><rect x="36" y="12" width="10" height="8" fill="#c8a26a" stroke="#8a6b3c"/>'
+  + '<path d="M10 9 L35 11 L46 14" stroke="#e6e9ef" stroke-width=".8" fill="none" opacity=".7"/>' + CART_FRAME;
+const RIDES = {
+  bike: {
+    b: SPEED + SHADOW(39, 30) + BIKE_BODY
+      + leg('legB', 'M27 11 L34 20 L30 28', LEG2)
+      + '<path d="M27 11 L40 4" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>'
+      + leg('legA', 'M27 11 L37 19 L36 28', LEG1)
+      + '<path d="M38 5 L46 10.5" stroke="' + SKIN + '" stroke-width="2.2" stroke-linecap="round"/>' + HEAD(43, 1.5),
+    w: SHADOW(40, 32) + '<g transform="rotate(24 38 30)">' + BIKE_BODY + '</g>'
+      + '<path d="M40 34 L58 33" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M40 34 L28 31 M40 34 L29 36" stroke="' + LEG1 + '" stroke-width="3" stroke-linecap="round"/>'
+      + HEAD(62.5, 32.5) + STARS(60, 22) + DUST,
+  },
+  cart: {
+    b: SPEED + SHADOW(38, 30) + CART_BODY + PULLER(64, 18),
+    w: SHADOW(38, 34) + '<g transform="rotate(20 30 28)">' + CART_FRAME + '</g>'
+      + '<rect x="46" y="27" width="10" height="8" fill="#c8a26a" stroke="#8a6b3c" transform="rotate(25 51 31)"/><rect x="58" y="29" width="7" height="6" fill="#d8b47a" stroke="#8a6b3c" transform="rotate(-15 61 32)"/><rect x="2" y="29" width="8" height="6" fill="#c8a26a" stroke="#8a6b3c"/>'
+      + '<path d="M66 34 L78 34" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>' + HEAD(82, 33) + STARS(72, 22) + DUST,
+  },
+  run: {
+    b: SPEED + SHADOW(40, 14)
+      + '<g class="armB"><path d="M43 10 L37 15 L39 20" stroke="' + SKIN + '" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"/></g>'
+      + leg('legB', 'M40 21 L34 28 L28 33', LEG2)
+      + '<path d="M40 21 L44 9" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><rect x="40" y="13" width="4" height="3.5" rx=".6" fill="#fff" transform="rotate(18 42 15)"/>'
+      + leg('legA', 'M40 21 L46 28 L45 35', LEG1)
+      + '<g class="armA"><path d="M43 10 L49 14 L52 10" stroke="' + SKIN + '" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>' + HEAD(46, 4.5),
+    w: SHADOW(40, 26) + '<path d="M26 32 L46 32" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>'
+      + '<path d="M26 32 L14 29 M26 32 L13 35" stroke="' + LEG1 + '" stroke-width="3" stroke-linecap="round"/><path d="M44 31 L52 26 M42 33 L50 37" stroke="' + SKIN + '" stroke-width="2.4" stroke-linecap="round"/>'
+      + HEAD(51, 31.5) + STARS(50, 20) + DUST,
+  },
+};
+// ── v0.0.5 탈것 그림 다듬기: 머리띠·선글라스·형광 운동화·속도 잔상 / 에어로 헬멧 / 로켓 리어카 ──
+const HEADBAND = (x, y) => '<path d="M' + (x - 3.8) + ' ' + (y - 1.2) + ' L' + (x + 3.8) + ' ' + (y - 1.2) + '" stroke="#ff4d4d" stroke-width="1.7"/><path class="tailband" d="M' + (x - 3.8) + ' ' + (y - 1.2) + ' l-6 -1.5 M' + (x - 3.8) + ' ' + (y - 1.2) + ' l-5.5 1.8" stroke="#ff4d4d" stroke-width="1.3" stroke-linecap="round"/>';
+const SHADES = (x, y) => '<path d="M' + (x + .2) + ' ' + (y + .4) + ' h4" stroke="#0b0d12" stroke-width="1.9" stroke-linecap="round"/>';
+const HEAD_COOL = (x, y) => HEAD(x, y) + HEADBAND(x, y) + SHADES(x, y);
+const HELMET = (x, y) => '<circle cx="' + x + '" cy="' + y + '" r="3.4" fill="' + SKIN + '"/><path d="M' + (x - 3.6) + ' ' + (y + .2) + ' Q' + (x - .5) + ' ' + (y - 5.6) + ' ' + (x + 3.6) + ' ' + (y - 1.6) + ' L' + (x + 3.2) + ' ' + (y + .3) + ' Z" fill="#ff4d4d"/><path d="M' + (x - 3.4) + ' ' + (y - .6) + ' L' + (x - 10) + ' ' + (y + 2.4) + ' L' + (x - 3) + ' ' + (y + 1.6) + 'Z" fill="#ff4d4d"/><path d="M' + (x - 1) + ' ' + (y - 4.2) + ' L' + (x + 2.6) + ' ' + (y - 1.2) + '" stroke="#fff" stroke-width=".9"/><path d="M' + (x + .8) + ' ' + (y + .5) + ' h3.4" stroke="#0b0d12" stroke-width="1.8" stroke-linecap="round"/>';
+const LEGS = (cls, d, c) => { const n = d.match(/-?\d+(\.\d+)?/g).map(Number); const ex = n[n.length - 2], ey = n[n.length - 1]; return leg(cls, d, c).replace(/<\/g>$/, '<path d="M' + (ex - 1.5) + ' ' + (ey + .4) + ' h5" stroke="#39ff88" stroke-width="2.2" stroke-linecap="round"/></g>'); };
+const SPEED2 = '<g class="speed" stroke-linecap="round"><line x1="-16" y1="12" x2="-2" y2="12" stroke="#7fe7ff" stroke-width="1.6" opacity=".8"/><line x1="-24" y1="20" x2="-4" y2="20" stroke="#fff" stroke-width="2" opacity=".6"/><line x1="-14" y1="27" x2="-2" y2="27" stroke="#7fe7ff" stroke-width="1.6" opacity=".7"/><line x1="-20" y1="33" x2="-6" y2="33" stroke="#fff" stroke-width="1.2" opacity=".5"/></g>';
+const FLAME = '<path class="flame" d="M10 11 L-3 14 L10 17Z" fill="#ffb02e"/><path class="flame" d="M10 12.5 L2 14 L10 15.5Z" fill="#fff3b8"/>';
+const PULLER_COOL = (x, hy) => LEGS('legB', 'M' + x + ' 21 L' + (x - 4) + ' 28 L' + (x - 7) + ' 35', LEG2)
+  + '<path d="M' + x + ' 21 L' + (x + 3) + ' 10" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M' + (x + .6) + ' 17 L' + (x + 2.4) + ' 12" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>'
+  + LEGS('legA', 'M' + x + ' 21 L' + (x + 5) + ' 28 L' + (x + 4) + ' 35', LEG1)
+  + '<path d="M' + (x + 2.5) + ' 12 L' + (x - 1) + ' ' + hy + '" stroke="' + SKIN + '" stroke-width="2.2" stroke-linecap="round"/>' + HEAD_COOL(x + 5, 5.5);
+RIDES.run.b = SPEED2 + SHADOW(40, 14)
+  + '<g class="armB"><path d="M43 10 L37 15 L39 20" stroke="' + SKIN + '" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"/></g>'
+  + LEGS('legB', 'M40 21 L34 28 L28 33', LEG2)
+  + '<path d="M40 21 L42 19" stroke="#1a1d26" stroke-width="7.4" stroke-linecap="round"/>'
+  + '<path d="M40 21 L44 9" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M40.5 18 L43.5 11" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>'
+  + LEGS('legA', 'M40 21 L46 28 L45 35', LEG1)
+  + '<g class="armA"><path d="M43 10 L49 14 L52 10" stroke="' + SKIN + '" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>' + HEAD_COOL(46, 4.5);
+RIDES.bike.b = SPEED2 + SHADOW(39, 30) + BIKE_BODY
+  + '<circle cx="18" cy="29" r="7" fill="#2b2f3a"/><circle cx="18" cy="29" r="7" fill="none" stroke="#ff4d4d" stroke-width=".9"/><path d="M32 29 L46 17" stroke="#ff4d4d" stroke-width="1.2" stroke-linecap="round"/>'
+  + LEGS('legB', 'M27 11 L34 20 L30 28', LEG2)
+  + '<path d="M27 11 L41 5.5" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M30 10 L36 7.6" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>'
+  + LEGS('legA', 'M27 11 L37 19 L36 28', LEG1)
+  + '<path d="M39 6 L46 10.5" stroke="' + SKIN + '" stroke-width="2.2" stroke-linecap="round"/>' + HELMET(44.5, 2);
+RIDES.cart.b = FLAME + SHADOW(38, 30) + CART_BODY + '<path d="M10 14 H46" stroke="#ff4d4d" stroke-width="1.6"/>' + PULLER_COOL(64, 18);
+const RIDE_KEY = 'prci.ride';
+const IMG_KEY = 'prci.rideImg';
+const IMG_OK = /^data:image\/(png|gif|webp|jpeg|svg\+xml);base64,[A-Za-z0-9+/=]+$/;
+const lsGet = (k) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
+let RIDE_IMG = lsGet(IMG_KEY); if (!IMG_OK.test(RIDE_IMG)) RIDE_IMG = '';
+const RIDE_FLIP = false;
+const NAME_KEY = 'prci.rideImgName';
+const cleanName = (v) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, 12);
+let RIDE_NAME = cleanName(lsGet(NAME_KEY));
+let SHARED = null;
+try {
+  const j = JSON.parse(document.getElementById('sharedRide').textContent || 'null');
+  if (j && IMG_OK.test(j.img)) SHARED = { img: j.img, name: cleanName(j.name) || '받은 이미지', flip: !!j.flip };
+} catch {}
+const SLOTS = [['run', '달리는 중', 'CI 가 도는 동안'], ['pass', '결승 통과', 'CI 통과, 머지 대기'], ['crash', '충돌', '다른 PR 과 부딪힘'], ['fail', 'CI 실패', 'CI 가 실패해 멈춤']];
+const SLOT_IMG = {};
+for (const [k] of SLOTS) { const v = lsGet('prci.rideImg.' + k); if (IMG_OK.test(v)) SLOT_IMG[k] = v; }
+const SLOT_OF = { run: 'run', wait: 'pass', crash: 'crash', fail: 'fail' };
+const imgOf = (k) => (k === 'custom' && RIDE_IMG ? { img: RIDE_IMG, flip: RIDE_FLIP } : k === 'shared' && SHARED ? SHARED : null);
+let RIDE = store.get(RIDE_KEY);
+if (!RIDE && SHARED) RIDE = 'shared';
+if ((RIDE === 'custom' || RIDE === 'shared') ? !imgOf(RIDE) : (RIDE !== 'race' && !RIDES[RIDE])) RIDE = 'race';
+const RIDE_NAMES = { race: '레이싱카', bike: '자전거', cart: '리어카', run: '달리기' };
+function rideMarkup(wreck, style, slot) {
+  const im = slot && SLOT_IMG[slot] ? { img: SLOT_IMG[slot], flip: false } : imgOf(RIDE);
+  if (im) return '<img class="ride-img' + (wreck ? ' wreck' : '') + (im.flip ? ' flip' : '') + '" src="' + im.img + '" alt="">';
+  const st = style ? ' style="' + style + '"' : '';
+  return RIDE === 'race' ? '<svg' + st + '><use href="#' + (wreck ? 'wreck' : 'car') + '"/></svg>' : '<svg viewBox="0 0 80 40"' + st + '>' + RIDES[RIDE][wreck ? 'w' : 'b'] + '</svg>';
+}
+function applyRide() {
+  for (const c of [...document.body.classList]) if (c.startsWith('ride-')) document.body.classList.remove(c);
+  document.body.classList.add('ride-' + (RIDE === 'shared' ? 'custom' : RIDE));
+  $('rides').innerHTML = Object.entries(RIDE_NAMES).map(([k, name]) => {
+    const keep = RIDE; RIDE = k; const pic = rideMarkup(false, 'color:#7aa7ff'); RIDE = keep;
+    return `<button type="button" role="radio" data-ride="${k}" aria-checked="${k === RIDE}"><span class="prev">${pic}</span><b>${name}</b></button>`;
+  }).join('')
+    + (SHARED ? `<button type="button" role="radio" data-ride="shared" aria-checked="${RIDE === 'shared'}"><span class="prev"><img class="ride-img${SHARED.flip ? ' flip' : ''}" src="${SHARED.img}" alt=""></span><b>${esc(SHARED.name)}</b></button>` : '')
+    + (RIDE_IMG ? `<div role="radio" tabindex="0" data-ride="custom" aria-checked="${RIDE === 'custom'}"><span class="prev"><img class="ride-img" src="${RIDE_IMG}" alt=""></span><b class="rname" contenteditable="plaintext-only" spellcheck="false" title="눌러서 이름 바꾸기" aria-label="이미지 이름">${esc(RIDE_NAME || '내 이미지')}</b></div>` : '');
+  $('rideImgDel').hidden = !RIDE_IMG;
+  $('slots').innerHTML = SLOTS.map(([k, name, desc]) => '<div class="slot"><span class="sp">' + (SLOT_IMG[k] ? '<img class="ride-img" src="' + SLOT_IMG[k] + '" alt="">' : '<svg viewBox="0 0 80 40" style="color:#7aa7ff"><use href="#' + (k === 'crash' || k === 'fail' ? 'wreck' : 'car') + '"/></svg>') + '</span><span><b>' + name + '</b><span class="s">' + desc + '</span><br><label>' + (SLOT_IMG[k] ? '바꾸기' : '올리기') + '<input type="file" data-slot="' + k + '" accept="image/png,image/gif,image/webp,image/jpeg,image/svg+xml"></label>' + (SLOT_IMG[k] ? '<button type="button" class="del" data-slotdel="' + k + '">지우기</button>' : '') + '</span></div>').join('');
+}
+function openSide(on) {
+  $('side').classList.toggle('open', on); $('side').setAttribute('aria-hidden', String(!on));
+  $('sideMask').hidden = !on; $('settingsBtn').setAttribute('aria-expanded', String(on));
+  if (on) $('sideClose').focus();
+}
+
+function carSvg(p) {
+  const s = p.r.state;
+  const color = s === 'crash' ? 'var(--red)' : s === 'fail' ? 'var(--grey)' : s === 'wait' ? 'var(--green)' : s === 'done' ? '#a78bfa' : p.mine ? 'var(--blue)' : '#e9ecf1';
+  return (s === 'crash' || s === 'fail') && ['bike', 'cart', 'run'].includes(RIDE) && !SLOT_IMG[SLOT_OF[s]] ? sceneSvg(s) : rideMarkup(s === 'crash' || s === 'fail', `color:${color}`, SLOT_OF[s]) + (imgOv(s) ? overlaySvg(s) : '');
+}
+
+
+const FX_PLAYED = new Set();
+const fxFirst = (kind, n) => { const k = kind + ':' + n; if (FX_PLAYED.has(k)) return false; FX_PLAYED.add(k); return true; };
+const TL = '<span class="tl a"></span><span class="tl b"></span>';
+const EXH = '<i class="ex"></i><i class="ex d"></i>';
+const DUSTI = '<i class="dust"></i><i class="dust d"></i><i class="dust e"></i>';
+const carish = (s) => RIDE === 'race' && !SLOT_IMG[SLOT_OF[s]];
+const sceneOf = (s) => ['bike', 'cart', 'run'].includes(RIDE) && !SLOT_IMG[SLOT_OF[s]];
+const imgOv = (s) => (s === 'crash' || s === 'fail') && !carish(s) && !sceneOf(s);
+function overlaySvg(s) {
+  const crash = s === 'crash';
+  const m = crash
+    ? '<g stroke="#ff5a4a" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M52 5 q2 -1 2 -3 M58 5 q-2 -1 -2 -3 M52 9 q2 1 2 3 M58 9 q-2 1 -2 3"/></g>'
+    : '<circle class="dt" cx="50" cy="6" r="1.5" fill="#cfd5df"/><circle class="dt d2" cx="55" cy="6" r="1.5" fill="#cfd5df"/><circle class="dt d3" cx="60" cy="6" r="1.5" fill="#cfd5df"/>';
+  return '<svg class="dej dej-ov" viewBox="0 0 80 40"><path class="sweat" d="M44 4 q-1.8 3 0 4.2 q1.8 -1.2 0 -4.2z" fill="#7fc4ff"/>' + m + '</svg>';
+}
+// 충돌 때 끼어드는 차와, 부딪히기 직전까지 달리던 차(처음 한 번만 그린다)
+const NONCAR = () => RIDE === 'bike' || RIDE === 'cart' || RIDE === 'run';
+const rideCar = (color) => rideMarkup(false, 'color:' + color, 'run');
+const rivalCars = () => '<div class="car pre" style="color:var(--red)">' + (carish('run') ? TL : '') + rideCar('var(--red)') + '</div><div class="car oth" style="color:#7aa7ff">' + (carish('run') ? TL + '<svg><use href="#car"/></svg>' : rideCar('#7aa7ff')) + '</div>';
+// 자전거·리어카·달리기: 불 대신, 허리를 짚고 선 사람 옆에 쓰러진 탈것
+function sceneSvg(kind) {
+  const crash = kind === 'crash';
+  const px = RIDE === 'run' ? 38 : 60;
+  const x = px;
+  const person = '<g class="pp">'
+    + '<path d="M' + (x - 3) + ' 25 L' + (x - 4) + ' 31 L' + (x - 6) + ' 36" stroke="' + LEG2 + '" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<path d="M' + x + ' 25 L' + (x + 3) + ' 31 L' + (x + 2) + ' 36" stroke="' + LEG1 + '" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<path d="M' + x + ' 25 L' + (x + 5) + ' 14" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>'
+    + '<path d="M' + (x + 4) + ' 16 L' + (x - 5) + ' 19 L' + (x - 1) + ' 23" stroke="' + SKIN + '" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<path d="M' + (x + 6) + ' 16 L' + (x + 10) + ' 22 L' + (x + 5) + ' 28" stroke="' + SKIN + '" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>'
+    + '<g class="head"><circle cx="' + (x + 8) + '" cy="9" r="3.7" fill="' + SKIN + '"/><path d="M' + (x + 4.5) + ' 9 A3.7 3.7 0 0 1 ' + (x + 11.5) + ' 6.8 Q' + (x + 8) + ' 5.4 ' + (x + 4.5) + ' 9Z" fill="' + DARK + '"/>'
+    + '<path d="M' + (x + 4.4) + ' 7.6 L' + (x + 11.6) + ' 6.6" stroke="#ff4d4d" stroke-width="1.5"/>'
+    + '<path d="M' + (x + 8.6) + ' 8 l2 .9 -2 .9" stroke="' + DARK + '" stroke-width=".9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    + '<path d="M' + (x + 9) + ' 11.6 q1 -.8 2 0" stroke="' + DARK + '" stroke-width=".8" fill="none" stroke-linecap="round"/></g></g>'
+    + '<g class="pain" stroke="#ff7a6a" stroke-width="1.4" stroke-linecap="round"><path d="M' + (x - 8) + ' 21 l-3 -1.5 M' + (x - 8) + ' 24 l-3.5 0 M' + (x - 7) + ' 27 l-3 1.5"/></g>';
+  const mark = crash
+    ? '<g class="ang" stroke="#ff5a4a" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M' + (px + 15) + ' 3 q2 -1 2 -3 M' + (px + 21) + ' 3 q-2 -1 -2 -3 M' + (px + 15) + ' 7 q2 1 2 3 M' + (px + 21) + ' 7 q-2 1 -2 3"/></g>'
+    : '<circle class="dt" cx="' + (px + 15) + '" cy="3" r="1.4" fill="#cfd5df"/><circle class="dt d2" cx="' + (px + 19.5) + '" cy="3" r="1.4" fill="#cfd5df"/><circle class="dt d3" cx="' + (px + 24) + '" cy="3" r="1.4" fill="#cfd5df"/>';
+  const sweat = '<path class="sweat" d="M' + (px + 4) + ' 3 q-1.8 3 0 4.2 q1.8 -1.2 0 -4.2z" fill="#7fc4ff"/>';
+  const tip = crash ? -32 : -14;
+  const obj = RIDE === 'bike' ? '<g transform="translate(2 14) rotate(' + tip + ' 24 22) scale(.62)">' + BIKE_BODY + '</g>'
+    : RIDE === 'cart' ? '<g transform="translate(0 13) rotate(' + (tip / 2) + ' 25 20) scale(.62)">' + CART_BODY + CART_FRAME + '</g>' : '';
+  return '<svg class="dej" viewBox="0 0 80 40" style="color:' + (crash ? 'var(--red)' : 'var(--grey)') + '">' + obj + person + sweat + mark + '</svg>';
+}
+const SMOKES = [[-8, -2, 0], [5, 3, .4], [-2, -1, .8], [9, 2, 1.2], [-5, -3, 1.5]].map(([x, dx, d]) => '<i class="smk" style="--x:' + x + 'px;--dx:' + dx + 'px;--d:' + d + 's"></i>').join('');
+function skidSvg(cls, vw, paths) { return '<svg class="skid ' + cls + '" viewBox="0 0 ' + vw + ' 44" preserveAspectRatio="none">' + paths + '</svg>'; }
+function prints(n, x0, step) { let f = ''; for (let i = 0; i < n; i++) f += '<ellipse class="fp" cx="' + (x0 + i * step) + '" cy="' + (i % 2 ? 31 : 21) + '" rx="1.6" ry="2.4"/>'; return f; }
+function skOk() {
+  if (RIDE === 'bike') return skidSvg('sk-ok thin', 100, '<path d="M0,28 C14,26 22,31 38,28 S66,30 100,28"/>');
+  if (RIDE !== 'race' && RIDE !== 'bike' && RIDE !== 'run') return skidSvg('sk-ok dsh', 100, '<path d="M0,17 C10,17 20,20 100,19"/><path d="M0,31 C10,31 20,34 100,33"/>');
+  if (RIDE === 'run') return skidSvg('sk-ok', 100, prints(8, 6, 9) + '<path d="M78,20 C86,20 93,22 100,22"/><path d="M78,32 C86,32 93,34 100,34"/>');
+  return SK_OK;
+}
+function skHit() {
+  if (RIDE === 'bike') return skidSvg('sk-hit thin', 190, '<path d="M0,24 C30,24 50,31 82,22 S132,36 190,27"/>');
+  if (RIDE !== 'race' && RIDE !== 'bike' && RIDE !== 'run') return skidSvg('sk-hit dsh', 190, '<path d="M0,15 C45,15 55,22 105,22 S160,19 190,19"/><path d="M0,31 C45,31 55,38 105,38 S160,35 190,35"/>');
+  if (RIDE === 'run') return skidSvg('sk-hit', 190, prints(11, 6, 10) + '<path d="M120,21 C140,21 160,24 190,24"/><path d="M120,32 C140,32 160,35 190,35"/>');
+  return SK_HIT;
+}
+function laneFx(p, s, play, pos) {
+  const car = carish(s);
+  if (s === 'wait') return skOk() + '<i class="ts"></i><i class="ts b" style="--y:-6px"></i><i class="ts c" style="--y:6px"></i>';
+  if (s === 'crash') return skHit() + (car ? SMOKES : '') + (play ? rivalCars() + (car ? BURST + DB : BUMP) : '');
+  if (s === 'fail') return car ? FIRE + '<i class="smk g"></i><i class="smk g" style="--d:1.2s"></i>' : '';
+  return '';
+}
+
+const BURST = "<svg class=\"burst\" viewBox=\"0 0 1 1\"><circle class=\"bf\" r=\"9\" fill=\"#fff\"/><polygon class=\"bs\" points=\"0,-24 4,-8 22,-11 9,0 22,11 4,8 0,24 -4,8 -22,11 -9,0 -22,-11 -4,-8\" fill=\"#fff1b8\"/><circle class=\"bb b1\" r=\"12\" cx=\"-3\" cy=\"2\" fill=\"#ff8a1f\"/><circle class=\"bb b2\" r=\"9\" cx=\"6\" cy=\"-4\" fill=\"#e8321a\"/><circle class=\"bb b3\" r=\"8\" cx=\"-2\" cy=\"-6\" fill=\"#ffc83d\"/><circle class=\"br\" r=\"10\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/><g transform=\"rotate(0)\"><line class=\"sk\" x1=\"8\" y1=\"0\" x2=\"26\" y2=\"0\" stroke=\"#ffd88a\" stroke-width=\"1.8\" stroke-linecap=\"round\" style=\"--d:28px\"/></g><g transform=\"rotate(44)\"><line class=\"sk\" x1=\"8\" y1=\"0\" x2=\"20\" y2=\"0\" stroke=\"#ffd88a\" stroke-width=\"1.8\" stroke-linecap=\"round\" style=\"--d:35px\"/></g><g transform=\"rotate(72)\"><line class=\"sk\" x1=\"8\" y1=\"0\" x2=\"20\" y2=\"0\" stroke=\"#ffd88a\" stroke-width=\"1.8\" stroke-linecap=\"round\" style=\"--d:42px\"/></g><g transform=\"rotate(116)\"><line class=\"sk\" x1=\"8\" y1=\"0\" x2=\"26\" y2=\"0\" stroke=\"#ffd88a\" stroke-width=\"1.8\" stroke-linecap=\"round\" style=\"--d:49px\"/></g><g transform=\"rotate(144)\"><line class=\"sk\" x1=\"8\" y1=\"0\" x2=\"20\" y2=\"0\" stroke=\"#ffd88a\" stroke-width=\"1.8\" stroke-linecap=\"round\" style=\"--d:32px\"/></g><g transform=\"rotate(188)\"><line class=\"sk\" x1=\"8\" y1=\"0\" x2=\"20\" y2=\"0\" stroke=\"#ffd88a\" stroke-width=\"1.8\" stroke-linecap=\"round\" style=\"--d:39px\"/></g><g transform=\"rotate(216)\"><line class=\"sk\" x1=\"8\" y1=\"0\" x2=\"26\" y2=\"0\" stroke=\"#ffd88a\" stroke-width=\"1.8\" stroke-linecap=\"round\" style=\"--d:46px\"/></g><g transform=\"rotate(260)\"><line class=\"sk\" x1=\"8\" y1=\"0\" x2=\"20\" y2=\"0\" stroke=\"#ffd88a\" stroke-width=\"1.8\" stroke-linecap=\"round\" style=\"--d:29px\"/></g><g transform=\"rotate(288)\"><line class=\"sk\" x1=\"8\" y1=\"0\" x2=\"20\" y2=\"0\" stroke=\"#ffd88a\" stroke-width=\"1.8\" stroke-linecap=\"round\" style=\"--d:36px\"/></g><g transform=\"rotate(332)\"><line class=\"sk\" x1=\"8\" y1=\"0\" x2=\"26\" y2=\"0\" stroke=\"#ffd88a\" stroke-width=\"1.8\" stroke-linecap=\"round\" style=\"--d:43px\"/></g></svg>", DB = "<i class=\"db\" style=\"--x:60px;--y:-16px;--r:540deg\"></i><i class=\"db\" style=\"--x:46px;--y:18px;--r:-420deg\"></i><i class=\"db\" style=\"--x:-24px;--y:-18px;--r:300deg\"></i><i class=\"db\" style=\"--x:80px;--y:4px;--r:720deg\"></i><i class=\"db\" style=\"--x:30px;--y:-24px;--r:-360deg\"></i>", FIRE = "<span class=\"fire\"><svg viewBox=\"0 0 1 1\"><defs><linearGradient id=\"fo\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#e8321a\"/><stop offset=\".45\" stop-color=\"#ff7a1a\"/><stop offset=\"1\" stop-color=\"#ffb02e\"/></linearGradient><radialGradient id=\"fg\"><stop offset=\"0\" stop-color=\"#ff8a2a\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#ff8a2a\" stop-opacity=\"0\"/></radialGradient></defs><ellipse class=\"fgl\" cx=\"-24\" cy=\"-2\" rx=\"32\" ry=\"12\" fill=\"url(#fg)\"/><g transform=\"translate(-42,0) scale(0.56)\"><g class=\"tg\" style=\"animation-duration:0.5s;animation-delay:-0.1s\"><path d=\"M0,0 C-7,0 -9,-7 -6,-13 C-4,-17 -3,-20 -1,-26 C1,-21 4,-18 6,-13 C9,-7 7,0 0,0Z\" fill=\"url(#fo)\"/><path d=\"M0,0 C-7,0 -9,-7 -6,-13 C-4,-17 -3,-20 -1,-26 C1,-21 4,-18 6,-13 C9,-7 7,0 0,0Z\" transform=\"scale(.62)\" fill=\"#ffc83d\"/><path d=\"M0,0 C-7,0 -9,-7 -6,-13 C-4,-17 -3,-20 -1,-26 C1,-21 4,-18 6,-13 C9,-7 7,0 0,0Z\" transform=\"scale(.3)\" fill=\"#fff3b8\"/></g></g><g transform=\"translate(-37,0) scale(0.46)\"><g class=\"tg\" style=\"animation-duration:0.66s;animation-delay:-0.3s\"><path d=\"M0,0 C-7,0 -9,-7 -6,-13 C-4,-17 -3,-20 -1,-26 C1,-21 4,-18 6,-13 C9,-7 7,0 0,0Z\" fill=\"url(#fo)\"/><path d=\"M0,0 C-7,0 -9,-7 -6,-13 C-4,-17 -3,-20 -1,-26 C1,-21 4,-18 6,-13 C9,-7 7,0 0,0Z\" transform=\"scale(.62)\" fill=\"#ffc83d\"/><path d=\"M0,0 C-7,0 -9,-7 -6,-13 C-4,-17 -3,-20 -1,-26 C1,-21 4,-18 6,-13 C9,-7 7,0 0,0Z\" transform=\"scale(.3)\" fill=\"#fff3b8\"/></g></g><g transform=\"translate(-9,0) scale(0.54)\"><g class=\"tg\" style=\"animation-duration:0.58s;animation-delay:-0.05s\"><path d=\"M0,0 C-7,0 -9,-7 -6,-13 C-4,-17 -3,-20 -1,-26 C1,-21 4,-18 6,-13 C9,-7 7,0 0,0Z\" fill=\"url(#fo)\"/><path d=\"M0,0 C-7,0 -9,-7 -6,-13 C-4,-17 -3,-20 -1,-26 C1,-21 4,-18 6,-13 C9,-7 7,0 0,0Z\" transform=\"scale(.62)\" fill=\"#ffc83d\"/><path d=\"M0,0 C-7,0 -9,-7 -6,-13 C-4,-17 -3,-20 -1,-26 C1,-21 4,-18 6,-13 C9,-7 7,0 0,0Z\" transform=\"scale(.3)\" fill=\"#fff3b8\"/></g></g><g transform=\"translate(-4,0) scale(0.42)\"><g class=\"tg\" style=\"animation-duration:0.72s;animation-delay:-0.4s\"><path d=\"M0,0 C-7,0 -9,-7 -6,-13 C-4,-17 -3,-20 -1,-26 C1,-21 4,-18 6,-13 C9,-7 7,0 0,0Z\" fill=\"url(#fo)\"/><path d=\"M0,0 C-7,0 -9,-7 -6,-13 C-4,-17 -3,-20 -1,-26 C1,-21 4,-18 6,-13 C9,-7 7,0 0,0Z\" transform=\"scale(.62)\" fill=\"#ffc83d\"/><path d=\"M0,0 C-7,0 -9,-7 -6,-13 C-4,-17 -3,-20 -1,-26 C1,-21 4,-18 6,-13 C9,-7 7,0 0,0Z\" transform=\"scale(.3)\" fill=\"#fff3b8\"/></g></g><circle class=\"em\" cx=\"-40\" cy=\"-12\" r=\"1.4\" fill=\"#ffc24d\" style=\"--x:-6px;animation-delay:0s\"/><circle class=\"em\" cx=\"-8\" cy=\"-14\" r=\"1.4\" fill=\"#ffc24d\" style=\"--x:8px;animation-delay:0.6s\"/><circle class=\"em\" cx=\"-42\" cy=\"-14\" r=\"1.4\" fill=\"#ffc24d\" style=\"--x:-9px;animation-delay:1s\"/><circle class=\"em\" cx=\"-6\" cy=\"-12\" r=\"1.4\" fill=\"#ffc24d\" style=\"--x:6px;animation-delay:0.3s\"/></svg></span>", BUMP = "<svg class=\"burst\" viewBox=\"0 0 1 1\"><circle class=\"bf\" r=\"7\" fill=\"#fff\"/><polygon class=\"bs\" points=\"0,-18 3,-6 16,-8 7,0 16,8 3,6 0,18 -3,6 -16,8 -7,0 -16,-8 -3,-6\" fill=\"#fff1b8\"/><circle class=\"bd\" r=\"8\" cx=\"-8\" cy=\"2\" fill=\"#cdb894\"/><circle class=\"bd b2\" r=\"7\" cx=\"6\" cy=\"-3\" fill=\"#bfa883\"/><circle class=\"bd b3\" r=\"6\" cx=\"-1\" cy=\"5\" fill=\"#d6c3a0\"/><circle class=\"br\" r=\"8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\"/></svg>", SK_OK = "<svg class=\"skid sk-ok\" viewBox=\"0 0 100 44\" preserveAspectRatio=\"none\"><path d=\"M0,15 C10,15 20,21 100,20\"/><path d=\"M0,29 C10,29 20,35 100,34\"/></svg>", SK_HIT = "<svg class=\"skid sk-hit\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0,15 C45,15 55,22 105,22 S160,19 190,19\"/><path d=\"M0,29 C45,29 55,36 105,36 S160,33 190,33\"/></svg>";
+// ── 충돌 알림 ──
+const NOTIFY_KEY = 'prci.notify', SEEN_KEY = 'prci.alerted';
+const canNotify = () => 'Notification' in window;
+// 알림을 켜는 순간 시험 알림을 한 번 보내, 실제로 화면에 뜨는지 바로 보게 한다. 막혀 있으면 푸는 방법을 화면에 적는다.
+function notifyProbe() {
+  const where = IS_MAC ? '시스템 설정 → 알림 → Google Chrome' : 'Windows 설정 → 시스템 → 알림 → Google Chrome';
+  const perm = canNotify() ? Notification.permission : 'denied';
+  let body;
+  if (perm === 'granted') {
+    try { const n = new Notification('알림이 켜졌습니다', { body: '내 PR 이 충돌하거나 CI 가 끝나면 이렇게 알립니다.', tag: 'prci-probe' }); setTimeout(() => n.close(), 8000); } catch {}
+    body = `방금 시험 알림을 보냈습니다. 화면 구석에 안 떴다면 ${where} 가 켜져 있는지, 방해 금지(집중 모드)가 꺼져 있는지 확인하세요.`;
+  } else {
+    body = `${perm === 'default' ? '알림 허용 창에서 아직 허용을 고르지 않았습니다.' : '크롬이 이 페이지의 알림을 막고 있습니다.'} 주소창 왼쪽 아이콘 → 사이트 설정 → 알림 → 허용으로 바꾼 뒤 새로 고침하세요. 파일로 연 페이지는 크롬이 알림 허용을 못 하게 할 수 있습니다 — 그때도 이 화면 안 알림과 탭 제목 깜빡임으로는 알립니다.`;
+  }
+  const box = document.createElement('div'); box.className = 'alert';
+  box.innerHTML = `<b>${perm === 'granted' ? '알림 켜짐' : '브라우저 알림이 막혀 있습니다'}</b><p>${esc(body)}</p><div class="alert-act"><button type="button">닫기</button></div>`;
+  box.querySelector('button').onclick = () => box.remove();
+  $('alerts').prepend(box);
+}
+function notifyLabel() {
+  const on = store.get(NOTIFY_KEY) === 'on', perm = canNotify() ? Notification.permission : 'denied';
+  $('notifyLabel').textContent = !on ? '알림 켜기' : perm === 'granted' ? '알림 켜짐' : '화면 알림만';
+  $('notifyBtn').classList.toggle('on', on);
+  $('notifyBtn').title = !on ? '내 PR 이 충돌하거나 CI 가 끝나면 알립니다' : perm === 'granted' ? '누르면 알림을 끕니다' : '브라우저 알림이 막혀 있어 이 화면 안에만 알립니다. 누르면 끕니다';
+}
+async function toggleNotify() {
+  if (store.get(NOTIFY_KEY) === 'on') { store.set(NOTIFY_KEY, 'off', true); notifyLabel(); return; }
+  store.set(NOTIFY_KEY, 'on', true);
+  if (canNotify() && Notification.permission === 'default') { try { await Notification.requestPermission(); } catch {} }
+  notifyLabel(); notifyProbe(); refresh();
+}
+const seen = (() => { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}'); } catch { return {}; } })();
+function markSeen(k) { seen[k] = Date.now(); for (const [x, at] of Object.entries(seen)) if (Date.now() - at > 2 * 86400e3) delete seen[x]; try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch {} }
+let titleTimer = null;
+function blinkTitle() {
+  if (titleTimer || !document.hidden) return;
+  const base = document.title; let on = false;
+  titleTimer = setInterval(() => { on = !on; document.title = on ? '⚠ ' + (blinkTitle.text || '알림') : base; }, 900);
+  const stop = () => { if (!document.hidden) { clearInterval(titleTimer); titleTimer = null; document.title = base; document.removeEventListener('visibilitychange', stop); } };
+  document.addEventListener('visibilitychange', stop);
+}
+function alertOnce(key, a) {
+  if (seen[key]) return; markSeen(key);
+  const pr = safeUrl(a.url), run = a.run ? safeUrl(a.run) : '#';
+  const box = document.createElement('div'); box.className = 'alert';
+  box.innerHTML = `<b>${esc(a.title)}</b><p>${esc(a.body)}</p><div class="alert-act">${run !== '#' ? `<a href="${esc(run)}" target="_blank" rel="noopener noreferrer">CI 실행 보기 · 취소</a>` : ''}<a href="${esc(pr)}" target="_blank" rel="noopener noreferrer">PR 열기</a><button type="button">닫기</button></div>`;
+  box.querySelector('button').onclick = () => box.remove();
+  $('alerts').prepend(box);
+  while ($('alerts').children.length > 4) $('alerts').lastElementChild.remove();
+  blinkTitle.text = a.title; blinkTitle();
+  if (canNotify() && Notification.permission === 'granted') {
+    try { const n = new Notification(a.title, { body: a.body, tag: key, requireInteraction: !!a.sticky }); n.onclick = () => { window.focus(); if (pr !== '#') window.open(run !== '#' ? run : pr, '_blank', 'noopener'); n.close(); }; } catch {}
+  }
+}
+function checkAlerts(prs) {
+  if (DEMO || store.get(NOTIFY_KEY) !== 'on') return;
+  for (const p of prs.filter((x) => x.mine && !x.draft)) {
+    const v = p.verify, runKey = p.number + '@' + (v?.startedAt || p.committedDate), run = v?.detailsUrl;
+    // 충돌은 처음 본 순간 바로 알린다(지난 일이라도). CI 결과는 끝난 지 15분 안의 것만 알린다 — 페이지를 처음 열 때 옛 결과가 쏟아지지 않게.
+    const fresh = v?.completedAt && Date.now() - t(v.completedAt) < 15 * 60000;
+    if (p.r.doomed) alertOnce('doom:' + runKey, { title: `#${p.number} 충돌 — 이대로면 실패합니다`, body: 'main 과 같은 파일이 충돌합니다. CI 를 취소하고 main 을 받아 충돌을 풀어 주세요.', url: p.url, run, sticky: true });
+    else if (p.r.state === 'crash') alertOnce('crash:' + runKey, { title: `#${p.number} main 과 충돌`, body: 'main 을 받아 충돌을 풀어야 머지됩니다.', url: p.url, run, sticky: true });
+    else if (p.r.state === 'wait' && fresh) alertOnce('pass:' + runKey, { title: `#${p.number} CI 통과`, body: `${mins(t(v.completedAt) - t(v.startedAt))}분 걸렸습니다${p.scope ? ' · ' + scopeText(p.scope) : ''}. 머지할 수 있습니다.`, url: p.url, run });
+    else if (p.r.state === 'fail' && fresh) alertOnce('fail:' + runKey, { title: `#${p.number} ${p.r.label}`, body: p.r.label === 'CI 취소' ? 'CI 가 취소됐습니다. 다시 돌려야 머지할 수 있습니다.' : 'CI 로그에서 실패한 단계를 확인하세요.', url: p.url, run });
+    // 알림은 GitHub mergeable 이 CONFLICTING 일 때만 울린다(위 두 줄). 같은 파일 겹침·먼저 끝날 상대 같은 예측은 화면에만 보인다.
+  }
+}
+
+function render() {
+  if (!DATA) return;
+  const now = Date.now(), med = medianMs(DATA);
+  const prs = DATA.open.map((p) => ({ ...p, mine: p.author === DATA.viewer }));
+  prs.forEach((p) => { p.r = race(p, med, now); });
+  // 직전 갱신과 상태를 비교해 바뀐 순간에만 효과를 건다 (처음 열 때는 없음)
+  if (DATA.fetchedAt !== render.seenAt) {
+    const cur = new Map(prs.map((p) => [p.number, p.r.state]));
+    if (PREV) for (const [n, st] of cur) {
+      const was = PREV.get(n);
+      if (was === "run" && (st === "fail" || st === "crash")) FX.set(n, { type: "boom", until: now + 8000 });
+      else if (was && was !== "crash" && st === "crash") FX.set(n, { type: "boom", until: now + 8000 });
+      else if (was === "run" && st === "wait") FX.set(n, { type: "pass", until: now + 6000 });
+    }
+    if (PREV) for (const [n, was] of PREV) {
+      if (!cur.has(n) && (was === "wait" || was === "run") && DATA.merged.some((m) => m.number === n)) CELEB.set(n, now + 7000);
+    }
+    PREV = cur; render.seenAt = DATA.fetchedAt;
+    checkAlerts(prs);
+  }
+  for (const [n, fx] of FX) if (fx.until < now) FX.delete(n);
+  for (const [n, u] of CELEB) if (u < now) CELEB.delete(n);
+  $('updated').textContent = `${DATA.viewer} · ${hhmm(DATA.fetchedAt)} 갱신`;
+
+  const recent = (p) => !p.draft && (p.r.state === 'run'
+    || (p.r.state === 'wait' && now - p.r.end < RECENT_DONE_MS)
+    || (p.r.state === 'fail' && now - p.r.end < RECENT_FAIL_MS)
+    || (p.r.state === 'crash' && p.r.start && now - (p.r.end || now) < RECENT_DONE_MS));
+  const sel = SELECTED != null ? prs.find((p) => p.number === SELECTED) || prs.find((p) => new RegExp(`(^|[^0-9])${SELECTED}([^0-9]|$)`).test(p.branch)) : null;
+  const selRivals = sel ? rivalsOf(sel, prs) : [];
+  const rivalOf = new Map(selRivals.map((x) => [x.who.number, x]));
+  // 고르면 그 PR 과 라이벌만, 안 고르면 최근 움직인 전체
+  const field = sel ? prs.filter((p) => p === sel || rivalOf.has(p.number)) : prs.filter(recent);
+  // 먼저 머지된 라이벌은 결승선에 도착한 차로 올린다
+  for (const x of selRivals.filter((x) => x.merged)) {
+    field.push({ ...x.who, r: { state: 'done', prog: 1, label: `${hhmm(t(x.who.mergedAt))} 머지됨` } });
+  }
+  const order = { done: -1, run: 0, wait: 1, crash: 2, fail: 3, park: 4 };
+  field.sort((a, b) => b.r.prog - a.r.prog || order[a.r.state] - order[b.r.state]);
+
+  const live = prs.filter(recent); // 상태 칸 숫자는 선택과 상관없이 전체 기준
+  const atRisk = live.filter((p) => p.r.state === 'run' && rivalsOf(p, live).some((x) => x.level !== 'yellow')).length;
+  const mergedRecent = DATA.merged.filter((m) => now - t(m.mergedAt) < RECENT_MERGE_MS);
+
+  const cnt = (s) => live.filter((p) => p.r.state === s).length;
+  $('board').innerHTML = [
+    ['s-run', cnt('run'), '실행 중'],
+    ['s-risk', atRisk, '충돌 위험'],
+    ['s-wait', cnt('wait'), '통과 · 머지 대기'],
+    ['s-crash', cnt('crash') + cnt('fail'), '실패'],
+    ['', mergedRecent.length, '최근 1시간 머지'],
+  ].map(([c, n, l]) => `<div class="stat ${c}"><b${n ? '' : ' data-z'}>${n}</b><span>${l}</span></div>`).join('');
+  $('cistat').innerHTML = ciStatLine(DATA);
+  renderTicker(DATA, prs, live);
+
+  $('track').className = 'track' + (sel ? ' focus' : '');
+  $('track').innerHTML = field.length ? field.map((p) => {
+    const pos = `calc(52px + (100% - 58px) * ${p.r.prog.toFixed(3)})`; // 차 앞부분 기준, 출발선에서도 차가 다 보이게
+    const rv = rivalOf.get(p.number);
+    const fx = FX.get(p.number);
+    const carLeft = p.r.state === 'wait' ? 'calc(100% + var(--fin) - 10px)' : p.r.state === 'crash' ? 'calc(var(--p) + 30px)' : pos;
+    const play =(p.r.state === 'wait' || p.r.state === 'crash') && fxFirst(p.r.state, p.number);
+    const cls = ['lane', 'ls-' + p.r.state, play ? 'play' : '', p.r.doomed ? 'doom' : '', fx ? 'fx-' + fx.type : '', p === sel ? 'sel' : '', rv ? 'rival' : '', rv?.level === 'red' || p.r.state === 'crash' ? 'crashy' : ''].join(' ');
+    const s = p.r.state;
+    const byTxt = p.r.by ? `충돌 · #${esc(p.r.by.number)}` : '충돌';
+    const fin = p.r.doomed ? `<small>${byTxt}</small><b class="st-doom">실패 예상</b>` : s === 'run' ? (p.r.overdue ? `<small>예상 초과</small><b>+${mins(now - p.r.start - p.r.med)}분</b>` : `<small>${p.r.prog === 0 ? '대기 · ' : ''}완료 예상</small><b>${hhmm(p.r.eta)}</b>`)
+      : s === 'wait' ? '<small>통과</small><b>머지 대기</b>'
+      : s === 'done' ? '<b class="st-done">✓ 머지됨</b>'
+      : s === 'fail' ? `<small>${esc(p.r.why || '')}</small><b class="st-fail">${esc(p.r.label)}</b>`
+      : s === 'crash' ? `<small>${byTxt}</small><b class="st-crash">실패</b>`
+      : `<b>${esc(p.r.label)}</b>`;
+    return `<div class="${cls}" data-pr="${esc(p.number)}" tabindex="0" role="button" aria-label="PR ${esc(p.number)} ${esc(p.r.label)}">
+      <div class="who"><b>#${esc(p.number)}<a class="go" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener noreferrer" title="GitHub 에서 PR 열기" aria-label="PR ${esc(p.number)} GitHub 에서 열기">↗</a></b><span class="au">${esc(p.author)}</span></div>
+      <div class="road${s === 'run' ? ' rd-run' : ''}" style="--p:${s === 'crash' ? 'min(' + pos + ', calc(100% - 84px))' : pos}">${laneFx(p, s, play, pos)}<div class="car ${p.r.state}${p.r.prog > .5 ? ' lab-l' : ''}" style="left:${carLeft}">${s === 'run' && p.r.prog > 0 ? `<span class="label">${esc(p.r.label)}</span>` : ''}${carish(s) ? (s === 'run' || s === 'wait' ? TL + (s === 'run' ? EXH : '') : '') : (s === 'run' ? DUSTI : '')}${carSvg(p)}</div>${p.r.doomed ? '<span class="barrier" title="main 과 충돌 — 이대로면 머지되지 않음"><svg><use href="#barrier"/></svg></span>' : ''}${s === 'done' ? `<span class="donetxt">✓ ${hhmm(t(p.mergedAt))}에 이미 머지됨</span>` : ''}${fx?.type === 'pass' ? fireworks([[78, 30], [90, 65], [66, 70]], 22) : ''}</div>
+      <div class="finish" title="${esc(whyLong(p))}">${fin}</div></div>`;
+  }).join('') : '<div class="nowrace">지금 실행 중인 CI 가 없습니다.</div>';
+  for (const [n, fx] of FX) {
+    if (fx.type !== "boom" || fx.played) continue;
+    const car = $("track").querySelector("[data-pr=\"" + n + "\"] .car");
+    if (car) requestAnimationFrame(() => { if (!fx.played && boomAt(car)) fx.played = true; });
+  }
+  // 방금 머지된 PR: 경주로 전체에 폭죽 + 알림
+  if (CELEB.size) $("track").insertAdjacentHTML("beforeend", fireworks([[20, 25], [50, 15], [80, 30], [35, 70], [65, 75]], 46));
+  $("toast").innerHTML = CELEB.size ? "<div>" + [...CELEB.keys()].map((n) => "#" + n).join(" · ") + " 머지 완료! 축하합니다</div>" : "";
+
+  $('flags').innerHTML = mergedRecent.length ? `<span class="muted">최근 머지</span>` + mergedRecent.map((m) => `<span class="tag">${link(m)} ${hhmm(t(m.mergedAt))}</span>`).join('') : '';
+
+  // 맞대결
+  if (sel) {
+    const rv = rivalsOf(sel, prs);
+    const head = `<div class="vs"><b>${link(sel)}</b> <span>${esc(sel.title)}</span> <a class="openpr" href="${esc(safeUrl(sel.url))}" target="_blank" rel="noopener noreferrer">PR 열기 ↗</a> <span class="tag ${{ run: sel.r.doomed ? 't-red' : 't-blue', wait: 't-green', crash: 't-red', fail: '', park: '' }[sel.r.state]}">${esc(sel.r.doomed ? '실패 예상' : sel.r.label)}${sel.r.state === 'run' && !sel.r.doomed ? ' · ' + etaText(sel.r) : ''}</span></div>`;
+    const lines = rv.length ? rv.map((x) => `<div><span class="tag ${{ red: 't-red', orange: 't-orange', yellow: 't-yellow' }[x.level]}">${{ red: '먼저 머지됨', orange: '충돌 위험', yellow: '겹침' }[x.level]}</span>
+        <b>${link(x.who)}</b> <span class="muted small">${esc(x.who.author)} · ${esc(x.why)}</span>
+        <details><summary class="small muted">같은 파일 ${x.files.length}개</summary><div class="files">${x.files.map(esc).join('<br>')}</div></details></div>`).join('')
+      : '<div class="muted">같은 파일을 고치는 PR 이 없습니다. 올려도 됩니다.</div>';
+    $('duel').innerHTML = `<div class="duel">${head}${sel.conflicting ? `<div><span class="tag t-red">${sel.r.doomed ? '실패 예상 이유' : '실패 이유'}</span> <span class="small">${esc(whyLong(sel))}</span></div>` : ''}${lines}</div>`;
+  } else if (SELECTED != null) {
+    $('duel').innerHTML = `<div class="duel">열린 PR 중에 ${esc(SELECTED)} 번이 없습니다.</div>`;
+  } else $('duel').innerHTML = '';
+
+  const mine = prs.filter((p) => p.mine);
+  const msText = (p) => (p.r.doomed ? '실패 예상' : p.r.state === 'run' ? 'CI 진행 중' : p.r.state === 'crash' ? '실패' : p.r.label);
+  const stallOf = (p, withAuthor, no, tip) => `<button type="button" data-pr="${esc(p.number)}"${tip ? ` title="${esc(tip)}"` : ''} class="stall${withAuthor ? ' wa' : ''}${p === sel ? ' sel' : ''}" aria-label="PR ${esc(p.number)} ${esc(p.title)}">
+      <span class="pcar${p.draft ? ' service' : ''}" ${p.draft ? 'title="초안 — 아직 정비 중입니다"' : ''}>${carSvg(p)}</span><span class="plate">#${esc(p.number)}</span><span class="ttl" title="${esc(p.title)}">${esc(p.title)}</span>${withAuthor ? `<span class="au">${esc(p.author)}</span>` : ''}
+      <span class="mss">${no ? `<em class="ms" title="머지 추천 순서">${no}번째</em>` : ''}${p.scope && !p.draft ? `<em class="ms sc${p.scope.full ? ' full' : ''}" title="이 PR 의 CI 가 패키지 테스트를 ${p.scope.full ? '전부' : '바뀐 곳과 관련된 것만'} 돌렸습니다">${esc(p.scope.full ? '전체 패키지' : '패키지 ' + p.scope.pkgs + '개')}</em>` : ''}<em class="ms ms-${esc(p.r.state)}${p.r.doomed ? ' doom' : ''}">${esc(p.draft ? '초안' : msText(p))}</em></span></button>`;
+  let stalls;
+  if (MINE_SORT === 'order' && mine.length) {
+    // 머지 순서 추천 — 같은 파일을 고치는 내 PR 을 묶음으로 모아 보여 준다
+    const { order, groups, held, mo } = mergePlan(prs);
+    const idx = new Map(order.map((p, i) => [p, i]));
+    const tipOf = (p) => {
+      const others = mo.get(p) || [], i = idx.get(p), names = (xs) => xs.map((o) => '#' + o.number).join('·');
+      const earlier = others.filter((o) => idx.get(o) < i), later = others.filter((o) => idx.get(o) > i);
+      return [earlier.length ? `${names(earlier)} 가 먼저 머지되면 main 을 받아 충돌을 확인해야 합니다.` : '', later.length ? `이 PR 이 먼저 머지되면 ${names(later)} 가 main 을 받아야 합니다.` : '', p.mergeable === 'UNKNOWN' ? 'GitHub 가 충돌 여부를 계산하는 중입니다.' : ''].filter(Boolean).join(' ');
+    };
+    stalls = [];
+    for (const g of groups) { stalls.push(`<div class="mgroup"><b>${esc(g.title)}</b> <span class="small muted">${esc(g.sub)}</span></div>`); for (const p of g.items) stalls.push(stallOf(p, false, idx.get(p) + 1, tipOf(p))); }
+    if (held.length) { stalls.push('<div class="mgroup"><b>순서에서 뺀 PR</b> <span class="small muted">충돌·CI 실패·초안이라 머지 순서에 넣지 않았습니다.</span></div>'); for (const h of held) stalls.push(stallOf(h.p, false, 0, h.why)); }
+  } else stalls = mine.slice().sort((a, b) => (t(b.committedDate) || 0) - (t(a.committedDate) || 0)).map((p) => stallOf(p, false));
+  if (!mine.length) stalls.push('<div class="stall empty"><span class="P">P</span><span class="ttl">열린 PR 이 없습니다</span></div>');
+  $('mine').innerHTML = `<div class="garage">${stalls.join('')}</div>`;
+
+  // 다른 PR: 실행 중 → 통과 → 실패 → 시작 전 → 초안, 같은 상태면 최근 커밋 순
+  const rank = (p) => (p.draft ? 9 : { run: 0, wait: 1, crash: 2, fail: 3, park: 4 }[p.r.state] ?? 5);
+  const others = prs.filter((p) => !p.mine).sort((a, b) => rank(a) - rank(b) || (t(b.committedDate) || 0) - (t(a.committedDate) || 0));
+  const shown = OTHERS_ALL ? others : others.slice(0, OTHERS_FIRST);
+  $('othersCount').textContent = others.length ? `${others.length}개` : '';
+  $('others').innerHTML = others.length
+    ? `<div class="garage">${shown.map((p) => stallOf(p, true)).join('')}${others.length > OTHERS_FIRST ? `<button type="button" class="more" id="othersMore">${OTHERS_ALL ? '접기' : `전체 ${others.length}개 보기`}</button>` : ''}</div>`
+    : '<div class="garage"><div class="stall empty"><span class="P">P</span><span class="ttl">다른 열린 PR 이 없습니다</span></div></div>';
+}
+let OTHERS_ALL = false; const OTHERS_FIRST = 8;
+
+// ── 머지 순서 추천 ──
+// GitHub 가 알려 주는 것(CI 결과·충돌 여부·바뀐 파일)만으로 줄을 세운다. CI 가 통과했거나 도는 PR 과 CI 시작 전 PR 을 순서에 넣고(시작 전 PR 은 이 순서대로 CI 를 돌린다), 충돌·실패·초안인 PR 은 뺀다.
+// ① 통과했고 다른 후보와 같은 파일이 없는 PR(언제 머지해도 다른 PR 에 영향 없음) → ② 통과했고 겹침이 있는 PR(먼저 통과한 순) → ③ CI 가 도는 PR(먼저 끝날 순)
+let MINE_SORT = store.get('prci.mineSort') === 'order' ? 'order' : 'new';
+function mergePlan(all) {
+  const prs = all.filter((p) => p.mine); // 내 PR 만 줄 세운다
+  // CI 시작 전(park) PR 도 넣는다 — 이 순서대로 CI 를 돌리면 머지 순서와 같아진다
+  const live = prs.filter((p) => !p.draft && !p.r.doomed && (p.r.state === 'wait' || p.r.state === 'run' || p.r.state === 'park'));
+  const mo = new Map(live.map((p) => [p, live.filter((o) => o !== p && overlap(p.files, o.files).length)]));
+  const stRank = (p) => ({ wait: 0, run: 1, park: 2 }[p.r.state]);
+  const key = (p) => (p.r.state === 'wait' ? p.r.end : p.r.state === 'run' ? p.r.eta : 0);
+  // 시작 전끼리는 겹치는 PR 이 적은 것(머지해도 다른 PR 에 덜 영향) → 번호 순
+  const byRun = (a, b) => stRank(a) - stRank(b) || key(a) - key(b) || (a.r.state === 'park' ? (mo.get(a).length - mo.get(b).length) : 0) || a.number - b.number;
+  // 같은 파일로 이어진 PR 을 한 묶음으로 모은다
+  const seen = new Set(), comps = [];
+  for (const p of live) {
+    if (seen.has(p)) continue;
+    const comp = [], stack = [p]; seen.add(p);
+    while (stack.length) { const x = stack.pop(); comp.push(x); for (const o of mo.get(x)) if (!seen.has(o)) { seen.add(o); stack.push(o); } }
+    comps.push(comp.sort(byRun));
+  }
+  const solo = comps.filter((c) => c.length === 1).map((c) => c[0]);
+  const bundles = comps.filter((c) => c.length > 1).sort((a, b) => byRun(a[0], b[0]));
+  const groups = [];
+  const soloReady = solo.filter((p) => p.r.state === 'wait').sort(byRun), soloRun = solo.filter((p) => p.r.state === 'run').sort(byRun), soloPark = solo.filter((p) => p.r.state === 'park').sort(byRun);
+  if (soloReady.length) groups.push({ title: '겹침 없음 · 바로 머지 가능', sub: '내 다른 PR 과 같은 파일이 없어 합칠 때 충돌할 가능성이 낮습니다(동작까지 서로 무관하다는 뜻은 아닙니다).', ready: true, items: soloReady });
+  bundles.forEach((c, i) => groups.push({ title: `묶음 ${i + 1} · 같은 파일을 고치는 PR ${c.length}건`, sub: '이 안에서는 위에서부터 머지하고, 머지할 때마다 나머지가 main 을 받습니다.' + (c.some((p) => p.r.state === 'park') ? ' CI 시작 전인 PR 은 이 순서대로 CI 를 시작합니다.' : ''), items: c }));
+  if (soloRun.length) groups.push({ title: '겹침 없음 · CI 진행 중', sub: '끝나는 대로 머지하면 됩니다.', items: soloRun });
+  if (soloPark.length) groups.push({ title: '겹침 없음 · CI 시작 전', sub: '다른 PR 과 같은 파일이 없어 어느 것을 먼저 돌려도 됩니다. 번호 순서대로 CI 를 시작합니다.', items: soloPark });
+  const order = groups.flatMap((g) => g.items);
+  const why = (p) => (p.draft ? '초안' : p.r.doomed || p.r.state === 'crash' ? 'main 과 충돌 — main 을 받아 충돌을 풀어야 함' : p.r.state === 'fail' ? p.r.label : '순서를 정할 수 없는 상태');
+  const held = prs.filter((p) => !live.includes(p)).map((p) => ({ p, why: why(p) }));
+  return { order, groups, held, mo };
+}
+// ── 버전별 변경 내역 · 새 버전 알림 ──
+// 새 버전을 낼 때는 이 배열 맨 앞에 항목을 더한다. 화면의 버전 글자와 새 버전 알림이 맨 앞 항목을 따른다.
+const CHANGELOG = [
+  { v: '0.0.5', date: '2026-12-08', items: [
+    ['경주로 차 연출', '달리는 차에 후미등 두 줄과 배기 연기가 붙고, 통과한 차는 스키드 자국을 남기며 결승 칸 안까지 들어가 섭니다. 충돌은 다른 차가 끼어들어 피하려다 부딪혀 터지고 사고차가 남으며, CI 실패 차는 멈춘 채 불과 연기가 납니다. 움직임은 PR 마다 처음 보일 때 한 번만 재생하고, 이후에는 끝난 모습으로 보입니다. 운영체제의 「움직임 줄이기」를 켜면 멈춘 모습만 보입니다.'],
+    ['상황별 내 이미지', '설정에서 달리는 중·결승 통과·충돌·CI 실패마다 다른 이미지를 올릴 수 있습니다. 올리지 않은 상황은 고른 탈것이 그대로 나옵니다. 이 브라우저에만 저장되고 상황마다 1MB 까지입니다.'],
+    ['결승 칸 크기', '결승 칸을 줄이고 글씨를 가운데에 놓았으며, 화면 폭이 좁으면 칸과 차가 함께 작아집니다.'],
+  ] },
+  { v: '0.0.4', date: '2026-12-07', items: [
+    ['머지 순서 추천', '「내 PR」 정렬에서 「머지 순서 추천」을 고르면, 내 PR 만 CI 결과와 같은 파일 겹침으로 분석해 어떤 순서로 머지하면 좋은지 줄 세웁니다. 같은 파일을 고치는 PR 은 한 묶음으로 모아 묶음 단위로 보여 주고, 겹침 없이 통과한 PR 이 맨 앞입니다. 순서에서 뺀 PR 은 이유와 함께 접어서 보여 줍니다. CI 시작 전인 PR 도 순서에 넣어, 추천한 순서대로 CI 를 돌릴 수 있습니다.'],
+    ['오늘의 레이스 중계판', '맨 아래 띠를 경주 중계처럼 바꿨습니다. 오늘의 순위(1위 기록과 더 걸린 시간), 오늘의 최단 기록, 최단 기록 경신, 1위 도전, 완주율, 지금 달리는 선두와 추격, 머지 대기, 사고 알림, 내 차 상황, 머지 순위를 차례로 읽어 줍니다.'],
+    ['오늘의 레이스 띠 보강', '오늘 팀 전체 머지 건수, 최다 머지, 머지한 사람 수, 첫 머지, 변경 파일 수, 가장 많이 고쳐진 파일, 내 머지 건수를 띠에 더했습니다.'],
+    ['오늘 머지 건수 표기 수정', '「오늘 머지 22건」이 한 사람의 건수처럼 읽히던 것을 「팀 전체 22건 중」으로 바꿨습니다.'],
+    ['새 버전 알림', '버전이 오르면 처음 여는 한 번만 화면 오른쪽 위에 바뀐 점을 알려 줍니다.'],
+    ['도움말에 변경 내역', '도움말 왼쪽 목록의 「변경 내역」에서 버전별로 바뀐 점을 봅니다.'],
+  ] },
+  { v: '0.0.3', date: '2026-12-03', note: '이 버전까지는 변경 내역을 따로 남기지 않아, 그때 있던 기능만 요약합니다.', items: [
+    ['경주로 화면', '열린 PR 마다 차 한 대가 CI 진행도만큼 달리고, 통과·실패·충돌이 효과로 보입니다.'],
+    ['같은 파일 겹침 비교', 'PR 을 고르면 같은 파일을 고치는 PR 과 누가 먼저 끝날지 비교합니다.'],
+    ['충돌 알림', '내 PR 이 main 과 충돌하거나 CI 가 끝나면 화면과 브라우저로 알립니다.'],
+    ['설정', '탈것(레이싱카·자전거·리어카·달리기·내 이미지)을 바꿉니다.'],
+    ['도움말', '상황별 예시 화면을 보여 줍니다.'],
+  ] },
+];
+const VERSION = CHANGELOG[0].v, VER_KEY = 'prci.seenVersion', LEGACY_VER = '0.0.3';
+const verCmp = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
+function renderChangelog() {
+  $('changelogBody').innerHTML = CHANGELOG.map((e, i) => `<article class="logv"><h3>v${esc(e.v)} <span class="small muted">${esc(e.date)}</span>${i === 0 ? ' <span class="tag t-blue">현재 버전</span>' : ''}</h3>${e.note ? `<p class="small muted">${esc(e.note)}</p>` : ''}<ul>${e.items.map(([name, desc]) => `<li><b>${esc(name)}</b> — ${esc(desc)}</li>`).join('')}</ul></article>`).join('');
+  for (const el of document.querySelectorAll('.ver')) el.textContent = 'v' + VERSION;
+}
+// 버전이 바뀐 뒤 처음 열 때 한 번만 알린다. 처음 쓰는 사람(저장소 기록이 없음)에게는 알리지 않고, 기록만 남기는 v0.0.3 이하 사용자는 0.0.3 으로 본다.
+function announceVersion() {
+  if (DEMO) return;
+  const last = lsGet(VER_KEY);
+  if (last === VERSION) return;
+  const firstVisit = !last && !lsGet('prci.repo');
+  try { localStorage.setItem(VER_KEY, VERSION); } catch { return; }
+  if (firstVisit) return;
+  const news = CHANGELOG.filter((e) => verCmp(e.v, last || LEGACY_VER) > 0);
+  if (!news.length) return;
+  const box = document.createElement('div'); box.className = 'alert news';
+  box.innerHTML = `<b>v${esc(VERSION)} 으로 올랐습니다</b>${news.map((e) => `<ul>${e.items.map(([name]) => `<li>${esc(name)}</li>`).join('')}</ul>`).join('')}<div class="alert-act"><button type="button" class="newslog">변경 내역 보기</button><button type="button" class="newsx">닫기</button></div>`;
+  box.querySelector('.newsx').onclick = () => box.remove();
+  box.querySelector('.newslog').onclick = () => { box.remove(); openHelp(); demoAct('changelog'); };
+  $('alerts').prepend(box);
+}
+
+function select(n) {
+  SELECTED = SELECTED === n ? null : n;
+  try { history.replaceState(null, '', SELECTED != null ? `#pr-${SELECTED}` : location.pathname + location.search); } catch {}
+  render();
+}
+
+function showLoading() {
+  $('board').innerHTML = Array.from({ length: 5 }, () => '<div class="stat"><i class="skel" style="width:28px;height:22px"></i><i class="skel" style="width:64px;height:11px;margin-top:6px"></i></div>').join('');
+  $('track').className = 'track';
+  $('track').innerHTML = [0, .55, 1.1].map((d, i) => `<div class="lane skel-lane"><div class="who"><i class="skel dark" style="width:44px;height:12px"></i><i class="skel dark" style="width:64px;height:10px;margin-top:5px"></i></div><div class="road"><div class="car loader" style="animation-delay:-${d}s;color:${['#7aa7ff', '#e9ecf1', '#55d58f'][i]}">${rideMarkup(false)}</div></div><div class="finish"></div></div>`).join('')
+    + '<div class="loadmsg">PR 과 CI 상태를 불러오는 중입니다</div>';
+  $('flags').innerHTML = ''; $('duel').innerHTML = '';
+  $('mine').innerHTML = [70, 52, 61].map((w) => `<div class="skel-row"><i class="skel" style="width:46px;height:12px"></i><i class="skel" style="width:${w}%;height:12px"></i></div>`).join('');
+}
+// 알림 안내에서 맥과 윈도의 설정 위치를 가른다.
+const IS_MAC = /Mac|iPhone|iPad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent);
+let BUSY = false, LAST_AT = 0;
+// 알림이 꺼져 있고 다른 탭을 보는 중이면 받아 오지 않는다(돌아오면 바로 한 번 받는다)
+const idle = () => document.hidden && store.get(NOTIFY_KEY) !== 'on';
+async function refresh() {
+  if (DEMO) { render(); return; }
+  if (BUSY || (idle() && DATA)) return;
+  BUSY = true; LAST_AT = Date.now();
+  $('updated').innerHTML = '<span class="spin"></span>불러오는 중…';
+  document.body.classList.add('loading');
+  if (!DATA) showLoading();
+  try { const d = shape(await gql()); if (DEMO) { if (SAVED) SAVED.data = d; return; } DATA = d; render(); }
+  catch (e) {
+    if (e.auth) { logout(); $('gateErr').textContent = e.message; return; }
+    const msg = e.name === 'TimeoutError' ? '30초 안에 응답이 없어 다음 갱신에 다시 받습니다.' : e.message;
+    $('updated').innerHTML = `<span class="err">불러오기 실패: ${esc(msg)}</span>`;
+  } finally { BUSY = false; document.body.classList.remove('loading'); }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && TOKEN && !DEMO && Date.now() - LAST_AT >= nextDelay()) refresh(); else if (!document.hidden && DATA) render(); });
+function showApp(on) { $('gate').hidden = on; for (const id of ['app', 'refresh', 'logout', 'notifyBtn', 'settingsBtn']) $(id).hidden = !on; }
+// CI 가 도는 PR 이 있으면 1분, 없으면 2분마다
+// 알림을 켰고 내 PR 이 열려 있으면 30초마다 받아 충돌을 빨리 알아챈다(질의 한 번 약 2점 · 시간당 한도 5000점).
+const nextDelay = () => store.get(NOTIFY_KEY) === 'on' && (DATA?.open || []).some((p) => p.author === DATA.viewer && !p.isDraft && !p.draft) ? REFRESH_MS / 2
+  : (DATA?.open || []).some((p) => p.verify && p.verify.status !== 'COMPLETED') ? REFRESH_MS : 2 * REFRESH_MS;
+function schedule() { clearTimeout(timer); if (TOKEN) timer = setTimeout(() => refresh().finally(schedule), nextDelay()); }
+function start() { showApp(true); refresh().finally(schedule); }
+let SAVED = null;
+function openHelp() {
+  if (DEMO) return;
+  SAVED = { data: DATA, sel: SELECTED }; DEMO = true; showApp(true);
+  $("refresh").hidden = true; $("logout").hidden = true; $("notifyBtn").hidden = true; $("demobar").hidden = false; $("helpBtn").innerHTML = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>'; $("helpBtn").setAttribute("aria-label", "도움말 닫기"); $("helpBtn").title = "도움말 닫기"; document.body.classList.add("helpmode");
+  demoAct("normal"); scrollTo(0, 0);
+}
+function closeHelp() {
+  if (!DEMO) return;
+  DEMO = false; $("demobar").hidden = true; $("helpBtn").innerHTML = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M6.25 6.25a1.75 1.75 0 1 1 2.45 1.6c-.45.2-.7.6-.7 1.1v.3M8 11.25h.01"/></svg>'; $("helpBtn").setAttribute("aria-label", "도움말"); $("helpBtn").title = "도움말 · 상황별 예시"; document.body.classList.remove("helpmode", "help-log");
+  PREV = null; FX.clear(); CELEB.clear(); DATA = SAVED?.data || null; SELECTED = SAVED?.sel ?? null; SAVED = null; $("updated").textContent = "";
+  if (TOKEN) { if (DATA) render(); start(); } else showApp(false);
+}
+function logout() {
+  if (DEMO) closeHelp(); TOKEN = null; DATA = null; store.clear('prci.token'); clearTimeout(timer); timer = null; FILE_CACHE.clear(); MERGED_CACHE.clear(); store.clear(CACHE_KEY()); loadCache.done = null; $('updated').textContent = ''; showApp(false); }
+
+$('repoInput').value = REPO;
+$('loginForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const tok = $('token').value.trim(), repo = $('repoInput').value.trim();
+  if (!tok) { $('gateErr').textContent = '토큰을 넣어 주세요.'; return; }
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { $('gateErr').textContent = '저장소는 owner/repo 형태로 넣어 주세요.'; return; }
+  TOKEN = tok; REPO = repo; $('token').value = ''; $('gateErr').textContent = '';
+  store.clear('prci.token'); store.set('prci.token', tok, $('remember').checked); store.set('prci.repo', repo, true);
+  start();
+});
+$('logout').onclick = logout;
+$('notifyBtn').onclick = toggleNotify;
+applyRide();
+const syncHH = () => document.documentElement.style.setProperty('--hh', document.querySelector('header').offsetHeight + 'px');
+addEventListener('resize', syncHH); syncHH();
+$('rides').onclick = (e) => {
+  const btn = e.target.closest('[data-ride]'); if (!btn) return;
+  const onName = e.target.closest('.rname');
+  if (onName && RIDE === btn.dataset.ride) return;           // 이미 고른 칸의 이름을 누르면 고치기만
+  RIDE = btn.dataset.ride; store.set(RIDE_KEY, RIDE, true); rideChanged();
+  if (onName) { const n = document.querySelector('#rides .rname'); if (n) { n.focus(); getSelection().selectAllChildren(n); } }
+};
+$('rides').addEventListener('keydown', (e) => {
+  if (e.target.closest('.rname')) {
+    if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); if (e.key === 'Escape') e.target.textContent = RIDE_NAME || '내 이미지'; e.target.blur(); }
+    return;
+  }
+  const d = e.target.closest('div[data-ride]');
+  if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); d.click(); }
+});
+$('rides').addEventListener('focusout', (e) => {
+  const n = e.target.closest && e.target.closest('.rname'); if (!n) return;
+  RIDE_NAME = cleanName(n.textContent); n.textContent = RIDE_NAME || '내 이미지';
+  try { localStorage.setItem(NAME_KEY, RIDE_NAME); } catch {}
+});
+const rideChanged = () => { applyRide(); if (DATA) render(); else if (document.body.classList.contains('loading')) showLoading(); };
+const IMG_TYPES = ['image/png', 'image/gif', 'image/webp', 'image/jpeg', 'image/svg+xml'];
+$('rideFile').onchange = (e) => {
+  const file = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  if (!IMG_TYPES.includes(file.type)) { $('rideImgMsg').textContent = 'PNG·GIF·WebP·JPG·SVG 그림만 올릴 수 있습니다.'; return; }
+  if (file.size > 1.5 * 1024 * 1024) { $('rideImgMsg').textContent = '1.5MB 보다 큽니다. 더 작은 그림을 골라 주세요.'; return; }
+  const rd = new FileReader();
+  rd.onload = () => {
+    const url = String(rd.result || '');
+    if (!IMG_OK.test(url)) { $('rideImgMsg').textContent = '그림을 읽지 못했습니다.'; return; }
+    try { localStorage.setItem(IMG_KEY, url); } catch { $('rideImgMsg').textContent = '브라우저 저장 공간이 모자라 저장하지 못했습니다. 이번 창에서만 씁니다.'; }
+    RIDE_IMG = url; RIDE = 'custom'; store.set(RIDE_KEY, RIDE, true); rideChanged();
+  };
+  rd.readAsDataURL(file);
+};
+$('slots').addEventListener('change', (e) => {
+  const inp = e.target.closest('input[data-slot]'); if (!inp) return;
+  const k = inp.dataset.slot, file = inp.files && inp.files[0]; inp.value = '';
+  if (!file) return;
+  if (!IMG_TYPES.includes(file.type)) { $('rideImgMsg').textContent = 'PNG·GIF·WebP·JPG·SVG 그림만 올릴 수 있습니다.'; return; }
+  if (file.size > 1024 * 1024) { $('rideImgMsg').textContent = '상황별 이미지는 1MB 까지입니다. 더 작은 그림을 골라 주세요.'; return; }
+  const rd = new FileReader();
+  rd.onload = () => {
+    const url = String(rd.result || '');
+    if (!IMG_OK.test(url)) { $('rideImgMsg').textContent = '그림을 읽지 못했습니다.'; return; }
+    SLOT_IMG[k] = url;
+    try { localStorage.setItem('prci.rideImg.' + k, url); } catch { $('rideImgMsg').textContent = '브라우저 저장 공간이 모자라 저장하지 못했습니다. 이번 창에서만 씁니다.'; }
+    rideChanged();
+  };
+  rd.readAsDataURL(file);
+});
+$('slots').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-slotdel]'); if (!b) return;
+  const k = b.dataset.slotdel; delete SLOT_IMG[k]; try { localStorage.removeItem('prci.rideImg.' + k); } catch {} rideChanged();
+});
+$('rideImgDel').onclick = () => { RIDE_IMG = ''; try { localStorage.removeItem(IMG_KEY); } catch {} if (RIDE === 'custom') { RIDE = 'race'; store.set(RIDE_KEY, RIDE, true); } rideChanged(); };
+addEventListener('scroll', () => { $('topBtn').hidden = scrollY < 400; }, { passive: true });
+$('topBtn').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+$('settingsBtn').onclick = () => openSide(!$('side').classList.contains('open'));
+$('sideClose').onclick = () => openSide(false);
+$('sideMask').onclick = () => openSide(false);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('side').classList.contains('open')) openSide(false); });
+notifyLabel();
+$('refresh').onclick = refresh;
+const pickByInput = () => { const v = $('prNum').value.trim().replace(/^#/, ''); if (/^\d+$/.test(v)) { SELECTED = null; select(Number(v)); } };
+$('go').onclick = pickByInput;
+$('mineSort').value = MINE_SORT;
+$('mineSort').onchange = (e) => { MINE_SORT = e.target.value === 'order' ? 'order' : 'new'; store.set('prci.mineSort', MINE_SORT, true); render(); };
+$('prNum').addEventListener('keydown', (e) => { if (e.key === 'Enter') pickByInput(); });
+$('mine').addEventListener('click', (e) => { const b = e.target.closest('[data-pr]'); if (b) select(Number(b.dataset.pr)); });
+$('others').addEventListener('click', (e) => {
+  if (e.target.closest('#othersMore')) { OTHERS_ALL = !OTHERS_ALL; render(); return; }
+  const b = e.target.closest('[data-pr]'); if (b) { select(Number(b.dataset.pr)); scrollTo({ top: 0, behavior: 'smooth' }); }
+});
+$('track').addEventListener('click', (e) => { if (e.target.closest('a')) return; const l = e.target.closest('[data-pr]'); if (l) select(Number(l.dataset.pr)); });
+$('track').addEventListener('keydown', (e) => { const l = e.target.closest('[data-pr]'); if (l && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(Number(l.dataset.pr)); } });
+// 미리 보기: 더블클릭 = 폭발, Shift+더블클릭 = 통과 폭죽, Alt+더블클릭 = 머지 축하
+$("track").addEventListener("dblclick", (e) => {
+  const l = e.target.closest("[data-pr]"); if (!l) return;
+  const n = Number(l.dataset.pr), until = Date.now() + 8000;
+  if (e.altKey) CELEB.set(n, until); else FX.set(n, { type: e.shiftKey ? "pass" : "boom", until });
+  render();
+});
+$("helpBtn").onclick = () => (DEMO ? closeHelp() : openHelp());
+$("helpClose").onclick = closeHelp;
+$("demobar").addEventListener("click", (e) => { const b = e.target.closest("[data-demo]"); if (b) demoAct(b.dataset.demo); });
+setInterval(() => { if (!document.hidden) render(); }, 20000);
+const syncBg = () => document.body.classList.toggle('bg', document.hidden);
+document.addEventListener('visibilitychange', syncBg); syncBg();
+renderChangelog();
+if (TOKEN) start(); else showApp(false);
+announceVersion();
+if (/[?&](demo|help)/.test(location.search)) openHelp();
+}
+</script>
+</body>
+</html>
