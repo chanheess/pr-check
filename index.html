@@ -700,8 +700,13 @@ body.calm .lane.ls-crash .car.crash{opacity:1}body.calm .lane.ls-crash .car.pre,
 
 /* 꼬마 기사: 제자리에서 칼을 휘둘러(0.56초) 흰 초승달 검기를 날리고, 검기가 0.8초에 몬스터에 닿는다(마법사 슬라임의 구슬과 같은 시간표). 쓰러짐·필살기도 같은 자리에서 시작해 순간이동이 없다 */
 .ride-knight .hb-hero.fight svg{animation:hbSwing 1s infinite}@keyframes hbSwing{0%,48%,74%,100%{transform:none}55%{transform:translateX(7px) rotate(-8deg)}}
-.ride-knight .hb-arc{right:auto;left:calc(3% + 50px);margin-top:-17px;width:24px;height:34px;border:none;border-right:4px solid #fff;animation:hbWaveK 1s infinite}
-@keyframes hbWaveK{0%,55%{opacity:0;left:calc(3% + 50px);transform:scale(.6)}58%{opacity:1;left:calc(3% + 56px);transform:scale(.85)}79%{opacity:1;left:calc(96% - 66px);transform:scale(1)}86%,100%{opacity:0;left:calc(96% - 60px);transform:scale(1.5)}}
+.ride-knight .hb-arc{right:auto;left:calc(3% + 56px);margin-top:-20px;width:26px;height:40px;border:none;border-radius:0;filter:drop-shadow(0 0 2px #fff3b0) drop-shadow(0 0 6px #ffb02e);animation:hbWaveK 1s infinite}.ride-knight .hb-arc svg{width:100%;height:100%;display:block}
+.ride-knight .hb-arc.g1{--o:.45;animation-delay:.03s;filter:drop-shadow(0 0 4px #ffb02e)}.ride-knight .hb-arc.g2{--o:.2;animation-delay:.06s;filter:none}
+@keyframes hbWaveK{0%,55%{opacity:0;left:calc(3% + 50px);transform:scale(.5) rotate(-15deg)}58%{opacity:var(--o,1);left:calc(3% + 56px);transform:scale(.9) rotate(-8deg)}78%{opacity:var(--o,1);left:calc(96% - 72px);transform:scale(1.1) rotate(0)}84%,100%{opacity:0;left:calc(96% - 62px);transform:scale(1.6)}}
+/* 검기가 닿는 자리의 X 자 불꽃 */
+.hb-xs{position:absolute;right:calc(4% + 22px);top:50%;width:30px;height:30px;margin-top:-15px;pointer-events:none;opacity:0;animation:hbXs 1s infinite}
+.hb-xs::before,.hb-xs::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:3px;margin-top:-1.5px;background:#fff;border-radius:2px;box-shadow:0 0 4px #ffd23f,0 0 9px #ff9a2b;transform:rotate(40deg)}.hb-xs::after{transform:rotate(-40deg)}
+@keyframes hbXs{0%,78%{opacity:0;transform:scale(.3)}81%{opacity:1;transform:scale(1.1)}92%,100%{opacity:0;transform:scale(1.3)}}
 .hb-arc{position:absolute;right:calc(4% + 8px);top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;border-right:3px solid #fff;border-top:2px solid transparent;opacity:0;pointer-events:none;filter:drop-shadow(0 0 1.5px #12301a) drop-shadow(0 0 1px #12301a);animation:hbArc 1s infinite}
 @keyframes hbArc{0%,79%{opacity:0;transform:rotate(-70deg) scale(.6)}80%{opacity:1;transform:rotate(-70deg) scale(.6)}95%,100%{opacity:0;transform:rotate(40deg) scale(1.1)}}
 .hb-shot{position:absolute;top:50%;margin-top:-8px;left:calc(3% + 60px);width:13px;height:13px;border-radius:50%;background:radial-gradient(#fff,#2fb4ea 50%,transparent 72%);box-shadow:0 0 6px #0d6f99;opacity:0;pointer-events:none;animation:hbShot 1s infinite}
@@ -755,8 +760,8 @@ body.calm .lane.ls-crash .car.crash{opacity:1}body.calm .lane.ls-crash .car.pre,
   .hb-ch{width:52px;height:26px;margin-top:-15px}.hb-hero{left:2%}.hb-mon{right:2%}
   .hb-lab{top:auto;bottom:3px;right:calc(2% + 4px);transform:none;width:44px;height:5px;padding:0;background:none}
   .hb-lab i{width:100%;background:rgba(255,255,255,.3)}
-  .ride-knight .hb-arc{width:18px;height:26px;margin-top:-14px;animation-name:hbWaveKm}
-  @keyframes hbWaveKm{0%,55%{opacity:0;left:calc(2% + 38px);transform:scale(.6)}58%{opacity:1;left:calc(2% + 42px);transform:scale(.85)}79%{opacity:1;left:calc(98% - 50px);transform:scale(1)}86%,100%{opacity:0;left:calc(98% - 46px);transform:scale(1.5)}}}
+  .ride-knight .hb-arc{width:20px;height:30px;margin-top:-15px;animation-name:hbWaveKm}.hb-xs{right:calc(2% + 14px);width:24px;height:24px;margin-top:-12px}
+  @keyframes hbWaveKm{0%,55%{opacity:0;left:calc(2% + 38px);transform:scale(.5) rotate(-15deg)}58%{opacity:var(--o,1);left:calc(2% + 42px);transform:scale(.9) rotate(-8deg)}78%{opacity:var(--o,1);left:calc(98% - 54px);transform:scale(1.1) rotate(0)}84%,100%{opacity:0;left:calc(98% - 46px);transform:scale(1.6)}}}
 /* 좁은 화면 공통: 결승 칸 글자는 두 줄로, 「내 PR」 줄은 제목 아래로 내리고, PR 목록은 한 줄 가로 배치로 */
 @media (max-width:640px){
   .finish{white-space:normal;word-break:keep-all;padding-left:12px;padding-right:2px}
@@ -1575,6 +1580,9 @@ document.addEventListener('animationiteration', (e) => {
   }, 790);
 });
 const hbLab = (mi, i, left, to) => `<div class="hb-lab" title="${i + 1}/${HB_STEPS.length} 단계 · ${HB_STEPS[i][1]} · 체력 ${hbHp(i)}"><span>${HB_NAMES[mi]}</span><i><b style="width:${(left * 100).toFixed(1)}%"${to != null && to < left ? ` data-l="${left}" data-to="${to}"` : ""}></b></i></div>`;
+// 꼬마 기사의 금빛 초승달 검기: 본체 + 잔상 두 개 + 맞는 자리의 X 자 불꽃
+const HB_CRES = '<svg viewBox="0 0 40 60"><path d="M8 2 Q46 30 8 58 Q30 30 8 2Z" fill="#ffc43d"/><path d="M14 10 Q40 30 14 50 Q30 30 14 10Z" fill="#fff"/></svg>';
+const HB_WAVE = ['', ' g1', ' g2'].map((g) => `<i class="hb-arc${g}">${HB_CRES}</i>`).join('') + '<i class="hb-xs"></i>';
 const hbHero = (cls, color) => `<div class="hb-ch hb-hero ${cls}" style="color:${color}">${rideMarkup(false)}</div>`;
 // 레인 도로 안 전투 장면. pend 면 처치·필살기·쓰러짐 연출을 돌릴 시작 장면을 낸다(연출은 hbPlay 가 돌린다)
 function heroRoad(p, s, color, pend) {
@@ -1588,7 +1596,7 @@ function heroRoad(p, s, color, pend) {
     const stepMs = HB_STEPS[i][0] / HB_TOTAL * ((p.r.eta || 0) - (p.r.start || 0));
     const to = idle || p.r.overdue || !(stepMs > 0) ? null : Math.max(Math.min(left, .03), left - 20000 / stepMs);
     return hbHero(idle ? 'bob' : 'fight', color) + hbLab(mi, i, left, to) + kill + `<div class="hb-ch hb-mon${idle ? '' : ' hit'}${kill ? ' enter' : ''}">${hbMonSvg(mi)}</div>`
-      + (idle ? '' : (RIDE === 'knight' ? '<i class="hb-arc"></i>' : '<i class="hb-shot"></i>') + `<span class="hb-pop" data-hp="${hbHp(i)}">-${hbDmg(hbHp(i), 1)}</span>`);
+      + (idle ? '' : (RIDE === 'knight' ? HB_WAVE : '<i class="hb-shot"></i>') + `<span class="hb-pop" data-hp="${hbHp(i)}">-${hbDmg(hbHp(i), 1)}</span>`);
   }
   HB_PREV.delete(n);
   const fx = '<div class="hb-dim"></div><div class="hb-flash"></div>';
@@ -2031,7 +2039,7 @@ const CHANGELOG = [
     ['몬스터의 반격', 'CI 가 실패하면 몬스터가 용사를 두 번 할퀴고 마지막에 어둠 구슬을 날립니다. 맞을 때마다 용사가 붉게 번쩍이며 밀리고 빨간 피해 숫자가 뜹니다.'],
     ['모험 중계 띠', '용사 대 몬스터를 고르면 맨 아래 띠가 「오늘의 모험」으로 바뀌어, 토벌 순위·전투 중인 용사·쓰러진 용사처럼 용사 말투로 읽어 줍니다.'],
     ['CI 항목마다 다음 몬스터', 'CI 항목을 19개로 고르게 나눠, 전투 중 몬스터가 1~3분마다 다음 몬스터로 바뀝니다. 항목 시간은 실제 측정값이 아니라 대략 정한 값입니다.'],
-    ['계속 때리는 전투', '꼬마 기사가 1초마다 칼을 휘둘러 검기를 날리고, 맞을 때마다 몬스터가 번쩍이며 피해 숫자와 HP 막대가 함께 반짝입니다. 피해 숫자와 HP 가 줄어드는 양은 한 대마다 무작위로 달라집니다.'],
+    ['계속 때리는 전투', '꼬마 기사가 1초마다 칼을 휘둘러 잔상을 남기는 금빛 초승달 검기를 날리고(맞는 자리에 X 자 불꽃), 맞을 때마다 몬스터가 번쩍이며 피해 숫자와 HP 막대가 함께 반짝입니다. 피해 숫자와 HP 가 줄어드는 양은 한 대마다 무작위로 달라집니다.'],
     ['밝은 숲에서도 보이는 효과', '칼자국·마법 구슬·피해 숫자에 진한 테두리를 넣어 밝은 숲 배경에 묻히지 않게 했습니다.'],
     ['애니메이션 줄이기 설정', '설정에 「애니메이션 줄이기」를 넣었습니다. 켜면 경주·전투 줄과 아래 띠의 움직임이 멈춥니다. PC 의 움직임 줄이기 설정은 더 이상 따르지 않습니다.'],
   ] },
@@ -2098,7 +2106,7 @@ function showLoading() {
   $('board').innerHTML = Array.from({ length: 5 }, () => '<div class="stat"><i class="skel" style="width:28px;height:22px"></i><i class="skel" style="width:64px;height:11px;margin-top:6px"></i></div>').join('');
   $('track').className = 'track';
   // 용사 모드: 결승 칸 없이, 평소 화면처럼 용사가 몬스터를 때리는 장면(데이터 전이라 HP 막대는 없다). 줄마다 몬스터·숲 위치·박자를 다르게
-  const skelHero = (d, i) => `<div class="lane skel-lane skel-hero"><div class="who"><i class="skel dark" style="width:44px;height:12px"></i><i class="skel dark" style="width:64px;height:10px;margin-top:5px"></i></div><div class="road" style="--hbx:-${i * 520}px"><div class="hb-ch hb-hero fight" style="color:${['#7aa7ff', '#e9ecf1', '#55d58f'][i]};animation-delay:-${d}s">${rideMarkup(false)}</div><div class="hb-ch hb-mon hit" style="animation-delay:-${d}s">${hbMonSvg([3, 10, 7][i])}</div>${RIDE === 'knight' ? '<i class="hb-arc"></i>' : '<i class="hb-shot"></i>'}</div></div>`;
+  const skelHero = (d, i) => `<div class="lane skel-lane skel-hero"><div class="who"><i class="skel dark" style="width:44px;height:12px"></i><i class="skel dark" style="width:64px;height:10px;margin-top:5px"></i></div><div class="road" style="--hbx:-${i * 520}px"><div class="hb-ch hb-hero fight" style="color:${['#7aa7ff', '#e9ecf1', '#55d58f'][i]};animation-delay:-${d}s">${rideMarkup(false)}</div><div class="hb-ch hb-mon hit" style="animation-delay:-${d}s">${hbMonSvg([3, 10, 7][i])}</div>${RIDE === 'knight' ? HB_WAVE : '<i class="hb-shot"></i>'}</div></div>`;
   $('track').innerHTML = [0, .55, 1.1].map((d, i) => isHero() ? skelHero(d, i) : `<div class="lane skel-lane"><div class="who"><i class="skel dark" style="width:44px;height:12px"></i><i class="skel dark" style="width:64px;height:10px;margin-top:5px"></i></div><div class="road"><div class="car loader" style="animation-delay:-${d}s;color:${['#7aa7ff', '#e9ecf1', '#55d58f'][i]}">${rideMarkup(false)}</div></div><div class="finish"></div></div>`).join('')
     + `<div class="loadmsg">${isHero() ? '용사가 숲에서 몬스터를 찾는 중입니다 · ' : ''}PR 과 CI 상태를 불러오는 중입니다</div>`;
   $('flags').innerHTML = ''; $('duel').innerHTML = '';
