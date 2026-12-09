@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- 지금 올려도 될까요? v0.0.5 (2026-12-08) — 버전을 올릴 때는 스크립트의 CHANGELOG 맨 앞에 항목을 더하고 <title> 도 같이 바꾼다(헤더·도움말의 .ver 글자는 CHANGELOG 맨 앞 버전으로 채워진다) -->
+<!-- 지금 올려도 될까요? v0.0.6 (2026-12-09) — 버전을 올릴 때는 스크립트의 CHANGELOG 맨 앞에 항목을 더하고 <title> 도 같이 바꾼다(헤더·도움말의 .ver 글자는 CHANGELOG 맨 앞 버전으로 채워진다) -->
 <!-- 이 파일은 데이터를 담지 않는다. 여는 사람의 GitHub 토큰으로 api.github.com 에서만 읽고, 다른 곳으로는 아무것도 보내지 않는다. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>지금 올려도 될까요? v0.0.5</title>
+<title>지금 올려도 될까요? v0.0.6</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%23fff%22%20stroke%3D%22%2314171f%22%20stroke-width%3D%222%22%2F%3E%3Cg%20fill%3D%22%2314171f%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%224%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2210%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2216%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2222%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2225%22%20r%3D%225.5%22%20fill%3D%22%231d4ed8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
 <style>
 /* VOICE 업무용이지만 경주 중계판 · IDEA CI 하나가 차 한 대, 결승선이 머지 · PICTURE 경주로 · COLOUR 흰 바탕, 아스팔트 회색 차선, 파랑 내 차, 주황 위험, 빨강 완파 */
@@ -679,6 +679,68 @@ body:has(#ticker:not(:empty)) :is(#helpBtn,#topBtn){bottom:54px}
 @keyframes dWince{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(.7px) rotate(2.5deg)}60%{transform:translateY(.3px) rotate(1deg)}}
 @media (prefers-reduced-motion:reduce){.lane,.lane *,.road{animation:none!important}
 .lane.ls-crash .car.crash{opacity:1}.lane.ls-crash .car.pre,.lane.ls-crash .car.oth{display:none!important}.lane.ls-crash .burst,.lane.ls-crash .db{display:none!important}}
+/* ── v0.0.6 용사 대 몬스터: 꼬마 기사·마법사 슬라임. 차 자리에 용사, 오른쪽에 지금 CI 단계의 몬스터 ── */
+.hb-ch{position:absolute;top:50%;margin-top:-17px;width:68px;height:34px;pointer-events:none}.hb-ch svg{width:100%;height:100%;overflow:visible;display:block}
+.hb-hero{left:3%}.hb-mon{right:4%}
+.lane.ls-done .hb-hero{opacity:.45}
+.hb-lab{position:absolute;right:calc(4% + 66px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;white-space:nowrap;padding:0 6px;border-radius:99px;background:#fff;color:#111;height:18px}
+.hb-lab i{display:block;width:34px;height:5px;border-radius:3px;background:#d9dde4;overflow:hidden}.hb-lab i b{display:block;height:100%;background:#d62a20;transition:width .25s linear}
+.hb-hero.bob svg{animation:bob .5s ease-in-out infinite alternate}
+.hb-hero.fight svg{animation:hbLunge 1s infinite}@keyframes hbLunge{0%,70%,100%{transform:none}80%{transform:translateX(12px)}}
+.hb-mon.hit svg{animation:hbHurt 1s infinite}@keyframes hbHurt{0%,80%,100%{transform:none;filter:none}86%{transform:translateX(4px);filter:brightness(1.6)}}
+.hb-mon.hit.enter svg{animation:hbEnter .5s .3s ease-out backwards,hbHurt 1s 1s infinite}@keyframes hbEnter{from{transform:translateX(70px);opacity:0}}
+.hb-mon.die svg{animation:hbKo .6s forwards}@keyframes hbKo{25%{transform:scale(1.1,.9);filter:brightness(2)}100%{transform:translate(50px,-22px) rotate(480deg) scale(.2);opacity:0}}
+.hb-arc{position:absolute;right:calc(4% + 8px);top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;border-right:3px solid #fff;border-top:2px solid transparent;opacity:0;pointer-events:none;filter:drop-shadow(0 0 3px #fff);animation:hbArc 1s infinite}
+@keyframes hbArc{0%,79%{opacity:0;transform:rotate(-70deg) scale(.6)}80%{opacity:1;transform:rotate(-70deg) scale(.6)}95%,100%{opacity:0;transform:rotate(40deg) scale(1.1)}}
+.hb-shot{position:absolute;top:50%;margin-top:-8px;left:calc(3% + 60px);width:13px;height:13px;border-radius:50%;background:radial-gradient(#fff,#7be0ff 50%,transparent 72%);box-shadow:0 0 8px #7be0ff;opacity:0;pointer-events:none;animation:hbShot 1s infinite}
+@keyframes hbShot{0%,57%{opacity:0;left:calc(3% + 60px)}58%{opacity:1;left:calc(3% + 60px)}80%{opacity:1;left:calc(96% - 52px)}81%,100%{opacity:0;left:calc(96% - 52px)}}
+.hb-pop{position:absolute;right:5%;top:3px;font-weight:800;font-size:11px;color:#fff;text-shadow:0 1px 1px #000;pointer-events:none;white-space:nowrap;opacity:0;animation:hbPop 1s infinite}@keyframes hbPop{0%,80%{opacity:0;transform:none}82%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+.hb-pop.big{font-size:14px;animation:hbPop1 .9s forwards}@keyframes hbPop1{from{opacity:1}to{opacity:0;transform:translateY(-14px)}}
+.hb-hero.down svg{transform:rotate(-90deg) translate(-4px,-6px);filter:grayscale(1) brightness(.8);transition:transform .5s,filter .5s}
+.hb-mon.lol svg{animation:hbLol .32s ease-in-out infinite alternate;transform-origin:50% 100%}@keyframes hbLol{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-3px) rotate(4deg) scale(1.04,.96)}}
+.hb-taunt{position:absolute;right:calc(4% + 66px);top:50%;transform:translateY(-50%);font-size:11px;font-weight:800;white-space:nowrap;padding:0 8px;height:18px;line-height:18px;border-radius:99px;background:#fff;color:#111}
+.hb-taunt::after{content:"";position:absolute;right:-9px;top:5px;border:4px solid transparent;border-left:6px solid #fff}
+.hb-kk{position:absolute;top:2px;font-style:normal;font-size:11px;font-weight:900;color:#ffd23f;text-shadow:0 1px 1px #000;pointer-events:none;opacity:0;animation:hbKk 1.2s ease-out infinite}@keyframes hbKk{0%{opacity:1;transform:none}100%{transform:translate(var(--dx),-16px) rotate(var(--r));opacity:0}}
+.hb-clr{position:absolute;right:4%;top:50%;transform:translateY(-50%);font-weight:800;color:#ffd23f;font-size:13px;letter-spacing:1px}
+.hb-mon.hurt svg{transform:translateX(4px);filter:brightness(1.6)}
+.hb-mon.atk svg{animation:hbAtk .28s}@keyframes hbAtk{50%{transform:translateX(-52px)}}
+.hb-hero.fmv svg{animation:hbFmv .3s}@keyframes hbFmv{40%{transform:translateX(46px)}}
+.hb-hero.leap svg{transform:translate(4px,-9px) rotate(-14deg);transition:transform .2s ease-out}
+.hb-hero.gold svg{filter:drop-shadow(0 0 3px #fff3b0) drop-shadow(0 0 8px #ffd23f) drop-shadow(0 0 14px #ff9a2b)}
+.hb-hero.cyan svg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #7be0ff) drop-shadow(0 0 14px #b48bff)}
+.hb-dim{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s}.hb-dim.k{background:radial-gradient(circle at 78% 50%,rgba(255,200,60,.18),rgba(12,8,0,.78))}.hb-dim.w{background:radial-gradient(circle at 80% 60%,rgba(120,60,255,.35),rgba(6,4,24,.82))}.hb-dim.on{opacity:1}
+.hb-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.hb-flash.go{animation:hbFl .5s}@keyframes hbFl{15%{opacity:.8}100%{opacity:0}}
+.hb-sp{position:absolute;left:0;right:0;top:50%;margin-top:-10px;text-align:center;font-size:15px;font-weight:900;opacity:0;letter-spacing:2px;pointer-events:none;z-index:5}.hb-sp.go{animation:hbSp 1s forwards}@keyframes hbSp{0%{opacity:0;transform:scale(2)}25%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.hb-sp.k{color:#fff3b0;text-shadow:0 0 6px #ffd23f,0 0 14px #ff9a2b,0 2px 0 #7a3c00}.hb-sp.w{color:#e8dcff;text-shadow:0 0 6px #b48bff,0 0 14px #7be0ff,0 2px 0 #3a1a80}
+.lane.hb-shk{animation:hbShk .35s linear}@keyframes hbShk{20%{transform:translate(3px,-1px)}40%{transform:translate(-3px,1px)}60%{transform:translate(2px,1px)}80%{transform:translate(-2px,0)}}
+.hb-star{position:absolute;top:14px;font-style:normal;font-size:11px;color:#ffd23f;pointer-events:none;animation:hbStar .6s forwards}@keyframes hbStar{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.hb-rise{position:absolute;bottom:6px;width:3px;height:3px;border-radius:50%;pointer-events:none;animation:hbRise .7s ease-out forwards}@keyframes hbRise{to{transform:translateY(-30px);opacity:0}}
+.hb-wave{position:absolute;top:-6px;left:calc(3% + 44px);width:40px;height:56px;border-radius:50%;border-right:7px solid #fff8d0;pointer-events:none;filter:drop-shadow(0 0 3px #ffd23f) drop-shadow(0 0 9px #ff9a2b);animation:hbWave .26s ease-in forwards}@keyframes hbWave{to{left:calc(96% - 74px)}}
+.hb-trail{position:absolute;top:50%;margin-top:-3px;left:calc(3% + 50px);right:calc(4% + 40px);height:6px;border-radius:3px;background:linear-gradient(90deg,transparent,#ffd23f 60%,#fff);transform-origin:left;pointer-events:none;animation:hbTrail .5s ease-out forwards}@keyframes hbTrail{0%{transform:scaleX(0);opacity:1}40%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1) scaleY(.2);opacity:0}}
+.hb-ring{position:absolute;right:calc(4% + 19px);top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;border:3px solid var(--rc,#fff3b0);pointer-events:none;animation:hbRing .55s ease-out forwards}@keyframes hbRing{from{transform:scale(.2);opacity:1}to{transform:scale(2.6);opacity:0}}
+.hb-xcut{position:absolute;right:calc(4% + 14px);top:50%;margin-top:-20px;width:40px;height:40px;pointer-events:none;animation:hbXcut .5s ease-out forwards}@keyframes hbXcut{0%{transform:scale(.3);opacity:1}30%{transform:scale(1.1);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.hb-xcut::before,.hb-xcut::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:4px;margin-top:-2px;background:#fff;border-radius:2px;box-shadow:0 0 6px #ffd23f,0 0 12px #ff9a2b}.hb-xcut::before{transform:rotate(35deg)}.hb-xcut::after{transform:rotate(-35deg)}
+.hb-mc{position:absolute;right:calc(4% - 4px);bottom:1px;width:76px;height:13px;border-radius:50%;border:2px solid #b48bff;box-shadow:0 0 8px #7be0ff,inset 0 0 8px #b48bff;pointer-events:none;opacity:0;animation:hbMc 1.7s forwards}@keyframes hbMc{0%{opacity:0;transform:scaleX(.2)}15%{opacity:1;transform:scaleX(1)}85%{opacity:1}100%{opacity:0}}
+.hb-mc::after{content:"";position:absolute;inset:2px 10px;border-radius:50%;border:1.5px dashed #7be0ff}
+.hb-pillar{position:absolute;right:calc(4% + 14px);top:0;bottom:4px;width:40px;pointer-events:none;background:linear-gradient(transparent,rgba(180,139,255,.55) 60%,rgba(123,224,255,.8));opacity:0;animation:hbPil 1.5s .15s forwards}@keyframes hbPil{20%{opacity:.8}80%{opacity:.8}100%{opacity:0}}
+.hb-meteor{position:absolute;width:13px;height:13px;border-radius:50%;pointer-events:none;background:radial-gradient(#fff,#ffe27a 35%,#ff7a1f 70%);box-shadow:0 0 10px #ff7a2b,7px -7px 9px rgba(255,150,40,.7),14px -14px 11px rgba(255,120,40,.45);animation:hbMet .32s ease-in forwards}@keyframes hbMet{from{top:-22px;right:calc(4% - 30px + var(--o,0px))}to{top:15px;right:calc(4% + 25px + var(--o,0px))}}
+.hb-boom{position:absolute;right:calc(4% + 10px);top:50%;margin-top:-20px;width:44px;height:40px;border-radius:50%;pointer-events:none;background:radial-gradient(#fff,#ffe27a 30%,#ff7a2b 55%,rgba(255,60,30,.4) 70%,transparent 74%);animation:hbBoom .4s ease-out forwards}@keyframes hbBoom{from{transform:scale(.2)}to{transform:scale(1.5);opacity:0}}
+@media (max-width:560px){.hb-lab span,.hb-taunt{display:none}
+  /* 좁은 화면: 용사·몬스터를 줄이고 HP 막대는 몬스터 발밑으로 옮겨 서로 겹치지 않게 한다 */
+  .hb-ch{width:52px;height:26px;margin-top:-15px}.hb-hero{left:2%}.hb-mon{right:2%}
+  .hb-lab{top:auto;bottom:3px;right:calc(2% + 4px);transform:none;width:44px;height:5px;padding:0;background:none}
+  .hb-lab i{width:100%;background:rgba(255,255,255,.3)}}
+/* 좁은 화면 공통: 결승 칸 글자는 두 줄로, 「내 PR」 줄은 제목 아래로 내리고, PR 목록은 한 줄 가로 배치로 */
+@media (max-width:640px){
+  .finish{white-space:normal;word-break:keep-all;padding-left:12px;padding-right:2px}
+  .pick{flex-wrap:wrap}.pick h2{flex:1 0 100%}.pick select{margin-left:0}.pick input{flex:1 1 90px;width:auto}.pick button{white-space:nowrap}
+  .mine .stall,.mine .stall.wa,.mine .stall.sel,.mine .stall.wa.sel{display:flex;gap:8px;padding:6px 10px 6px 14px}
+  .mine .stall .pcar{flex:none;width:48px}.mine .stall .pcar svg{width:48px;height:24px}
+  .mine .stall .ttl{flex:1 1 auto}
+  .mine .stall .au{flex:none;max-width:4.5em}
+  .mine .stall .mss{flex:none;white-space:nowrap}.mine .stall .ms.sc{display:none}
+  .mine .stall.sel::after{flex:none}}
+@media (prefers-reduced-motion:reduce){.hb-arc,.hb-shot,.hb-pop,.hb-kk{display:none}}
 </style>
 </head>
 <body>
@@ -1390,6 +1452,149 @@ RIDES.bike.b = SPEED2 + SHADOW(39, 30) + BIKE_BODY
   + LEGS('legA', 'M27 11 L37 19 L36 28', LEG1)
   + '<path d="M39 6 L46 10.5" stroke="' + SKIN + '" stroke-width="2.2" stroke-linecap="round"/>' + HELMET(44.5, 2);
 RIDES.cart.b = FLAME + SHADOW(38, 30) + CART_BODY + '<path d="M10 14 H46" stroke="#ff4d4d" stroke-width="1.6"/>' + PULLER_COOL(64, 18);
+// ── v0.0.6 용사: 꼬마 기사(잎 달린 몽둥이)·마법사 슬라임. 몸 색은 다른 탈것처럼 상태 색(currentColor) ──
+const KNIGHT_BODY = '<path d="M34 33 v3 M42 33 v3" stroke="#5d6575" stroke-width="3.4" stroke-linecap="round"/><rect x="29" y="23" width="18" height="12" rx="4" fill="currentColor"/><path d="M36 5 Q30 -3 21 3 Q28 4 30 9Z" fill="#ff4d4d"/><circle cx="38" cy="15" r="11" fill="#cdd3dd"/><path d="M27 15 a11 11 0 0 1 22 0Z" fill="#eef1f6"/><rect x="36" y="12" width="13" height="4.2" rx="2.1" fill="#15171c"/><circle cx="42" cy="14" r="1.1" fill="#7be0ff"/><circle cx="46" cy="14" r="1.1" fill="#7be0ff"/><circle cx="27" cy="27" r="6.5" fill="#c9a24a"/><circle cx="27" cy="27" r="4.4" fill="currentColor"/>'
+  + '<path d="M46 28 L52 20" stroke="#6b4220" stroke-width="3" stroke-linecap="round"/><path d="M50 22 L53 15 Q54 12 56.5 11.5 L58 8 Q60 5.5 62.5 6.5 Q64.5 8 63 10.5 L61.5 13 Q61 16 58 18 L54 22Z" fill="#7a4b26"/><circle cx="55.5" cy="15.5" r="1.1" fill="#5a3418"/><circle cx="60" cy="10" r=".9" fill="#5a3418"/><path d="M52.5 19.5 l2.2 -3.4" stroke="#9a6838" stroke-width=".9" stroke-linecap="round"/><path d="M60.5 13.5 Q64 14 66 16.5" stroke="#6b4220" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M65.5 16 Q71 13.5 72.5 18 Q68 20.5 65.5 16Z" fill="#4caf50"/><path d="M65.8 16.3 Q69 16.8 72 17.8" stroke="#2e7d32" stroke-width=".7" fill="none"/>';
+const SLIME_BODY = '<path d="M21 34.5 C17 22 26 13.5 40 13.5 C54 13.5 63 22 59 34.5 C52 38 28 38 21 34.5Z" fill="currentColor"/>'
+  + '<path d="M21.3 31.5 C29 35 51 35 58.7 31.5 C58.4 32.6 58.9 33.6 59 34.5 C52 38 28 38 21 34.5 C21.2 33.5 21.3 32.5 21.3 31.5Z" fill="#000" opacity=".2"/><ellipse cx="30" cy="20.5" rx="3.6" ry="2" fill="#fff" opacity=".55" transform="rotate(-25 30 20.5)"/>'
+  + '<ellipse cx="35" cy="26" rx="1.7" ry="2.4" fill="#2a2f3a"/><ellipse cx="45" cy="26" rx="1.7" ry="2.4" fill="#2a2f3a"/><path d="M38.3 30 Q40 31.4 41.7 30" stroke="#2a2f3a" stroke-width="1.2" fill="none" stroke-linecap="round"/>'
+  + '<path d="M29 15.5 L49 15.5 L41.5 -1 Q39.5 -4 37.5 -.5Z" fill="#4a3a86"/><path d="M28 15.5 Q39 18.5 50 15.5 L49.5 13 Q39 15.8 28.5 13Z" fill="#f2c94c"/><path d="M39 4.5 l1 2 2 .3 -1.5 1.4 .4 2 -1.9 -1 -1.9 1 .4 -2 -1.5 -1.4 2 -.3z" fill="#f2c94c"/>'
+  + '<path d="M62 36 L63 11" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="round"/><circle cx="63" cy="9" r="3.6" fill="#8fd3ea"/>';
+RIDES.knight = {
+  b: SHADOW(40, 14) + KNIGHT_BODY,
+  w: SHADOW(40, 22) + '<g transform="rotate(-90 40 30) translate(4 2)" opacity=".85">' + KNIGHT_BODY + '</g>' + STARS(56, 16),
+};
+RIDES.slime = {
+  b: SHADOW(40, 18) + SLIME_BODY,
+  w: SHADOW(40, 24) + '<path d="M14 36 Q16 26 40 25 Q64 26 66 36Z" fill="currentColor"/><path d="M14 36 Q40 38.5 66 36" stroke="#000" stroke-opacity=".2" stroke-width="2" fill="none"/><path d="M33 29 l4 4 m0 -4 l-4 4 M43 29 l4 4 m0 -4 l-4 4" stroke="#2a2f3a" stroke-width="1.4" stroke-linecap="round"/><path d="M56 22 L70 30 L58 33Z" fill="#4a3a86"/><path d="M8 34 L20 22" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="round"/><circle cx="21" cy="21" r="3.2" fill="#8fd3ea"/>',
+};
+// 몬스터: CI verify 단계마다 한 마리. 체력 = 그 단계가 실제 CI 에서 걸린 시간 비율 × 1000(최소 3). 단계 시간은 최근 통과한 verify 실행에서 잰 값(초)이다.
+const HB_STEPS = [[4, '작업 준비'], [32, '소스 받기'], [5, 'pnpm 준비'], [13, 'node 준비'], [2, '영향 패키지 선별'], [1, '증거 올리기'], [4, 'Rust 도구'], [1, 'wasm-bindgen'], [9, 'Rust 캐시'], [52, '테스트 hwpx'], [11, '의존성 설치'], [10, 'Playwright'], [151, '빌드 selab-js'], [148, '빌드 rust LSP'], [99, '타입 검사'], [1411, '테스트 selab 패키지'], [124, '테스트 구조 가드'], [2, 'eval'], [3, '결과 보고']];
+const HB_TOTAL = HB_STEPS.reduce((a, x) => a + x[0], 0), HB_CUM = [];
+HB_STEPS.reduce((a, x, i) => (HB_CUM[i] = a, a + x[0]), 0);
+const HB_NAMES = ['슬라임', '박쥐', '고블린', '도토리', '달팽이', '버섯', '개구리', '불꽃', '멧돼지', '골렘', '유령', '해골', '벌', '펭귄', '거북', '그림자 늑대', '오크 대장', '꼬마 용', '전갈'];
+const HB_COLORS = ['#8b5cf6', '#b08ad8', '#5aa84a', '#c27a2c', '#d98a4a', '#e0586f', '#3f9e7a', '#e8561b', '#8a6a4a', '#6b8f6b', '#cfd5df', '#b8bcc6', '#e6b800', '#6bb8e6', '#7a7f8a', '#5a6080', '#4a7a2a', '#d62a20', '#d8b46a'];
+const HB_SH = (rx) => `<ellipse cx="40" cy="37" rx="${rx}" ry="2.4" fill="#000" opacity=".3"/>`;
+let HB_LAUGH = false;
+// 눈 두 개. 비웃을 때는 ^^ 눈과 벌린 입, 눈물
+const HB_EY = (x1, x2, y, r = 3.6) => HB_LAUGH
+  ? `<path d="M${x1 - r} ${y + 1} Q${x1} ${y - r} ${x1 + r} ${y + 1}" stroke="${DARK}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${x2 - r} ${y + 1} Q${x2} ${y - r} ${x2 + r} ${y + 1}" stroke="${DARK}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${(x1 + x2) / 2 - 4} ${y + 4} Q${(x1 + x2) / 2} ${y + 11} ${(x1 + x2) / 2 + 4} ${y + 4}Z" fill="#7a1a1a"/><path d="M${x1 - r - 1} ${y + 3} q-1 2 0 3" stroke="#7fc4ff" stroke-width="1.4" fill="none"/>`
+  : `<circle cx="${x1}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x2}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x1 + .8}" cy="${y + .6}" r="${r / 2}" fill="${DARK}"/><circle cx="${x2 + .8}" cy="${y + .6}" r="${r / 2}" fill="${DARK}"/>`;
+const HB_MONS = [
+  (c) => `${HB_SH(22)}<path d="M16 36 Q12 12 40 10 Q68 12 64 36Z" fill="${c}"/>${HB_EY(32, 48, 24)}`,
+  (c) => `${HB_SH(14)}<path d="M40 14 L8 6 Q14 22 24 24 Q30 30 40 30 Q50 30 56 24 Q66 22 72 6Z" fill="${c}"/><circle cx="40" cy="22" r="9" fill="${c}"/><path d="M33 14 L34 8 L38 13Z M47 14 L46 8 L42 13Z" fill="${c}"/>${HB_EY(36, 44, 22, 2.6)}`,
+  (c) => `${HB_SH(16)}<path d="M26 36 L26 22 Q40 10 54 22 L54 36Z" fill="${c}"/><path d="M26 20 L8 12 L26 26Z M54 20 L72 12 L54 26Z" fill="${c}"/>${HB_EY(34, 46, 22, 3)}<path d="M34 30 L38 28 L42 30 L46 28" stroke="${DARK}" stroke-width="1.6" fill="none"/>`,
+  (c) => `${HB_SH(14)}<path d="M26 18 Q40 2 54 18Z" fill="#7a4b26"/><path d="M40 4 L40 0" stroke="#7a4b26" stroke-width="3"/><path d="M27 18 Q24 36 40 37 Q56 36 53 18Z" fill="${c}"/>${HB_EY(34, 46, 26, 2.8)}`,
+  (c) => `${HB_SH(22)}<path d="M12 36 Q14 28 24 28 L58 28 Q66 28 62 36Z" fill="#cdb98a"/><circle cx="46" cy="18" r="13" fill="${c}"/><path d="M46 18 m-7 0 a7 7 0 1 1 7 7" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><path d="M16 28 L12 14 M24 28 L24 14" stroke="#cdb98a" stroke-width="2"/><circle cx="12" cy="13" r="2.4" fill="${DARK}"/><circle cx="24" cy="13" r="2.4" fill="${DARK}"/>`,
+  (c) => `${HB_SH(14)}<rect x="33" y="22" width="14" height="14" rx="3" fill="#f2e6cf"/><path d="M10 24 Q40 -6 70 24Z" fill="${c}"/><circle cx="28" cy="16" r="3" fill="#fff"/><circle cx="46" cy="11" r="3.4" fill="#fff"/><circle cx="56" cy="18" r="2.6" fill="#fff"/>${HB_EY(37, 43, 29, 2)}`,
+  (c) => `${HB_SH(20)}<ellipse cx="40" cy="28" rx="20" ry="9" fill="${c}"/><circle cx="29" cy="17" r="6" fill="${c}"/><circle cx="51" cy="17" r="6" fill="${c}"/>${HB_EY(29, 51, 17, 3.4)}<path d="M30 31 Q40 36 50 31" stroke="${DARK}" stroke-width="1.8" fill="none"/>`,
+  (c) => `${HB_SH(14)}<path d="M40 2 Q56 16 52 28 Q50 36 40 36 Q30 36 28 28 Q24 16 40 2Z" fill="${c}"/><path d="M40 16 Q48 24 45 30 Q42 34 40 34 Q36 32 36 28 Q36 22 40 16Z" fill="#ffd23f"/>${HB_EY(35, 45, 26, 2.2)}`,
+  (c) => `${HB_SH(24)}<ellipse cx="36" cy="25" rx="22" ry="11" fill="${c}"/><ellipse cx="60" cy="26" rx="9" ry="8" fill="${c}"/><ellipse cx="66" cy="29" rx="4" ry="3.2" fill="#e8b4a0"/><path d="M58 32 L62 24 L64 33Z" fill="#fff"/><circle cx="58" cy="22" r="1.8" fill="${DARK}"/><path d="M20 34 L20 37 M30 35 L30 37 M42 35 L42 37 M50 34 L50 37" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>`,
+  (c) => `${HB_SH(18)}<rect x="24" y="22" width="32" height="14" rx="3" fill="${c}"/><rect x="28" y="8" width="24" height="16" rx="3" fill="${c}"/><rect x="14" y="20" width="10" height="12" rx="3" fill="${c}"/><rect x="56" y="20" width="10" height="12" rx="3" fill="${c}"/><path d="M33 16 L37 16 M43 16 L47 16" stroke="#ffd23f" stroke-width="3"/><path d="M26 28 L54 28" stroke="${DARK}" stroke-width="1" opacity=".4"/>`,
+  (c) => `${HB_SH(14)}<path d="M24 36 L24 16 Q24 4 40 4 Q56 4 56 16 L56 36 L50 31 L44 36 L38 31 L32 36Z" fill="${c}"/>${HB_EY(34, 46, 16, 3.4)}<ellipse cx="40" cy="25" rx="3" ry="3.6" fill="${DARK}"/>`,
+  (c) => `${HB_SH(14)}<path d="M24 18 Q24 4 40 4 Q56 4 56 18 L56 24 L50 24 L50 32 L30 32 L30 24 L24 24Z" fill="${c}"/><circle cx="33" cy="17" r="5" fill="${DARK}"/><circle cx="47" cy="17" r="5" fill="${DARK}"/><path d="M40 21 L38 26 L42 26Z" fill="${DARK}"/><path d="M34 32 L34 36 M40 32 L40 36 M46 32 L46 36" stroke="${DARK}" stroke-width="1.6"/>`,
+  (c) => `${HB_SH(16)}<ellipse cx="40" cy="22" rx="16" ry="11" fill="${c}"/><path d="M34 12 L34 32 M42 11 L42 33 M50 14 L50 30" stroke="${DARK}" stroke-width="4"/><ellipse cx="30" cy="9" rx="8" ry="4.5" fill="#cfe8ff" opacity=".85"/><ellipse cx="48" cy="8" rx="8" ry="4.5" fill="#cfe8ff" opacity=".85"/><path d="M56 24 L68 28" stroke="${DARK}" stroke-width="2.6" stroke-linecap="round"/>`,
+  (c) => `${HB_SH(14)}<ellipse cx="40" cy="22" rx="13" ry="15" fill="${c}"/><ellipse cx="40" cy="26" rx="8" ry="10" fill="#fff"/>${HB_EY(35, 45, 14, 2.6)}<path d="M37 19 L43 19 L40 23Z" fill="#ff9a2b"/><path d="M27 22 L18 28 L28 30Z M53 22 L62 28 L52 30Z" fill="${c}"/><path d="M34 37 L34 35 M46 37 L46 35" stroke="#ff9a2b" stroke-width="3.4" stroke-linecap="round"/>`,
+  (c) => `${HB_SH(22)}<path d="M14 34 Q14 8 40 8 Q66 8 66 34Z" fill="${c}"/><path d="M24 30 L24 14 M40 30 L40 10 M56 30 L56 14 M14 22 L66 22" stroke="${DARK}" stroke-width="1.4" opacity=".45"/><path d="M62 28 Q74 24 74 30 Q74 35 64 34Z" fill="#9bc77a"/><circle cx="71" cy="28" r="1.6" fill="${DARK}"/>`,
+  (c) => `${HB_SH(18)}<path d="M18 36 L18 22 L26 4 L34 16 L46 16 L54 4 L62 22 L62 36Z" fill="${c}"/><path d="M32 36 Q40 24 48 36Z" fill="#e8eaf0" opacity=".25"/>${HB_EY(31, 49, 22, 3)}<path d="M36 28 L44 28 L40 33Z" fill="${DARK}"/><path d="M34 33 L36 36 M46 33 L44 36" stroke="#fff" stroke-width="2"/>`,
+  (c) => `${HB_SH(20)}<rect x="20" y="8" width="40" height="28" rx="10" fill="${c}"/><path d="M26 18 L36 21 M54 18 L44 21" stroke="${DARK}" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="23" r="3" fill="#ffd23f"/><circle cx="49" cy="23" r="3" fill="#ffd23f"/><path d="M28 30 L26 22 L33 30Z M52 30 L54 22 L47 30Z" fill="#fff"/><rect x="26" y="30" width="28" height="4" rx="2" fill="${DARK}"/>`,
+  (c) => `${HB_SH(24)}<path d="M26 22 L10 8 L26 12Z M54 22 L70 8 L54 12Z" fill="${c}" opacity=".8"/><ellipse cx="40" cy="26" rx="18" ry="10" fill="${c}"/><path d="M52 22 Q64 12 70 20 Q72 28 62 28Z" fill="${c}"/><path d="M62 14 L66 6 L68 14Z" fill="#fff"/><circle cx="64" cy="21" r="2" fill="#ffd23f"/><path d="M22 28 L10 34 L24 34Z" fill="${c}"/><path d="M30 34 L30 37 M46 34 L46 37" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`,
+  (c) => `${HB_SH(22)}<ellipse cx="38" cy="28" rx="16" ry="7" fill="${c}"/><path d="M52 26 Q70 24 68 8 Q66 2 60 6" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M60 6 L66 10" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round"/><path d="M24 26 Q12 24 14 14 Q22 12 26 20Z M24 30 Q10 32 8 24" fill="${c}"/><path d="M28 34 L26 37 M38 35 L38 37 M48 34 L50 37" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/><circle cx="26" cy="26" r="1.6" fill="${DARK}"/>`,
+];
+// 눈을 따로 그린 몬스터: 웃을 때 원래 눈을 덮고(덮는 색, 자리) 웃는 눈·입을 얹는다
+const HB_FACE = { 4: ['#cdb98a', [[12, 13, 2.6], [24, 13, 2.6]], [12, 24, 13, 2.4]], 8: [0, [[58, 22, 2.2]], [55, 61, 21, 2]], 9: [0, [[35, 16, 2.6], [45, 16, 2.6]], [35, 45, 16, 3]], 11: [0, [[33, 17, 5.4], [47, 17, 5.4]], [33, 47, 17, 4.4]], 12: [0, [], [47, 53, 19, 2.2]], 14: ['#9bc77a', [[71, 28, 2]], [69, 73, 27, 1.6]], 16: [0, [[31, 23, 3.4], [49, 23, 3.4]], [31, 49, 22, 3.4]], 17: [0, [[64, 21, 2.4]], [61, 67, 20, 2]], 18: [0, [[26, 26, 2]], [23, 29, 25, 1.8]] };
+function hbMonSvg(mi, lol) {
+  HB_LAUGH = !!lol;
+  let v = HB_MONS[mi](HB_COLORS[mi]);
+  const f = lol && HB_FACE[mi];
+  if (f) v += f[1].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f[0] || HB_COLORS[mi]}"/>`).join('') + HB_EY(...f[2]);
+  HB_LAUGH = false;
+  return '<svg viewBox="0 0 80 40">' + v + '</svg>';
+}
+const isHero = () => RIDE === 'knight' || RIDE === 'slime';
+const HB_SP = { knight: '천 공 베 기 !', slime: '메 테 오 !' };
+const HB_TAUNTS = ['ㅋㅋ 고작 이 정도?', '약하군 ㅋㅋㅋ', '다시 와 봐 ㅋㅋ', 'ㅋㅋㅋ 머지는 무슨'];
+const hbHp = (i) => Math.max(3, Math.round(HB_STEPS[i][0] / HB_TOTAL * 1000));
+// 진행도(0~1) → 지금 단계와 그 단계 몬스터의 남은 체력 비율
+function hbStep(prog) {
+  const x = Math.min(.999, Math.max(0, prog || 0)) * HB_TOTAL;
+  let i = 0;
+  while (i < HB_STEPS.length - 1 && x >= HB_CUM[i] + HB_STEPS[i][0]) i++;
+  return { i, left: Math.max(0, 1 - (x - HB_CUM[i]) / HB_STEPS[i][0]) };
+}
+// PR 마다 단계별 몬스터 순서를 다르게 섞는다(같은 PR 은 늘 같은 몬스터)
+const hbMonOf = (n, i) => (Number(n) * 7 + i * 5) % HB_MONS.length;
+const HB_PREV = new Map(); // PR 번호 → 직전 렌더의 단계. 단계가 넘어간 렌더에서만 처치 연출을 넣는다
+const hbLab = (mi, i, left) => `<div class="hb-lab" title="${i + 1}/${HB_STEPS.length} 단계 · ${HB_STEPS[i][1]} · 체력 ${hbHp(i)}"><span>${HB_NAMES[mi]}</span><i><b style="width:${(left * 100).toFixed(0)}%"></b></i></div>`;
+const hbHero = (cls, color) => `<div class="hb-ch hb-hero ${cls}" style="color:${color}">${rideMarkup(false)}</div>`;
+// 레인 도로 안 전투 장면. pend 면 처치·필살기·쓰러짐 연출을 돌릴 시작 장면을 낸다(연출은 hbPlay 가 돌린다)
+function heroRoad(p, s, color, pend) {
+  const n = p.number;
+  if (s === 'run') {
+    const { i, left } = hbStep(p.r.prog), was = HB_PREV.get(n), mi = hbMonOf(n, i);
+    HB_PREV.set(n, i);
+    const kill = was != null && was < i ? `<div class="hb-ch hb-mon die">${hbMonSvg(hbMonOf(n, was))}</div><span class="hb-pop big">처치!</span>` : '';
+    const idle = p.r.prog === 0;
+    return hbHero(idle ? 'bob' : 'fight', color) + hbLab(mi, i, left) + kill + `<div class="hb-ch hb-mon${idle ? '' : ' hit'}${kill ? ' enter' : ''}">${hbMonSvg(mi)}</div>`
+      + (idle ? '' : (RIDE === 'knight' ? '<i class="hb-arc"></i>' : '<i class="hb-shot"></i>') + `<span class="hb-pop">-${Math.max(1, Math.round(hbHp(i) * .09))}</span>`);
+  }
+  HB_PREV.delete(n);
+  const fx = '<div class="hb-dim"></div><div class="hb-flash"></div>';
+  if (s === 'wait') {
+    if (pend) { const L = HB_STEPS.length - 1, mi = hbMonOf(n, L); return fx + hbHero('', color) + hbLab(mi, L, .04) + `<div class="hb-ch hb-mon">${hbMonSvg(mi)}</div><div class="hb-sp">${HB_SP[RIDE]}</div>`; }
+    return hbHero('bob', color) + '<span class="hb-clr">★ CLEAR</span>';
+  }
+  if (s === 'fail' || s === 'crash') {
+    const { i, left } = hbStep(p.r.prog), mi = hbMonOf(n, i);
+    if (pend) return fx + hbHero('', color) + hbLab(mi, i, left) + `<div class="hb-ch hb-mon">${hbMonSvg(mi)}</div>`;
+    const kk = [0, .4, .8].map((d, k) => `<i class="hb-kk" style="right:calc(4% + ${6 + k * 16}px);--dx:${(k - 1) * 7}px;--r:${(k - 1) * 18}deg;animation-delay:${d}s">ㅋ</i>`).join('');
+    return hbHero('down', color) + `<span class="hb-taunt" title="${esc(HB_STEPS[i][1])} 단계에서 실패">${HB_TAUNTS[(Number(n) + i) % HB_TAUNTS.length]}</span><div class="hb-ch hb-mon lol">${hbMonSvg(mi, true)}</div>` + kk;
+  }
+  return hbHero('', color);
+}
+// ── 연출: 레인이 다시 렌더링돼 사라지면 남은 단계는 건너뛴다 ──
+const hbAt = (road, ms, f) => setTimeout(() => { if (road.isConnected) f(); }, ms);
+function hbFx(road, cl, ms, st) { const e = document.createElement('i'); e.className = cl; if (st) e.style.cssText = st; road.appendChild(e); setTimeout(() => e.remove(), ms); return e; }
+const hbCls = (el, c, ms) => { if (!el) return; el.classList.add(c); setTimeout(() => el.classList.remove(c), ms); };
+const hbPop = (road, txt) => { hbFx(road, 'hb-pop big', 900).textContent = txt; };
+function hbStars(road, n, x) { for (let k = 0; k < n; k++) hbFx(road, 'hb-star', 600, `right:${x}%;--dx:${(Math.random() - .5) * 110}px;--dy:${-6 - Math.random() * 14}px`).textContent = k % 2 ? '★' : '✦'; }
+function hbFinish(road) {
+  road.querySelector('.hb-mon')?.classList.add('die'); const b = road.querySelector('.hb-lab b'); if (b) b.style.width = '0';
+  hbStars(road, 12, 6); hbPop(road, '-9999'); hbCls(road.closest('.lane'), 'hb-shk', 350); road.querySelector('.hb-flash')?.classList.add('go');
+}
+function hbUltimate(road, end) {
+  const k = RIDE === 'knight', hero = road.querySelector('.hb-hero'), dim = road.querySelector('.hb-dim'), sp = road.querySelector('.hb-sp');
+  dim.classList.add(k ? 'k' : 'w'); sp.classList.add(k ? 'k' : 'w');
+  requestAnimationFrame(() => dim.classList.add('on'));
+  if (k) {
+    hero.classList.add('gold');
+    for (let i = 0; i < 14; i++) hbAt(road, i * 45, () => hbFx(road, 'hb-rise', 700, `left:calc(3% + ${18 + Math.random() * 34}px);background:#ffd23f;box-shadow:0 0 5px #ffd23f`));
+    hbAt(road, 650, () => { hero.classList.add('leap'); sp.classList.add('go'); });
+    hbAt(road, 900, () => { hero.classList.remove('leap'); hbCls(hero, 'fmv', 300); hbFx(road, 'hb-trail', 500); hbFx(road, 'hb-wave', 260); });
+    hbAt(road, 1160, () => { hbFx(road, 'hb-xcut', 500); hbFx(road, 'hb-ring', 550); hbAt(road, 120, () => hbFx(road, 'hb-ring', 550, '--rc:#ff9a2b')); hbFinish(road); });
+  } else {
+    hero.classList.add('cyan');
+    for (let i = 0; i < 10; i++) hbAt(road, i * 60, () => hbFx(road, 'hb-rise', 700, `left:calc(3% + ${30 + Math.random() * 30}px);background:#7be0ff;box-shadow:0 0 5px #b48bff`));
+    hbAt(road, 250, () => { hbFx(road, 'hb-mc', 1700); sp.classList.add('go'); });
+    hbAt(road, 500, () => hbFx(road, 'hb-pillar', 1650));
+    [[750, 0], [930, -14], [1110, 10]].forEach(([ms, o], i) => hbAt(road, ms, () => { hbFx(road, 'hb-meteor', 320, `--o:${o}px`); hbAt(road, 300, () => { hbFx(road, 'hb-boom', 400); hbCls(road.querySelector('.hb-mon'), 'hurt', 140); hbCls(road.closest('.lane'), 'hb-shk', 350); hbPop(road, '-' + (1200 + i * 900)); }); }));
+    hbAt(road, 1460, () => { hbFx(road, 'hb-ring', 550, '--rc:#b48bff'); hbAt(road, 110, () => hbFx(road, 'hb-ring', 550, '--rc:#7be0ff')); hbFinish(road); });
+  }
+  hbAt(road, 2300, () => { road.innerHTML = end; hbStars(road, 6, 30); });
+}
+function hbLose(road, end) {
+  const mon = road.querySelector('.hb-mon');
+  let n = 0;
+  const hit = () => {
+    hbCls(mon, 'atk', 280);
+    hbAt(road, 140, () => { hbCls(road.closest('.lane'), 'hb-shk', 350); hbPop(road, '-' + (30 + n * 7)); });
+    if (++n < 3) hbAt(road, 420, hit);
+    else hbAt(road, 420, () => { road.querySelector('.hb-hero').classList.add('down'); hbAt(road, 550, () => { road.innerHTML = end; }); });
+  };
+  hit();
+}
+// 상태가 막 바뀐 레인에서 한 번만: run→wait 는 필살기, run→fail·crash 는 쓰러짐. 움직임 줄이기를 켜면 끝난 장면만 보인다
+const hbPend = (p, s, fx) => !!fx && !fx.hb && !matchMedia('(prefers-reduced-motion: reduce)').matches && ((fx.type === 'pass' && s === 'wait') || (fx.type === 'boom' && (s === 'fail' || s === 'crash')));
 const RIDE_KEY = 'prci.ride';
 const IMG_KEY = 'prci.rideImg';
 const IMG_OK = /^data:image\/(png|gif|webp|jpeg|svg\+xml);base64,[A-Za-z0-9+/=]+$/;
@@ -1412,7 +1617,7 @@ const imgOf = (k) => (k === 'custom' && RIDE_IMG ? { img: RIDE_IMG, flip: RIDE_F
 let RIDE = store.get(RIDE_KEY);
 if (!RIDE && SHARED) RIDE = 'shared';
 if ((RIDE === 'custom' || RIDE === 'shared') ? !imgOf(RIDE) : (RIDE !== 'race' && !RIDES[RIDE])) RIDE = 'race';
-const RIDE_NAMES = { race: '레이싱카', bike: '자전거', cart: '리어카', run: '달리기' };
+const RIDE_NAMES = { race: '레이싱카', bike: '자전거', cart: '리어카', run: '달리기', knight: '꼬마 기사', slime: '마법사 슬라임' };
 function rideMarkup(wreck, style, slot) {
   const im = slot && SLOT_IMG[slot] ? { img: SLOT_IMG[slot], flip: false } : imgOf(RIDE);
   if (im) return '<img class="ride-img' + (wreck ? ' wreck' : '') + (im.flip ? ' flip' : '') + '" src="' + im.img + '" alt="">';
@@ -1437,9 +1642,10 @@ function openSide(on) {
   if (on) $('sideClose').focus();
 }
 
+const rideColor = (p) => { const s = p.r.state; return s === 'crash' ? 'var(--red)' : s === 'fail' ? 'var(--grey)' : s === 'wait' ? 'var(--green)' : s === 'done' ? '#a78bfa' : p.mine ? 'var(--blue)' : '#e9ecf1'; };
 function carSvg(p) {
   const s = p.r.state;
-  const color = s === 'crash' ? 'var(--red)' : s === 'fail' ? 'var(--grey)' : s === 'wait' ? 'var(--green)' : s === 'done' ? '#a78bfa' : p.mine ? 'var(--blue)' : '#e9ecf1';
+  const color = rideColor(p);
   return (s === 'crash' || s === 'fail') && ['bike', 'cart', 'run'].includes(RIDE) && !SLOT_IMG[SLOT_OF[s]] ? sceneSvg(s) : rideMarkup(s === 'crash' || s === 'fail', `color:${color}`, SLOT_OF[s]) + (imgOv(s) ? overlaySvg(s) : '');
 }
 
@@ -1636,6 +1842,7 @@ function render() {
   renderTicker(DATA, prs, live);
 
   $('track').className = 'track' + (sel ? ' focus' : '');
+  const hero = isHero();
   $('track').innerHTML = field.length ? field.map((p) => {
     const pos = `calc(52px + (100% - 58px) * ${p.r.prog.toFixed(3)})`; // 차 앞부분 기준, 출발선에서도 차가 다 보이게
     const rv = rivalOf.get(p.number);
@@ -1653,13 +1860,21 @@ function render() {
       : `<b>${esc(p.r.label)}</b>`;
     return `<div class="${cls}" data-pr="${esc(p.number)}" tabindex="0" role="button" aria-label="PR ${esc(p.number)} ${esc(p.r.label)}">
       <div class="who"><b>#${esc(p.number)}<a class="go" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener noreferrer" title="GitHub 에서 PR 열기" aria-label="PR ${esc(p.number)} GitHub 에서 열기">↗</a></b><span class="au">${esc(p.author)}</span></div>
-      <div class="road${s === 'run' ? ' rd-run' : ''}" style="--p:${s === 'crash' ? 'min(' + pos + ', calc(100% - 84px))' : pos}">${laneFx(p, s, play, pos)}<div class="car ${p.r.state}${p.r.prog > .5 ? ' lab-l' : ''}" style="left:${carLeft}">${s === 'run' && p.r.prog > 0 ? `<span class="label">${esc(p.r.label)}</span>` : ''}${carish(s) ? (s === 'run' || s === 'wait' ? TL + (s === 'run' ? EXH : '') : '') : (s === 'run' ? DUSTI : '')}${carSvg(p)}</div>${p.r.doomed ? '<span class="barrier" title="main 과 충돌 — 이대로면 머지되지 않음"><svg><use href="#barrier"/></svg></span>' : ''}${s === 'done' ? `<span class="donetxt">✓ ${hhmm(t(p.mergedAt))}에 이미 머지됨</span>` : ''}${fx?.type === 'pass' ? fireworks([[78, 30], [90, 65], [66, 70]], 22) : ''}</div>
+      <div class="road${s === 'run' ? ' rd-run' : ''}" style="--p:${s === 'crash' ? 'min(' + pos + ', calc(100% - 84px))' : pos}">${hero ? heroRoad(p, s, rideColor(p), hbPend(p, s, fx)) : laneFx(p, s, play, pos) + `<div class="car ${p.r.state}${p.r.prog > .5 ? ' lab-l' : ''}" style="left:${carLeft}">${s === 'run' && p.r.prog > 0 ? `<span class="label">${esc(p.r.label)}</span>` : ''}${carish(s) ? (s === 'run' || s === 'wait' ? TL + (s === 'run' ? EXH : '') : '') : (s === 'run' ? DUSTI : '')}${carSvg(p)}</div>`}${p.r.doomed ? '<span class="barrier" title="main 과 충돌 — 이대로면 머지되지 않음"><svg><use href="#barrier"/></svg></span>' : ''}${s === 'done' ? `<span class="donetxt">✓ ${hhmm(t(p.mergedAt))}에 이미 머지됨</span>` : ''}${fx?.type === 'pass' && !hero ? fireworks([[78, 30], [90, 65], [66, 70]], 22) : ''}</div>
       <div class="finish" title="${esc(whyLong(p))}">${fin}</div></div>`;
   }).join('') : '<div class="nowrace">지금 실행 중인 CI 가 없습니다.</div>';
   for (const [n, fx] of FX) {
     if (fx.type !== "boom" || fx.played) continue;
     const car = $("track").querySelector("[data-pr=\"" + n + "\"] .car");
     if (car) requestAnimationFrame(() => { if (!fx.played && boomAt(car)) fx.played = true; });
+  }
+  // 용사 탈것: 상태가 막 바뀐 레인에서 한 번만 필살기(통과)·쓰러짐(실패·충돌)을 돌리고, 끝나면 남는 장면으로 바꾼다
+  if (hero) for (const p of field) {
+    const fx = FX.get(p.number);
+    if (!hbPend(p, p.r.state, fx)) continue;
+    fx.hb = true;
+    const road = $('track').querySelector(`[data-pr="${p.number}"] .road`), end = heroRoad(p, p.r.state, rideColor(p), false);
+    if (road) requestAnimationFrame(() => (fx.type === 'pass' ? hbUltimate : hbLose)(road, end));
   }
   // 방금 머지된 PR: 경주로 전체에 폭죽 + 알림
   if (CELEB.size) $("track").insertAdjacentHTML("beforeend", fireworks([[20, 25], [50, 15], [80, 30], [35, 70], [65, 75]], 46));
@@ -1750,6 +1965,10 @@ function mergePlan(all) {
 // ── 버전별 변경 내역 · 새 버전 알림 ──
 // 새 버전을 낼 때는 이 배열 맨 앞에 항목을 더한다. 화면의 버전 글자와 새 버전 알림이 맨 앞 항목을 따른다.
 const CHANGELOG = [
+  { v: '0.0.6', date: '2026-12-09', items: [
+    ['용사 대 몬스터', '설정의 탈것에 꼬마 기사와 마법사 슬라임을 더했습니다. 고르면 경주로가 전투로 바뀌어, CI 단계마다 몬스터가 나오고 그 단계가 오래 걸릴수록 체력이 많습니다. 단계가 끝나면 몬스터를 처치하고, CI 가 통과하면 필살기로 마무리하며, 실패하면 몬스터에게 쓰러지고 몬스터가 비웃습니다. 몸 색은 다른 탈것처럼 상태에 따라 바뀝니다.'],
+    ['휴대폰 화면', '폭이 좁은 화면에서 결승 칸의 「머지 대기」가 잘리지 않고, 「내 PR」 줄과 PR 목록의 제목·작성자가 겹치지 않게 했습니다.'],
+  ] },
   { v: '0.0.5', date: '2026-12-08', items: [
     ['경주로 차 연출', '달리는 차에 후미등 두 줄과 배기 연기가 붙고, 통과한 차는 스키드 자국을 남기며 결승 칸 안까지 들어가 섭니다. 충돌은 다른 차가 끼어들어 피하려다 부딪혀 터지고 사고차가 남으며, CI 실패 차는 멈춘 채 불과 연기가 납니다. 움직임은 PR 마다 처음 보일 때 한 번만 재생하고, 이후에는 끝난 모습으로 보입니다. 운영체제의 「움직임 줄이기」를 켜면 멈춘 모습만 보입니다.'],
     ['상황별 내 이미지', '설정에서 달리는 중·결승 통과·충돌·CI 실패마다 다른 이미지를 올릴 수 있습니다. 올리지 않은 상황은 고른 탈것이 그대로 나옵니다. 이 브라우저에만 저장되고 상황마다 1MB 까지입니다.'],
