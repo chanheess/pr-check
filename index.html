@@ -714,6 +714,11 @@ body.calm .lane.ls-crash .car.crash{opacity:1}body.calm .lane.ls-crash .car.pre,
 .hb-clr{position:absolute;right:4%;top:50%;transform:translateY(-50%);font-weight:800;color:#ffd23f;font-size:13px;letter-spacing:1px}
 .hb-mon.hurt svg{transform:translateX(4px);filter:brightness(1.6)}
 .hb-mon.atk svg{animation:hbAtk .28s}@keyframes hbAtk{50%{transform:translateX(-52px)}}
+/* 실패 때 몬스터의 공격: 할퀸 자국 두 번 → 어둠 구슬 한 방. 맞은 용사는 붉게 번쩍이며 뒤로 밀린다 */
+.hb-claw{position:absolute;left:calc(3% + 16px);top:50%;margin-top:-18px;width:36px;height:36px;pointer-events:none;background:repeating-linear-gradient(120deg,transparent 0 6px,#ff3b3b 6px 9px,transparent 9px 13px);-webkit-mask:radial-gradient(circle,#000 45%,transparent 72%);mask:radial-gradient(circle,#000 45%,transparent 72%);filter:drop-shadow(0 0 2px #5a0000);animation:hbClaw .38s ease-out forwards}@keyframes hbClaw{0%{transform:scale(.3) rotate(-20deg);opacity:1}35%{transform:scale(1.1) rotate(0);opacity:1}100%{transform:scale(1.2);opacity:0}}
+.hb-dark{position:absolute;top:50%;margin-top:-10px;width:20px;height:20px;border-radius:50%;pointer-events:none;background:radial-gradient(#fff,#d27bff 35%,#6a1a9a 65%,transparent 72%);box-shadow:0 0 10px #a020f0,14px 0 10px rgba(160,32,240,.45);animation:hbDark .34s ease-in forwards}@keyframes hbDark{from{right:calc(4% + 50px)}to{right:calc(97% - 62px)}}
+.hb-hero.hitd svg{animation:hbHeroHit .32s}@keyframes hbHeroHit{30%{transform:translateX(-7px);filter:sepia(1) saturate(6) hue-rotate(-35deg) brightness(1.2)}}
+.hb-hurt{position:absolute;left:calc(3% + 26px);top:2px;font-weight:900;font-size:13px;color:#ff4d4d;text-shadow:0 0 2px #3a0000,1px 0 0 #3a0000,-1px 0 0 #3a0000,0 1px 0 #3a0000,0 -1px 0 #3a0000;pointer-events:none;white-space:nowrap;animation:hbPop1 .9s forwards}
 .hb-hero.fmv svg{animation:hbFmv .3s}@keyframes hbFmv{40%{transform:translateX(46px)}}
 .hb-hero.leap svg{transform:translate(4px,-9px) rotate(-14deg);transition:transform .2s ease-out}
 .hb-hero.gold svg{filter:drop-shadow(0 0 3px #fff3b0) drop-shadow(0 0 8px #ffd23f) drop-shadow(0 0 14px #ff9a2b)}
@@ -1626,12 +1631,22 @@ function hbUltimate(road, end) {
   }
   hbAt(road, 2300, () => { road.innerHTML = end; hbStars(road, 6, 30); });
 }
+// 맞은 자리(용사)의 폭발 색: 붉은색
+const HB_HURT_BOOM = 'right:auto;left:calc(3% + 10px);background:radial-gradient(#fff,#ffb0b0 30%,#d4142e 55%,rgba(120,0,40,.4) 70%,transparent 74%)';
 function hbLose(road, end) {
-  const mon = road.querySelector('.hb-mon');
+  const mon = road.querySelector('.hb-mon'), hero = road.querySelector('.hb-hero');
   let n = 0;
   const hit = () => {
+    const last = n === 2; // 앞 두 번은 할퀴기, 마지막은 어둠 구슬
     hbCls(mon, 'atk', 280);
-    hbAt(road, 140, () => { hbCls(road.closest('.lane'), 'hb-shk', 350); hbPop(road, '-' + (30 + n * 7)); });
+    if (last) hbFx(road, 'hb-dark', 340);
+    const dmg = Math.round(25 + Math.random() * 20 + n * 15);
+    hbAt(road, last ? 330 : 140, () => {
+      if (!last) hbFx(road, 'hb-claw', 380);
+      hbFx(road, 'hb-boom', 400, HB_HURT_BOOM + (last ? ';transform:scale(1.3)' : ''));
+      hbCls(hero, 'hitd', 320); hbCls(road.closest('.lane'), 'hb-shk', 350);
+      hbFx(road, 'hb-hurt', 900).textContent = '-' + dmg;
+    });
     if (++n < 3) hbAt(road, 420, hit);
     else hbAt(road, 420, () => { road.querySelector('.hb-hero').classList.add('down'); hbAt(road, 550, () => { road.innerHTML = end; }); });
   };
@@ -2010,6 +2025,7 @@ function mergePlan(all) {
 // 새 버전을 낼 때는 이 배열 맨 앞에 항목을 더한다. 화면의 버전 글자와 새 버전 알림이 맨 앞 항목을 따른다.
 const CHANGELOG = [
   { v: '0.0.8', date: '2026-12-09', items: [
+    ['몬스터의 반격', 'CI 가 실패하면 몬스터가 용사를 두 번 할퀴고 마지막에 어둠 구슬을 날립니다. 맞을 때마다 용사가 붉게 번쩍이며 밀리고 빨간 피해 숫자가 뜹니다.'],
     ['모험 중계 띠', '용사 대 몬스터를 고르면 맨 아래 띠가 「오늘의 모험」으로 바뀌어, 토벌 순위·전투 중인 용사·쓰러진 용사처럼 용사 말투로 읽어 줍니다.'],
     ['CI 항목마다 다음 몬스터', 'CI 항목을 19개로 고르게 나눠, 전투 중 몬스터가 1~3분마다 다음 몬스터로 바뀝니다. 항목 시간은 실제 측정값이 아니라 대략 정한 값입니다.'],
     ['계속 때리는 전투', '꼬마 기사가 몬스터 바로 앞까지 가서 1초마다 찌르고, 맞을 때마다 몬스터가 번쩍이며 피해 숫자와 HP 막대가 함께 반짝입니다. 피해 숫자와 HP 가 줄어드는 양은 한 대마다 무작위로 달라집니다.'],
