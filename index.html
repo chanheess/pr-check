@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- 지금 올려도 될까요? v0.0.7 (2026-12-09) — 버전을 올릴 때는 스크립트의 CHANGELOG 맨 앞에 항목을 더하고 <title> 도 같이 바꾼다(헤더·도움말의 .ver 글자는 CHANGELOG 맨 앞 버전으로 채워진다) -->
+<!-- 지금 올려도 될까요? v0.0.8 (2026-12-09) — 버전을 올릴 때는 스크립트의 CHANGELOG 맨 앞에 항목을 더하고 <title> 도 같이 바꾼다(헤더·도움말의 .ver 글자는 CHANGELOG 맨 앞 버전으로 채워진다) -->
 <!-- 이 파일은 데이터를 담지 않는다. 여는 사람의 GitHub 토큰으로 api.github.com 에서만 읽고, 다른 곳으로는 아무것도 보내지 않는다. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>지금 올려도 될까요? v0.0.7</title>
+<title>지금 올려도 될까요? v0.0.8</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%23fff%22%20stroke%3D%22%2314171f%22%20stroke-width%3D%222%22%2F%3E%3Cg%20fill%3D%22%2314171f%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%224%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2210%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2216%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2222%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%226%22%20height%3D%226%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2225%22%20r%3D%225.5%22%20fill%3D%22%231d4ed8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E">
 <style>
 /* VOICE 업무용이지만 경주 중계판 · IDEA CI 하나가 차 한 대, 결승선이 머지 · PICTURE 경주로 · COLOUR 흰 바탕, 아스팔트 회색 차선, 파랑 내 차, 주황 위험, 빨강 완파 */
@@ -679,7 +679,8 @@ body:has(#ticker:not(:empty)) :is(#helpBtn,#topBtn){bottom:54px}
 @keyframes dPain{from{opacity:.25;transform:translateX(1px)}to{opacity:1;transform:translateX(-1px)}}
 .dej .pp{animation:dWince 2.4s ease-in-out infinite}
 @keyframes dWince{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(.7px) rotate(2.5deg)}60%{transform:translateY(.3px) rotate(1deg)}}
-@media (prefers-reduced-motion:reduce){.lane,.lane *,.road{animation:none!important}
+/* 움직임 줄이기 설정: 자동차 모드는 전부 멈춘다. 용사 모드는 전투 동작이 곧 진행 표시라 1초 주기 공격은 남기고, 줄 흔들림·화면 번쩍임만 끈다 */
+@media (prefers-reduced-motion:reduce){body:not(.ride-knight):not(.ride-slime) :is(.lane,.lane *,.road){animation:none!important}.lane.hb-shk,.hb-flash.go{animation:none!important}
 .lane.ls-crash .car.crash{opacity:1}.lane.ls-crash .car.pre,.lane.ls-crash .car.oth{display:none!important}.lane.ls-crash .burst,.lane.ls-crash .db{display:none!important}}
 /* ── v0.0.6 용사 대 몬스터: 꼬마 기사·마법사 슬라임. 차 자리에 용사, 오른쪽에 지금 CI 단계의 몬스터 ── */
 .hb-ch{position:absolute;top:50%;margin-top:-17px;width:68px;height:34px;pointer-events:none}.hb-ch svg{width:100%;height:100%;overflow:visible;display:block}
@@ -692,11 +693,17 @@ body:has(#ticker:not(:empty)) :is(#helpBtn,#topBtn){bottom:54px}
 .hb-mon.hit svg{animation:hbHurt 1s infinite}@keyframes hbHurt{0%,80%,100%{transform:none;filter:none}86%{transform:translateX(4px);filter:brightness(1.6)}}
 .hb-mon.hit.enter svg{animation:hbEnter .5s .3s ease-out backwards,hbHurt 1s 1s infinite}@keyframes hbEnter{from{transform:translateX(70px);opacity:0}}
 .hb-mon.die svg{animation:hbKo .6s forwards}@keyframes hbKo{25%{transform:scale(1.1,.9);filter:brightness(2)}100%{transform:translate(50px,-22px) rotate(480deg) scale(.2);opacity:0}}
-.hb-arc{position:absolute;right:calc(4% + 8px);top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;border-right:3px solid #fff;border-top:2px solid transparent;opacity:0;pointer-events:none;filter:drop-shadow(0 0 3px #fff);animation:hbArc 1s infinite}
+/* 맞는 순간(1초 주기의 80%)마다 HP 막대가 흔들리며 번쩍인다. HP 자체는 실제 CI 진행만큼만 줄어 느리다 */
+.road:has(.hb-mon.hit) .hb-lab i{animation:hbBarHit 1s infinite}@keyframes hbBarHit{0%,79%,100%{transform:none;box-shadow:none}81%{transform:translateX(2px);box-shadow:0 0 0 2px #ffd23f}}
+.road:has(.hb-mon.hit) .hb-lab i b{animation:hbBarFl 1s infinite}@keyframes hbBarFl{0%,79%,100%{filter:none}81%{filter:brightness(2.2)}}
+.hb-lab i b.drain{width:var(--to);animation:hbDrain 20s steps(20,end) .8s backwards,hbBarFl 1s infinite}@keyframes hbDrain{from{width:var(--from)}to{width:var(--to)}}
+/* 꼬마 기사는 몬스터 바로 앞까지 붙어서 때린다(마법사 슬라임은 멀리서 쏜다). 이름표는 기사 뒤로 */
+.ride-knight .hb-hero.fight{left:auto;right:calc(4% + 54px)}.ride-knight .road:has(.hb-hero.fight) .hb-lab{right:calc(4% + 122px)}
+.hb-arc{position:absolute;right:calc(4% + 8px);top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;border-right:3px solid #fff;border-top:2px solid transparent;opacity:0;pointer-events:none;filter:drop-shadow(0 0 1.5px #12301a) drop-shadow(0 0 1px #12301a);animation:hbArc 1s infinite}
 @keyframes hbArc{0%,79%{opacity:0;transform:rotate(-70deg) scale(.6)}80%{opacity:1;transform:rotate(-70deg) scale(.6)}95%,100%{opacity:0;transform:rotate(40deg) scale(1.1)}}
-.hb-shot{position:absolute;top:50%;margin-top:-8px;left:calc(3% + 60px);width:13px;height:13px;border-radius:50%;background:radial-gradient(#fff,#7be0ff 50%,transparent 72%);box-shadow:0 0 8px #7be0ff;opacity:0;pointer-events:none;animation:hbShot 1s infinite}
+.hb-shot{position:absolute;top:50%;margin-top:-8px;left:calc(3% + 60px);width:13px;height:13px;border-radius:50%;background:radial-gradient(#fff,#2fb4ea 50%,transparent 72%);box-shadow:0 0 6px #0d6f99;opacity:0;pointer-events:none;animation:hbShot 1s infinite}
 @keyframes hbShot{0%,57%{opacity:0;left:calc(3% + 60px)}58%{opacity:1;left:calc(3% + 60px)}80%{opacity:1;left:calc(96% - 52px)}81%,100%{opacity:0;left:calc(96% - 52px)}}
-.hb-pop{position:absolute;right:5%;top:3px;font-weight:800;font-size:11px;color:#fff;text-shadow:0 1px 1px #000;pointer-events:none;white-space:nowrap;opacity:0;animation:hbPop 1s infinite}@keyframes hbPop{0%,80%{opacity:0;transform:none}82%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+.hb-pop{position:absolute;right:5%;top:3px;font-weight:800;font-size:12px;color:#fff;text-shadow:0 0 2px #5a0e08,1px 0 0 #5a0e08,-1px 0 0 #5a0e08,0 1px 0 #5a0e08,0 -1px 0 #5a0e08;pointer-events:none;white-space:nowrap;opacity:0;animation:hbPop 1s infinite}@keyframes hbPop{0%,80%{opacity:0;transform:none}82%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
 .hb-pop.big{font-size:14px;animation:hbPop1 .9s forwards}@keyframes hbPop1{from{opacity:1}to{opacity:0;transform:translateY(-14px)}}
 .hb-hero.down svg{transform:rotate(-90deg) translate(-4px,-6px);filter:grayscale(1) brightness(.8);transition:transform .5s,filter .5s}
 .hb-mon.lol svg{animation:hbLol .32s ease-in-out infinite alternate;transform-origin:50% 100%}@keyframes hbLol{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-3px) rotate(4deg) scale(1.04,.96)}}
@@ -739,7 +746,8 @@ body:has(#ticker:not(:empty)) :is(#helpBtn,#topBtn){bottom:54px}
   /* 좁은 화면: 용사·몬스터를 줄이고 HP 막대는 몬스터 발밑으로 옮겨 서로 겹치지 않게 한다 */
   .hb-ch{width:52px;height:26px;margin-top:-15px}.hb-hero{left:2%}.hb-mon{right:2%}
   .hb-lab{top:auto;bottom:3px;right:calc(2% + 4px);transform:none;width:44px;height:5px;padding:0;background:none}
-  .hb-lab i{width:100%;background:rgba(255,255,255,.3)}}
+  .hb-lab i{width:100%;background:rgba(255,255,255,.3)}
+  .ride-knight .hb-hero.fight{right:calc(2% + 40px)}.ride-knight .road:has(.hb-hero.fight) .hb-lab{right:calc(2% + 4px)}}
 /* 좁은 화면 공통: 결승 칸 글자는 두 줄로, 「내 PR」 줄은 제목 아래로 내리고, PR 목록은 한 줄 가로 배치로 */
 @media (max-width:640px){
   .finish{white-space:normal;word-break:keep-all;padding-left:12px;padding-right:2px}
@@ -750,7 +758,6 @@ body:has(#ticker:not(:empty)) :is(#helpBtn,#topBtn){bottom:54px}
   .mine .stall .au{flex:none;max-width:4.5em}
   .mine .stall .mss{flex:none;white-space:nowrap}.mine .stall .ms.sc{display:none}
   .mine .stall.sel::after{flex:none}}
-@media (prefers-reduced-motion:reduce){.hb-arc,.hb-shot,.hb-pop,.hb-kk{display:none}}
 </style>
 </head>
 <body>
@@ -1535,7 +1542,8 @@ function hbStep(prog) {
 // PR 마다 단계별 몬스터 순서를 다르게 섞는다(같은 PR 은 늘 같은 몬스터)
 const hbMonOf = (n, i) => (Number(n) * 7 + i * 5) % HB_MONS.length;
 const HB_PREV = new Map(); // PR 번호 → 직전 렌더의 단계. 단계가 넘어간 렌더에서만 처치 연출을 넣는다
-const hbLab = (mi, i, left) => `<div class="hb-lab" title="${i + 1}/${HB_STEPS.length} 단계 · ${HB_STEPS[i][1]} · 체력 ${hbHp(i)}"><span>${HB_NAMES[mi]}</span><i><b style="width:${(left * 100).toFixed(0)}%"></b></i></div>`;
+// to 가 있으면 다음 갱신(20초)까지 1초에 한 번, 때리는 순간마다 HP 를 조금씩 깎는다
+const hbLab = (mi, i, left, to) => `<div class="hb-lab" title="${i + 1}/${HB_STEPS.length} 단계 · ${HB_STEPS[i][1]} · 체력 ${hbHp(i)}"><span>${HB_NAMES[mi]}</span><i><b${to != null && to < left ? ` class="drain" style="--from:${(left * 100).toFixed(1)}%;--to:${(to * 100).toFixed(1)}%"` : ` style="width:${(left * 100).toFixed(0)}%"`}></b></i></div>`;
 const hbHero = (cls, color) => `<div class="hb-ch hb-hero ${cls}" style="color:${color}">${rideMarkup(false)}</div>`;
 // 레인 도로 안 전투 장면. pend 면 처치·필살기·쓰러짐 연출을 돌릴 시작 장면을 낸다(연출은 hbPlay 가 돌린다)
 function heroRoad(p, s, color, pend) {
@@ -1545,7 +1553,10 @@ function heroRoad(p, s, color, pend) {
     HB_PREV.set(n, i);
     const kill = was != null && was < i ? `<div class="hb-ch hb-mon die">${hbMonSvg(hbMonOf(n, was))}</div><span class="hb-pop big">처치!</span>` : '';
     const idle = p.r.prog === 0;
-    return hbHero(idle ? 'bob' : 'fight', color) + hbLab(mi, i, left) + kill + `<div class="hb-ch hb-mon${idle ? '' : ' hit'}${kill ? ' enter' : ''}">${hbMonSvg(mi)}</div>`
+    // 다음 갱신까지 20초 동안 이 단계 몬스터가 잃을 체력 비율(단계 시간 = 전체 예상 시간 × 단계 비율). 단계가 끝나는 처치는 다음 갱신이 맡으므로 3% 는 남긴다
+    const stepMs = HB_STEPS[i][0] / HB_TOTAL * ((p.r.eta || 0) - (p.r.start || 0));
+    const to = idle || p.r.overdue || !(stepMs > 0) ? null : Math.max(Math.min(left, .03), left - 20000 / stepMs);
+    return hbHero(idle ? 'bob' : 'fight', color) + hbLab(mi, i, left, to) + kill + `<div class="hb-ch hb-mon${idle ? '' : ' hit'}${kill ? ' enter' : ''}">${hbMonSvg(mi)}</div>`
       + (idle ? '' : (RIDE === 'knight' ? '<i class="hb-arc"></i>' : '<i class="hb-shot"></i>') + `<span class="hb-pop">-${Math.max(1, Math.round(hbHp(i) * .09))}</span>`);
   }
   HB_PREV.delete(n);
@@ -1975,6 +1986,11 @@ function mergePlan(all) {
 // ── 버전별 변경 내역 · 새 버전 알림 ──
 // 새 버전을 낼 때는 이 배열 맨 앞에 항목을 더한다. 화면의 버전 글자와 새 버전 알림이 맨 앞 항목을 따른다.
 const CHANGELOG = [
+  { v: '0.0.8', date: '2026-12-09', items: [
+    ['계속 때리는 전투', '꼬마 기사가 몬스터 바로 앞까지 가서 1초마다 찌르고, 맞을 때마다 몬스터가 번쩍이며 피해 숫자와 HP 막대가 함께 반짝입니다. HP 는 다음 갱신까지 한 대 맞을 때마다 조금씩 줄어듭니다.'],
+    ['밝은 숲에서도 보이는 효과', '칼자국·마법 구슬·피해 숫자에 진한 테두리를 넣어 밝은 숲 배경에 묻히지 않게 했습니다.'],
+    ['움직임 줄이기 설정', 'PC 가 움직임 줄이기로 설정돼 있어도 용사 모드의 전투 동작은 멈추지 않습니다. 줄 흔들림과 화면 번쩍임만 꺼집니다.'],
+  ] },
   { v: '0.0.7', date: '2026-12-09', items: [
     ['숲 속 전투', '용사 대 몬스터를 고르면 전투 줄 배경이 경주로 대신 깊이가 보이는 밝은 숲으로 바뀝니다. 줄마다 숲 모양이 다릅니다. 초안 PR 은 흐리게 잠든 용사(Zz)로 보입니다.'],
     ['불러오는 중 화면', '용사 모드에서는 불러오는 중에도 결승 칸 없이 숲에서 용사가 몬스터를 때리는 장면이 나오고, 안내 문구도 용사 모드에 맞게 바뀝니다.'],
