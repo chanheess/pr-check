@@ -488,6 +488,7 @@ header button:hover,#notifyBtn:hover{background:var(--t-fill-h);border-color:var
 body:has(#ticker:not(:empty)){padding-bottom:44px}
 body:has(#ticker:not(:empty)) :is(#helpBtn,#topBtn){bottom:54px}
 .ticker:empty{display:none}
+.ride-knight .ticker::before,.ride-slime .ticker::before{content:"⚔️ 오늘의 모험"}
 .ticker::before{content:"🏁 오늘의 레이스";position:absolute;left:0;top:0;bottom:0;z-index:1;display:flex;align-items:center;padding:0 12px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600}
 .tk-run{display:inline-flex;padding:8px 0;animation:tk linear infinite}
 .tk-run>span{padding-right:56px}
@@ -1133,6 +1134,8 @@ function tickerItems(data, prs = [], live = []) {
   const sc = (x) => (x.p.scope ? ` (${x.p.scope.full ? '전체 패키지' : '패키지 ' + x.p.scope.pkgs + '개만'})` : '');
   const clock = (ms) => { const s = Math.round(ms / 1000), m = Math.floor(s / 60); return `${m}분${s % 60 ? ` ${s % 60}초` : ''}`; };
   const MEDAL = ['🥇', '🥈', '🥉'];
+  // 용사 모드면 경주 말투 대신 모험·토벌 말투로 읽는다. w(경주 문구, 용사 문구), U 는 세는 단위
+  const H = isHero(), w = (race, hero) => (H ? hero : race), U = w('대', '명');
   const GAP = ' ';
   const items = [];
 
@@ -1140,7 +1143,7 @@ function tickerItems(data, prs = [], live = []) {
   if (td.length) {
     const lead = td[0];
     const board = td.slice(0, 3).map((x, i) => `${MEDAL[i]} ${who(x)} ${i ? '+' + clock(x.d - lead.d) : clock(x.d)}`).join(GAP);
-    items.push(`🏁 오늘의 순위 — ${board}`);
+    items.push(`${w('🏁 오늘의 순위', '🏰 오늘의 토벌 순위')} — ${board}`);
     // 코스 레코드: 오늘 이전 기록 중 가장 빠른 것과 비교
     if (past.length) {
       const rec = past[0];
@@ -1149,21 +1152,21 @@ function tickerItems(data, prs = [], live = []) {
     const full = td.filter((x) => x.p.scope?.full);
     if (full.length && full[0] !== lead) items.push(`🏆 전체 패키지 클래스 1위 — ${who(full[0])} · ${clock(full[0].d)}`);
   } else {
-    items.push('🚦 오늘의 레이스는 아직 출발 전입니다 — 아직 1위가 없습니다. 오늘의 첫 번째 결승선 주인공이 되어 보세요');
+    items.push(w('🚦 오늘의 레이스는 아직 출발 전입니다 — 아직 1위가 없습니다. 오늘의 첫 번째 결승선 주인공이 되어 보세요', '🗺️ 오늘의 모험은 아직 시작 전입니다 — 아직 1위가 없습니다. 오늘 처음으로 몬스터를 모두 물리칠 용사가 되어 보세요'));
   }
 
   // ② 완주율 — 오늘 끝난 CI 중 통과한 것과 못 한 것
   const retired = data.open.filter((p) => p.verify?.status === 'COMPLETED' && !['SUCCESS', 'SKIPPED', 'NEUTRAL'].includes(p.verify.conclusion) && isToday(t(p.verify.completedAt)));
   if (td.length || retired.length) {
     const rate = Math.round((td.length / (td.length + retired.length)) * 100);
-    items.push(`🏳️ 오늘 ${td.length}대 결승선 통과${retired.length ? ` · ${retired.length}대 CI 실패 — 완주율 ${rate}%` : ' · CI 실패 0대 — 전원 완주 중'}`);
+    items.push(`🏳️ 오늘 ${td.length}${U} ${w('결승선 통과', '토벌 성공')}${retired.length ? ` · ${retired.length}${U} CI 실패 — ${w('완주율', '토벌 성공률')} ${rate}%` : ` · CI 실패 0${U} — ${w('전원 완주 중', '전원 토벌 성공 중')}`}`);
   }
 
   // ③ 지금 코스 위 — 실행 중인 차를 진행도 순으로
   const running = prs.filter((p) => p.r?.state === 'run' && !p.r.doomed && p.r.label !== '대기').sort((a, b) => b.r.prog - a.r.prog);
   if (running.length) {
-    const eta = (p) => { const left = (p.r.eta || now) - now; return left < 60000 ? '결승선이 코앞입니다' : `결승까지 약 ${mins(left)}분`; };
-    items.push(`🏎 지금 코스 위 ${running.length}대 — 선두 ${whoP(running[0])} ${Math.round(running[0].r.prog * 100)}% · ${eta(running[0])}`);
+    const eta = (p) => { const left = (p.r.eta || now) - now; return left < 60000 ? w('결승선이 코앞입니다', '마지막 몬스터 앞입니다') : `${w('결승', '토벌')}까지 약 ${mins(left)}분`; };
+    items.push(`${w('🏎 지금 코스 위', '⚔️ 지금 전투 중')} ${running.length}${U} — 선두 ${whoP(running[0])} ${Math.round(running[0].r.prog * 100)}% · ${eta(running[0])}`);
     // 1위 도전: 지금 달리는 차 중 오늘 1위보다 빨리 들어올 것 같은 차
     if (td.length) {
       const ch = running.find((p) => p.r.start && p.r.eta && p.r.eta - p.r.start < td[0].d && td[0].d - (now - p.r.start) > 0);
@@ -1172,26 +1175,26 @@ function tickerItems(data, prs = [], live = []) {
     if (running[1]) items.push(`👀 추격 중 — ${whoP(running[1])} ${Math.round(running[1].r.prog * 100)}%${running[2] ? `${GAP}${whoP(running[2])} ${Math.round(running[2].r.prog * 100)}%` : ''}`);
   }
   const queued = prs.filter((p) => p.r?.state === 'run' && !p.r.doomed && p.r.label === '대기').length;
-  if (queued) items.push(`🚥 출발선에서 신호를 기다리는 차 ${queued}대 (CI 대기열)`);
+  if (queued) items.push(w(`🚥 출발선에서 신호를 기다리는 차 ${queued}대 (CI 대기열)`, `🏕️ 모험 출발을 기다리는 용사 ${queued}명 (CI 대기열)`));
   const doomed = prs.filter((p) => p.r?.doomed);
-  if (doomed.length) items.push(`⚠️ 충돌 위험 — ${doomed.slice(0, 2).map(whoP).join(' · ')}${doomed.length > 2 ? ` 외 ${doomed.length - 2}대` : ''} 은 달리는 중이지만 main 과 같은 파일이 부딪힙니다`);
+  if (doomed.length) items.push(`⚠️ 충돌 위험 — ${doomed.slice(0, 2).map(whoP).join(' · ')}${doomed.length > 2 ? ` 외 ${doomed.length - 2}${U}` : ''} 은 ${w('달리는', '싸우는')} 중이지만 main 과 같은 파일이 부딪힙니다`);
 
   // ④ 피트 레인 · 사고
   const waiting = prs.filter((p) => !p.draft && p.r?.state === 'wait').length;
-  if (waiting) items.push(`🚦 결승선을 넘고 머지를 기다리는 차 ${waiting}대 — 머지 대기 중`);
+  if (waiting) items.push(w(`🚦 결승선을 넘고 머지를 기다리는 차 ${waiting}대 — 머지 대기 중`, `🎖️ 토벌을 마치고 머지를 기다리는 용사 ${waiting}명 — 머지 대기 중`));
   const wrecks = live.filter((p) => p.r?.state === 'crash' || p.r?.state === 'fail');
-  if (wrecks.length >= 3) items.push(`🚓 사고 다발 주의! 코스 위 사고 ${wrecks.length}건 — ${wrecks.slice(0, 2).map(whoP).join(' · ')} 외`);
-  else if (wrecks.length) items.push(`🚩 사고 발생 — ${wrecks.map((p) => `${whoP(p)} (${p.r.state === 'crash' ? '충돌' : p.r.label})`).join(' · ')}`);
-  else if (prs.length) items.push('🟢 코스 위 사고 없음 — 깨끗한 레이스입니다');
+  if (wrecks.length >= 3) items.push(`${w(`🚓 사고 다발 주의! 코스 위 사고 ${wrecks.length}건`, `💀 쓰러진 용사 속출! ${wrecks.length}명`)} — ${wrecks.slice(0, 2).map(whoP).join(' · ')} 외`);
+  else if (wrecks.length) items.push(`${w('🚩 사고 발생', '💀 용사 쓰러짐')} — ${wrecks.map((p) => `${whoP(p)} (${p.r.state === 'crash' ? '충돌' : p.r.label})`).join(' · ')}`);
+  else if (prs.length) items.push(w('🟢 코스 위 사고 없음 — 깨끗한 레이스입니다', '🟢 쓰러진 용사 없음 — 순조로운 모험입니다'));
 
   // ⑤ 내 차
   const mineP = prs.filter((p) => p.mine && !p.draft);
   if (mineP.length) {
     const say = (p) => {
       const s = p.r.state;
-      return `${whoP(p)} ${s === 'run' ? (p.r.doomed ? '달리는 중이지만 충돌 위험' : p.r.label === '대기' ? '출발선 대기' : `${Math.round(p.r.prog * 100)}% 주행 중`) : s === 'wait' ? '결승선 통과 · 머지 대기' : s === 'crash' ? '사고 — main 과의 충돌을 풀어야 합니다' : s === 'fail' ? p.r.label : '출발 대기'}`;
+      return `${whoP(p)} ${s === 'run' ? (p.r.doomed ? w('달리는 중이지만 충돌 위험', '싸우는 중이지만 충돌 위험') : p.r.label === '대기' ? w('출발선 대기', '모험 출발 대기') : `${Math.round(p.r.prog * 100)}% ${w('주행', '토벌')} 중`) : s === 'wait' ? w('결승선 통과 · 머지 대기', '토벌 완료 · 머지 대기') : s === 'crash' ? `${w('사고', '쓰러짐')} — main 과의 충돌을 풀어야 합니다` : s === 'fail' ? p.r.label : '출발 대기'}`;
     };
-    items.push(`🔵 내 차 — ${mineP.slice(0, 2).map(say).join(GAP)}${mineP.length > 2 ? `${GAP}외 ${mineP.length - 2}대` : ''}`);
+    items.push(`🔵 ${w('내 차', '내 용사')} — ${mineP.slice(0, 2).map(say).join(GAP)}${mineP.length > 2 ? `${GAP}외 ${mineP.length - 2}${U}` : ''}`);
   }
 
   // ⑥ 머지 레이스 — 오늘 main 에 들어간 PR 의 순위
@@ -1201,11 +1204,11 @@ function tickerItems(data, prs = [], live = []) {
     for (const m of mergedToday) by.set(m.author, (by.get(m.author) || 0) + 1);
     const ranked = [...by].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     const total = `팀 전체 ${n}건${n >= 30 ? ' — 기록적인 하루!' : n >= 20 ? ' — 20건 돌파!' : n >= 10 ? ' — 10건 돌파!' : ''}`;
-    items.push(`🏆 머지 레이스 (${total}) — ${ranked.slice(0, 3).map(([a, c], i) => `${MEDAL[i]} ${a} ${c}건`).join(GAP)}${ranked.length > 3 ? `${GAP}외 ${ranked.length - 3}명` : ''}`);
+    items.push(`🏆 ${w('머지 레이스', '머지 원정대')} (${total}) — ${ranked.slice(0, 3).map(([a, c], i) => `${MEDAL[i]} ${a} ${c}건`).join(GAP)}${ranked.length > 3 ? `${GAP}외 ${ranked.length - 3}명` : ''}`);
     const mine = by.get(data.viewer);
     if (mine && !ranked.slice(0, 3).some(([a]) => a === data.viewer)) items.push(`💪 내 오늘 머지 ${mine}건 — 수고했어요`);
     const first = mergedToday[0], last = mergedToday.at(-1);
-    items.push(`🔔 출발 신호 — 오늘의 첫 머지 #${first.number} ${first.author} · ${hhmm(t(first.mergedAt))}`);
+    items.push(`🔔 ${w('출발 신호', '첫 원정')} — 오늘의 첫 머지 #${first.number} ${first.author} · ${hhmm(t(first.mergedAt))}`);
     if (n > 1) items.push(`🏴 가장 최근 머지 — #${last.number} ${last.author} · ${hhmm(t(last.mergedAt))}`);
     const fileCnt = new Map();
     for (const m of mergedToday) for (const f of new Set(m.files || [])) fileCnt.set(f, (fileCnt.get(f) || 0) + 1);
@@ -2007,6 +2010,7 @@ function mergePlan(all) {
 // 새 버전을 낼 때는 이 배열 맨 앞에 항목을 더한다. 화면의 버전 글자와 새 버전 알림이 맨 앞 항목을 따른다.
 const CHANGELOG = [
   { v: '0.0.8', date: '2026-12-09', items: [
+    ['모험 중계 띠', '용사 대 몬스터를 고르면 맨 아래 띠가 「오늘의 모험」으로 바뀌어, 토벌 순위·전투 중인 용사·쓰러진 용사처럼 용사 말투로 읽어 줍니다.'],
     ['CI 항목마다 다음 몬스터', 'CI 항목을 19개로 고르게 나눠, 전투 중 몬스터가 1~3분마다 다음 몬스터로 바뀝니다. 항목 시간은 실제 측정값이 아니라 대략 정한 값입니다.'],
     ['계속 때리는 전투', '꼬마 기사가 몬스터 바로 앞까지 가서 1초마다 찌르고, 맞을 때마다 몬스터가 번쩍이며 피해 숫자와 HP 막대가 함께 반짝입니다. 피해 숫자와 HP 가 줄어드는 양은 한 대마다 무작위로 달라집니다.'],
     ['밝은 숲에서도 보이는 효과', '칼자국·마법 구슬·피해 숫자에 진한 테두리를 넣어 밝은 숲 배경에 묻히지 않게 했습니다.'],
