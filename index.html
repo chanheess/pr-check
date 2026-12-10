@@ -785,13 +785,16 @@ body.calm .lane.ls-crash .car.crash{opacity:1}body.calm .lane.ls-crash .car.pre,
 
 <section id="gate" hidden>
   <h2>GitHub 토큰으로 들어가기</h2>
-  <p class="small muted">터미널에서 <code>gh auth token</code> 을 실행해 나온 값을 붙여 넣습니다. 토큰은 GitHub 에만 보냅니다.</p>
+  <p class="small muted"><b>터미널</b>에서 <code id="cmdText" style="display:inline-flex;align-items:center;height:24px;box-sizing:border-box;padding:0 6px;vertical-align:middle">gh auth token</code> <button type="button" id="cmdCopy" aria-label="명령 복사" title="명령 복사" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;box-sizing:border-box;padding:0;vertical-align:middle;border-radius:6px"></button> 을 실행해 나온 값을 붙여 넣으면 저장소를 고를 수 있습니다. 토큰은 GitHub 에만 보냅니다.</p>
   <form id="loginForm">
     <div class="formrow"><input type="password" id="token" autocomplete="off" placeholder="토큰" aria-label="GitHub 토큰"></div>
-    <div class="formrow"><input type="text" id="repoInput" aria-label="저장소" placeholder="owner/repo"></div>
+    <div id="repoStep" hidden>
+      <div class="formrow"><select id="repoSelect" aria-label="저장소 선택" style="flex:1 1 260px;height:36px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></select><input type="text" id="repoInput" aria-label="저장소" placeholder="owner/repo" hidden></div>
+    </div>
+    <div id="repoMsg" class="small muted" style="margin-top:6px"></div>
     <div class="formrow">
       <label class="small"><input type="checkbox" id="remember"> 이 브라우저에 기억</label>
-      <span style="flex:1"></span><button class="primary" type="submit">들어가기</button>
+      <span style="flex:1"></span><button class="primary" type="submit" id="loginBtn">다음</button>
     </div>
     <div id="gateErr" class="err small" style="margin-top:8px"></div>
   </form>
@@ -2035,6 +2038,10 @@ function mergePlan(all) {
 // ── 버전별 변경 내역 · 새 버전 알림 ──
 // 새 버전을 낼 때는 이 배열 맨 앞에 항목을 더한다. 화면의 버전 글자와 새 버전 알림이 맨 앞 항목을 따른다.
 const CHANGELOG = [
+  { v: '0.0.9', date: '2026-12-10', items: [
+    ['토큰 다음에 저장소 고르기', '처음 화면에서는 토큰만 받습니다. 「다음」을 누르면 그 토큰으로 볼 수 있는 저장소가 최근 푸시 순 목록으로 나와 고르면 됩니다. 목록을 받지 못하거나 300개를 넘어 없으면 「직접 입력」으로 넣을 수 있습니다.'],
+    ['토큰 명령 복사 버튼', '안내 문장의 gh auth token 옆 아이콘을 누르면 명령이 복사됩니다.'],
+  ] },
   { v: '0.0.8', date: '2026-12-09', items: [
     ['몬스터의 반격', 'CI 가 실패하면 몬스터가 용사를 두 번 할퀴고 마지막에 어둠 구슬을 날립니다. 맞을 때마다 용사가 붉게 번쩍이며 밀리고 빨간 피해 숫자가 뜹니다.'],
     ['모험 중계 띠', '용사 대 몬스터를 고르면 맨 아래 띠가 「오늘의 모험」으로 바뀌어, 토벌 순위·전투 중인 용사·쓰러진 용사처럼 용사 말투로 읽어 줍니다.'],
@@ -2156,12 +2163,54 @@ function logout() {
   if (DEMO) closeHelp(); TOKEN = null; DATA = null; store.clear('prci.token'); clearTimeout(timer); timer = null; FILE_CACHE.clear(); MERGED_CACHE.clear(); store.clear(CACHE_KEY()); loadCache.done = null; $('updated').textContent = ''; showApp(false); }
 
 $('repoInput').value = REPO;
+// 1단계: 토큰만 받는다. 2단계: 그 토큰으로 볼 수 있는 저장소를 최근 푸시 순으로 받아 목록에서 고른다. 목록을 못 받으면 직접 입력 칸을 쓴다.
+const MANUAL = '__manual__';
+let repoSeq = 0;
+function gateStep(step2) { $('repoStep').hidden = !step2; $('loginBtn').textContent = step2 ? '들어가기' : '다음'; if (!step2) { repoSeq++; $('repoMsg').textContent = ''; $('repoInput').hidden = true; $('loginBtn').disabled = false; } }
+function showManual(on) { $('repoInput').hidden = !on; if (on) $('repoInput').focus(); }
+async function loadRepos(tok) {
+  const seq = ++repoSeq, sel = $('repoSelect'), btn = $('loginBtn');
+  $('repoMsg').textContent = '저장소 목록을 불러오는 중…'; btn.disabled = true;
+  try {
+    const all = [];
+    for (let page = 1; page <= 3; page++) {
+      const r = await fetch(`https://api.github.com/user/repos?per_page=100&page=${page}&sort=pushed&affiliation=owner,collaborator,organization_member`, {
+        credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(15000),
+        headers: { Authorization: `bearer ${tok}`, Accept: 'application/vnd.github+json' },
+      });
+      if (seq !== repoSeq) return;
+      if (r.status === 401) throw Object.assign(new Error('토큰이 맞지 않거나 만료됐습니다.'), { auth: true });
+      if (!r.ok) throw new Error('목록을 받지 못했습니다.');
+      const part = await r.json();
+      all.push(...part.map((x) => x.full_name));
+      if (part.length < 100) break;
+    }
+    if (!all.length) throw new Error('볼 수 있는 저장소가 없습니다.');
+    sel.innerHTML = all.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join('') + `<option value="${MANUAL}">직접 입력…</option>`;
+    sel.value = all.includes(REPO) ? REPO : all[0];
+    $('repoInput').value = sel.value; showManual(false); gateStep(true);
+    $('repoMsg').textContent = `저장소 ${all.length}개 (최근 푸시 순)${all.length >= 300 ? ' · 목록에 없으면 「직접 입력」' : ''}`;
+  } catch (e) {
+    if (seq !== repoSeq) return;
+    if (e.auth) { gateStep(false); $('gateErr').textContent = e.message; return; }
+    sel.innerHTML = `<option value="${MANUAL}">직접 입력…</option>`; sel.value = MANUAL; gateStep(true); showManual(true);
+    $('repoMsg').textContent = (e.name === 'TimeoutError' ? '응답이 없습니다.' : e.message) + ' 저장소는 직접 입력해 주세요.';
+  } finally { if (seq === repoSeq) btn.disabled = false; }
+}
+$('repoSelect').onchange = (e) => { if (e.target.value === MANUAL) { $('repoInput').value = ''; showManual(true); } else { $('repoInput').value = e.target.value; showManual(false); } };
+$('token').addEventListener('input', () => gateStep(false));
+const ICO_COPY = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.25" y="5.25" width="8" height="8" rx="1.5"/><path d="M10.75 5.25v-1.5a1.5 1.5 0 0 0-1.5-1.5h-5.5a1.5 1.5 0 0 0-1.5 1.5v5.5a1.5 1.5 0 0 0 1.5 1.5h1.5"/></svg>', ICO_OK = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 8.5l3 3 6.5-7"/></svg>';
+$('cmdCopy').innerHTML = ICO_COPY;
+$('cmdCopy').onclick = async () => { const b = $('cmdCopy'); let ok = true; try { await navigator.clipboard.writeText($('cmdText').textContent); } catch { ok = false; getSelection().selectAllChildren($('cmdText')); } b.innerHTML = ok ? ICO_OK : ICO_COPY; b.title = ok ? '복사됨' : '선택됨 · Ctrl+C 로 복사'; setTimeout(() => { b.innerHTML = ICO_COPY; b.title = '명령 복사'; }, 1800); };
 $('loginForm').addEventListener('submit', (e) => {
   e.preventDefault();
-  const tok = $('token').value.trim(), repo = $('repoInput').value.trim();
+  const tok = $('token').value.trim();
+  $('gateErr').textContent = '';
   if (!tok) { $('gateErr').textContent = '토큰을 넣어 주세요.'; return; }
+  if ($('repoStep').hidden) { loadRepos(tok); return; }
+  const repo = $('repoInput').value.trim();
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { $('gateErr').textContent = '저장소는 owner/repo 형태로 넣어 주세요.'; return; }
-  TOKEN = tok; REPO = repo; $('token').value = ''; $('gateErr').textContent = '';
+  TOKEN = tok; REPO = repo; $('token').value = ''; gateStep(false);
   store.clear('prci.token'); store.set('prci.token', tok, $('remember').checked); store.set('prci.repo', repo, true);
   start();
 });
