@@ -75,6 +75,10 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .lane.ls-done .car{opacity:.45}
 .lane .donetxt{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:#e4dcff;background:rgba(20,16,40,.55);border-radius:99px;padding:2px 9px;white-space:nowrap}
 .finish .st-doom{color:#ffb4a8}
+.finish .st-stale{color:#ffd08a;font-weight:700;font-size:11px;line-height:1.2}
+.lane.stale{box-shadow:inset 0 0 0 2px var(--orange)}
+.stale-bang{position:absolute;top:-12px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--orange);color:#111;font:700 12px/18px sans-serif;text-align:center;font-style:normal;z-index:5;animation:staleBang 1s ease-in-out infinite}
+@keyframes staleBang{50%{transform:translateY(-3px) scale(1.15)}}
 .lane.doom .warn{right:36px}
 .lane .barrier{position:absolute;right:10px;top:50%;width:15px;height:32px;transform:translateY(-50%);z-index:1;animation:warnGlow 1.1s ease-in-out infinite}
 .lane .barrier::before{content:"";position:absolute;inset:-12px -16px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,70,40,.45),rgba(255,70,40,0));animation:warnHalo 1.1s ease-in-out infinite;z-index:-1}
@@ -827,7 +831,7 @@ body.calm .lane.ls-crash .car.crash{opacity:1}body.calm .lane.ls-crash .car.pre,
   <div class="track" id="track"></div>
   <div class="flags" id="flags"></div>
   <div id="duel"></div>
-  <div class="pick"><h2>내 PR</h2><select id="mineSort" aria-label="내 PR 정렬" title="머지 순서 추천: 같은 파일을 고치는 내 PR 을 한 묶음으로 모아, 겹침 없이 통과한 PR → 묶음 → CI 진행 중 → CI 시작 전 순으로 보여 줍니다. CI 시작 전 PR 은 이 순서대로 CI 를 돌리면 됩니다. 충돌·실패·초안은 맨 아래입니다."><option value="new">최신순</option><option value="order">머지 순서 추천</option></select><input id="prNum" inputmode="numeric" placeholder="PR 번호로 선택" aria-label="PR 번호"><button id="go">선택</button></div>
+  <div class="pick"><h2>내 PR</h2><select id="mineSort" aria-label="내 PR 정렬" title="머지 순서 추천: 같은 파일을 고치는 내 PR 을 한 묶음으로 모아, 겹침 없이 통과한 PR → 묶음 → CI 진행 중 → CI 시작 전 순으로 보여 줍니다. CI 시작 전 PR 은 이 순서대로 CI 를 돌리면 됩니다. 충돌·실패는 맨 아래입니다."><option value="new">최신순</option><option value="order">머지 순서 추천</option></select><input id="prNum" inputmode="numeric" placeholder="PR 번호로 선택" aria-label="PR 번호"><button id="go">선택</button></div>
   <div class="mine" id="mine"></div>
   <div class="pick others-h"><h2>다른 PR <span class="small muted" id="othersCount"></span></h2></div>
   <div class="mine" id="others"></div>
@@ -974,7 +978,7 @@ const DEMO_DESC = {
   merge: "#105 가 머지된 순간. 경주로 전체에 폭죽과 머지 완료 알림이 나옵니다.",
   beaten: "#101 검증 중에 같은 파일(src/RenderService.ts)을 고친 #99 가 먼저 머지된 상황. #99 는 보라색 빗금 줄에 「이미 머지됨」으로, 테두리는 빨강입니다.",
   overdue: "#101 이 지난 기록보다 오래 돌고 있는 상황. 오른쪽 칸에 지난 시각 대신 예상 초과 +N분이 나옵니다.",
-  order: "「내 PR」 정렬을 「머지 순서 추천」으로 바꾼 화면(예시에서는 #101·#102·#103·#105 가 내 PR). 겹침 없이 통과한 #105 가 맨 앞이고, 같은 파일을 고치는 #101·#102 는 한 묶음으로 모여 통과한 #102 가 먼저입니다. 같은 파일이 없는 #103 은 CI 진행 중 묶음에 있습니다. 초안(#107)은 순서에서 빠지고 이유가 접혀 있습니다.",
+  order: "「내 PR」 정렬을 「머지 순서 추천」으로 바꾼 화면(예시에서는 #101·#102·#103·#105 가 내 PR). 겹침 없이 통과한 #105 가 맨 앞이고, 같은 파일을 고치는 #101·#102 는 한 묶음으로 모여 통과한 #102 가 먼저입니다. 같은 파일이 없는 #103 은 CI 진행 중 묶음에 있습니다. 초안(#107)도 CI 시작 전 순서에 들어갑니다.",
   changelog: "버전별로 무엇이 바뀌었는지 모아 둔 목록. 새 버전을 처음 열면 화면 오른쪽 위 알림으로도 한 번 알려 줍니다.",
 };
 function markDemoOn(kind) { for (const b of $("demobar").querySelectorAll("[data-demo]")) b.classList.toggle("on", b.dataset.demo === kind); }
@@ -1380,6 +1384,9 @@ function race(p, med, now) {
   if (v.conclusion === 'SUCCESS') return { state: 'wait', prog: 1, start, end, label: '통과' };
   return { state: 'fail', prog: Math.min(.97, (end - start) / med), start, end, label: v.conclusion === 'CANCELLED' ? 'CI 취소' : 'CI 실패', why: FAIL_WHY[v.conclusion] || String(v.conclusion || '').toLowerCase() };
 }
+// CI 가 도는 중·통과한 PR 이 시작 뒤에 같은 파일로 먼저 머지된 PR 을 가장 최근 것 하나 돌려준다(충돌은 없어도 낡은 코드를 검사한 상태)
+const staleOf = (p, prs) => (p.r.state === 'run' || p.r.state === 'wait') && !p.r.doomed && DATA?.merged
+  ? rivalsOf(p, prs).filter((x) => x.merged && x.level === 'orange').sort((a, b) => t(b.who.mergedAt) - t(a.who.mergedAt))[0] || null : null;
 const overlap = (a, b) => { const s = new Set(a); return b.filter((f) => s.has(f)); };
 const link = (p) => `<a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener noreferrer">#${esc(p.number)}</a>`;
 
@@ -1392,7 +1399,11 @@ function rivalsOf(p, prs) {
     const f = overlap(p.files, m.files);
     if (!f.length) continue;
     // GitHub 가 충돌 없음(MERGEABLE)이라 하면 같은 파일이어도 참고로만 보인다. 충돌(CONFLICTING)이나 아직 계산 중(UNKNOWN)이면 위험으로 본다.
-    if (p.mergeable === 'MERGEABLE') out.push({ level: 'yellow', who: m, merged: true, files: f, short: '먼저 머지됨 · 충돌 없음', why: `${hhmm(t(m.mergedAt))}에 같은 파일로 먼저 머지됨 — GitHub 기준 충돌 없음` });
+    // 충돌이 없어도 CI 가 도는 중·통과한 PR 은 그 변경이 빠진 코드를 검사한 것이라 위험(orange)으로 올린다. CI 가 안 돌았거나 실패한 PR 은 참고(yellow).
+    if (p.mergeable === 'MERGEABLE') {
+      const stale = p.r.state === 'run' || p.r.state === 'wait';
+      out.push({ level: stale ? 'orange' : 'yellow', who: m, merged: true, files: f, short: '먼저 머지됨 · 충돌 없음', why: `${hhmm(t(m.mergedAt))}에 같은 파일로 먼저 머지됨 — GitHub 기준 충돌은 없지만${stale ? ' 내 CI 는 그 변경이 빠진 코드를 검사했습니다' : ''}` });
+    }
     else out.push({ level: 'red', who: m, merged: true, files: f, short: '먼저 머지됨', why: `${hhmm(t(m.mergedAt))}에 먼저 머지됨 — 같은 파일이 main 에 들어감${p.mergeable === 'UNKNOWN' ? ' · GitHub 가 충돌 여부를 계산하는 중' : ''}` });
   }
   const myEta = p.r.state === 'run' ? p.r.eta : Infinity;
@@ -1588,7 +1599,8 @@ const hbLab = (mi, i, left, to) => `<div class="hb-lab" title="${i + 1}/${HB_STE
 // 꼬마 기사의 금빛 초승달 검기: 본체 + 잔상 두 개 + 맞는 자리의 X 자 불꽃
 const HB_CRES = '<svg viewBox="0 0 40 60"><path d="M8 2 Q46 30 8 58 Q30 30 8 2Z" fill="#ffc43d"/><path d="M14 10 Q40 30 14 50 Q30 30 14 10Z" fill="#fff"/></svg>';
 const HB_WAVE = ['', ' g1', ' g2'].map((g) => `<i class="hb-arc${g}">${HB_CRES}</i>`).join('') + '<i class="hb-xs"></i>';
-const hbHero = (cls, color) => `<div class="hb-ch hb-hero ${cls}" style="color:${color}">${rideMarkup(false)}</div>`;
+const BANG = '<i class="stale-bang" title="먼저 머지된 PR 이 있어 낡은 코드를 검사 중">!</i>';
+const hbHero = (cls, color, bang) => `<div class="hb-ch hb-hero ${cls}" style="color:${color}">${rideMarkup(false)}${bang ? BANG : ''}</div>`;
 // 레인 도로 안 전투 장면. pend 면 처치·필살기·쓰러짐 연출을 돌릴 시작 장면을 낸다(연출은 hbPlay 가 돌린다)
 function heroRoad(p, s, color, pend) {
   const n = p.number;
@@ -1600,14 +1612,14 @@ function heroRoad(p, s, color, pend) {
     // 다음 갱신까지 20초 동안 이 단계 몬스터가 잃을 체력 비율(단계 시간 = 전체 예상 시간 × 단계 비율). 단계가 끝나는 처치는 다음 갱신이 맡으므로 3% 는 남긴다
     const stepMs = HB_STEPS[i][0] / HB_TOTAL * ((p.r.eta || 0) - (p.r.start || 0));
     const to = idle || p.r.overdue || !(stepMs > 0) ? null : Math.max(Math.min(left, .03), left - 20000 / stepMs);
-    return hbHero(idle ? 'bob' : 'fight', color) + hbLab(mi, i, left, to) + kill + `<div class="hb-ch hb-mon${idle ? '' : ' hit'}${kill ? ' enter' : ''}">${hbMonSvg(mi)}</div>`
+    return hbHero(idle ? 'bob' : 'fight', color, p.stale) + hbLab(mi, i, left, to) + kill + `<div class="hb-ch hb-mon${idle ? '' : ' hit'}${kill ? ' enter' : ''}">${hbMonSvg(mi)}</div>`
       + (idle ? '' : (RIDE === 'knight' ? HB_WAVE : '<i class="hb-shot"></i>') + `<span class="hb-pop" data-hp="${hbHp(i)}">-${hbDmg(hbHp(i), 1)}</span>`);
   }
   HB_PREV.delete(n);
   const fx = '<div class="hb-dim"></div><div class="hb-flash"></div>';
   if (s === 'wait') {
     if (pend) { const L = HB_STEPS.length - 1, mi = hbMonOf(n, L); return fx + hbHero('', color) + hbLab(mi, L, .04) + `<div class="hb-ch hb-mon">${hbMonSvg(mi)}</div><div class="hb-sp">${HB_SP[RIDE]}</div>`; }
-    return hbHero('bob', color) + '<span class="hb-clr">★ CLEAR</span>';
+    return hbHero('bob', color, p.stale) + '<span class="hb-clr">★ CLEAR</span>';
   }
   if (s === 'fail' || s === 'crash') {
     const { i, left } = hbStep(p.r.prog), mi = hbMonOf(n, i);
@@ -1717,11 +1729,11 @@ function openSide(on) {
   if (on) $('sideClose').focus();
 }
 
-const rideColor = (p) => { const s = p.r.state; return s === 'crash' ? 'var(--red)' : s === 'fail' ? 'var(--grey)' : s === 'wait' ? 'var(--green)' : s === 'done' ? '#a78bfa' : p.mine ? 'var(--blue)' : '#e9ecf1'; };
+const rideColor = (p) => { const s = p.r.state; return p.stale ? 'var(--orange)' : s === 'crash' ? 'var(--red)' : s === 'fail' ? 'var(--grey)' : s === 'wait' ? 'var(--green)' : s === 'done' ? '#a78bfa' : p.mine ? 'var(--blue)' : '#e9ecf1'; };
 function carSvg(p) {
   const s = p.r.state;
   const color = rideColor(p);
-  return (s === 'crash' || s === 'fail') && ['bike', 'cart', 'run'].includes(RIDE) && !SLOT_IMG[SLOT_OF[s]] ? sceneSvg(s) : rideMarkup(s === 'crash' || s === 'fail', `color:${color}`, SLOT_OF[s]) + (imgOv(s) ? overlaySvg(s) : '');
+  return (p.stale ? BANG : '') + (s === 'crash' || s === 'fail') && ['bike', 'cart', 'run'].includes(RIDE) && !SLOT_IMG[SLOT_OF[s]] ? sceneSvg(s) : rideMarkup(s === 'crash' || s === 'fail', `color:${color}`, SLOT_OF[s]) + (imgOv(s) ? overlaySvg(s) : '');
 }
 
 
@@ -1857,7 +1869,9 @@ function checkAlerts(prs) {
     else if (p.r.state === 'crash') alertOnce('crash:' + runKey, { title: `#${p.number} main 과 충돌`, body: 'main 을 받아 충돌을 풀어야 머지됩니다.', url: p.url, run, sticky: true });
     else if (p.r.state === 'wait' && fresh) alertOnce('pass:' + runKey, { title: `#${p.number} CI 통과`, body: `${mins(t(v.completedAt) - t(v.startedAt))}분 걸렸습니다${p.scope ? ' · ' + scopeText(p.scope) : ''}. 머지할 수 있습니다.`, url: p.url, run, ok: true });
     else if (p.r.state === 'fail' && fresh) alertOnce('fail:' + runKey, { title: `#${p.number} ${p.r.label}`, body: p.r.label === 'CI 취소' ? 'CI 가 취소됐습니다. 다시 돌려야 머지할 수 있습니다.' : 'CI 로그에서 실패한 단계를 확인하세요.', url: p.url, run });
-    // 알림은 GitHub mergeable 이 CONFLICTING 일 때만 울린다(위 두 줄). 같은 파일 겹침·먼저 끝날 상대 같은 예측은 화면에만 보인다.
+    // 충돌은 없지만 CI 시작 뒤 같은 파일로 먼저 머지된 PR 이 있으면, CI 가 끝나기 전에 미리 알린다.
+    const st = p.stale;
+    if (st) alertOnce(`stale:${runKey}:${st.who.number}`, { title: `#${p.number} CI 가 낡은 코드를 검사 중`, body: `#${st.who.number} 이 ${hhmm(t(st.who.mergedAt))}에 같은 파일 ${st.files.length}개로 먼저 머지됐습니다. 충돌은 없지만 이 CI 는 그 변경이 빠진 코드를 검사합니다. main 을 받아 CI 를 다시 돌려 주세요.`, url: p.url, run, sticky: true, cancel: p.r.state === 'run' });
   }
 }
 
@@ -1866,6 +1880,7 @@ function render() {
   const now = Date.now(), med = medianMs(DATA);
   const prs = DATA.open.map((p) => ({ ...p, mine: p.author === DATA.viewer }));
   prs.forEach((p) => { p.r = race(p, med, now); });
+  prs.forEach((p) => { p.stale = staleOf(p, prs); }); // 먼저 머지된 PR 때문에 낡은 코드를 검사 중인 PR: 탈것 색·표시를 바꾼다
   // 직전 갱신과 상태를 비교해 바뀐 순간에만 효과를 건다 (처음 열 때는 없음)
   if (DATA.fetchedAt !== render.seenAt) {
     const cur = new Map(prs.map((p) => [p.number, p.r.state]));
@@ -1924,7 +1939,8 @@ function render() {
     const fx = FX.get(p.number);
     const carLeft = p.r.state === 'wait' ? 'calc(100% + var(--fin) - 10px)' : p.r.state === 'crash' ? 'calc(var(--p) + 30px)' : pos;
     const play =(p.r.state === 'wait' || p.r.state === 'crash') && fxFirst(p.r.state, p.number);
-    const cls = ['lane', 'ls-' + p.r.state, play ? 'play' : '', p.r.doomed ? 'doom' : '', fx ? 'fx-' + fx.type : '', p === sel ? 'sel' : '', rv ? 'rival' : '', rv?.level === 'red' || p.r.state === 'crash' ? 'crashy' : ''].join(' ');
+    const stale = p.stale;
+    const cls = ['lane', 'ls-' + p.r.state, play ? 'play' : '', stale ? 'stale' : '', p.r.doomed ? 'doom' : '', fx ? 'fx-' + fx.type : '', p === sel ? 'sel' : '', rv ? 'rival' : '', rv?.level === 'red' || p.r.state === 'crash' ? 'crashy' : ''].join(' ');
     const s = p.r.state;
     const byTxt = p.r.by ? `충돌 · #${esc(p.r.by.number)}` : '충돌';
     const fin = p.r.doomed ? `<small>${byTxt}</small><b class="st-doom">실패 예상</b>` : s === 'run' ? (p.r.overdue ? `<small>예상 초과</small><b>+${mins(now - p.r.start - p.r.med)}분</b>` : `<small>${p.r.prog === 0 ? '대기 · ' : ''}완료 예상</small><b>${hhmm(p.r.eta)}</b>`)
@@ -1933,10 +1949,11 @@ function render() {
       : s === 'fail' ? `<small>${esc(p.r.why || '')}</small><b class="st-fail">${esc(p.r.label)}</b>`
       : s === 'crash' ? `<small>${byTxt}</small><b class="st-crash">실패</b>`
       : `<b>${esc(p.r.label)}</b>`;
+    const finAll = stale ? fin + `<small class="st-stale">⚠ #${esc(stale.who.number)} 먼저 머지됨</small>` : fin;
     return `<div class="${cls}" data-pr="${esc(p.number)}" tabindex="0" role="button" aria-label="PR ${esc(p.number)} ${esc(p.r.label)}">
       <div class="who"><b>#${esc(p.number)}<a class="go" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener noreferrer" title="GitHub 에서 PR 열기" aria-label="PR ${esc(p.number)} GitHub 에서 열기">↗</a></b><span class="au">${esc(p.author)}</span></div>
       <div class="road${s === 'run' ? ' rd-run' : ''}" style="--p:${s === 'crash' ? 'min(' + pos + ', calc(100% - 84px))' : pos}${hero ? `;--hbx:-${(Number(p.number) * 389) % 1500}px` : ''}">${hero ? heroRoad(p, s, rideColor(p), hbPend(p, s, fx)) : laneFx(p, s, play, pos) + `<div class="car ${p.r.state}${p.r.prog > .5 ? ' lab-l' : ''}" style="left:${carLeft}">${s === 'run' && p.r.prog > 0 ? `<span class="label">${esc(p.r.label)}</span>` : ''}${carish(s) ? (s === 'run' || s === 'wait' ? TL + (s === 'run' ? EXH : '') : '') : (s === 'run' ? DUSTI : '')}${carSvg(p)}</div>`}${p.r.doomed ? '<span class="barrier" title="main 과 충돌 — 이대로면 머지되지 않음"><svg><use href="#barrier"/></svg></span>' : ''}${s === 'done' ? `<span class="donetxt">✓ ${hhmm(t(p.mergedAt))}에 이미 머지됨</span>` : ''}${fx?.type === 'pass' && !hero ? fireworks([[78, 30], [90, 65], [66, 70]], 22) : ''}</div>
-      <div class="finish" title="${esc(whyLong(p))}">${fin}</div></div>`;
+      <div class="finish" title="${esc(stale ? stale.why : whyLong(p))}">${finAll}</div></div>`;
   }).join('') : '<div class="nowrace">지금 실행 중인 CI 가 없습니다.</div>';
   for (const [n, fx] of FX) {
     if (fx.type !== "boom" || fx.played) continue;
@@ -1961,7 +1978,7 @@ function render() {
   if (sel) {
     const rv = rivalsOf(sel, prs);
     const head = `<div class="vs"><b>${link(sel)}</b> <span>${esc(sel.title)}</span> <a class="openpr" href="${esc(safeUrl(sel.url))}" target="_blank" rel="noopener noreferrer">PR 열기 ↗</a> <span class="tag ${{ run: sel.r.doomed ? 't-red' : 't-blue', wait: 't-green', crash: 't-red', fail: '', park: '' }[sel.r.state]}">${esc(sel.r.doomed ? '실패 예상' : sel.r.label)}${sel.r.state === 'run' && !sel.r.doomed ? ' · ' + etaText(sel.r) : ''}</span></div>`;
-    const lines = rv.length ? rv.map((x) => `<div><span class="tag ${{ red: 't-red', orange: 't-orange', yellow: 't-yellow' }[x.level]}">${{ red: '먼저 머지됨', orange: '충돌 위험', yellow: '겹침' }[x.level]}</span>
+    const lines = rv.length ? rv.map((x) => `<div><span class="tag ${{ red: 't-red', orange: 't-orange', yellow: 't-yellow' }[x.level]}">${{ red: '먼저 머지됨', orange: x.merged ? '먼저 머지됨' : '충돌 위험', yellow: '겹침' }[x.level]}</span>
         <b>${link(x.who)}</b> <span class="muted small">${esc(x.who.author)} · ${esc(x.why)}</span>
         <details><summary class="small muted">같은 파일 ${x.files.length}개</summary><div class="files">${x.files.map(esc).join('<br>')}</div></details></div>`).join('')
       : '<div class="muted">같은 파일을 고치는 PR 이 없습니다. 올려도 됩니다.</div>';
@@ -1987,7 +2004,7 @@ function render() {
     };
     stalls = [];
     for (const g of groups) { stalls.push(`<div class="mgroup"><b>${esc(g.title)}</b> <span class="small muted">${esc(g.sub)}</span></div>`); for (const p of g.items) stalls.push(stallOf(p, false, idx.get(p) + 1, tipOf(p))); }
-    if (held.length) { stalls.push('<div class="mgroup"><b>순서에서 뺀 PR</b> <span class="small muted">충돌·CI 실패·초안이라 머지 순서에 넣지 않았습니다.</span></div>'); for (const h of held) stalls.push(stallOf(h.p, false, 0, h.why)); }
+    if (held.length) { stalls.push('<div class="mgroup"><b>순서에서 뺀 PR</b> <span class="small muted">충돌·CI 실패라 머지 순서에 넣지 않았습니다.</span></div>'); for (const h of held) stalls.push(stallOf(h.p, false, 0, h.why)); }
   } else stalls = mine.slice().sort((a, b) => (t(b.committedDate) || 0) - (t(a.committedDate) || 0)).map((p) => stallOf(p, false));
   if (!mine.length) stalls.push('<div class="stall empty"><span class="P">P</span><span class="ttl">열린 PR 이 없습니다</span></div>');
   $('mine').innerHTML = `<div class="garage">${stalls.join('')}</div>`;
@@ -2004,13 +2021,13 @@ function render() {
 let OTHERS_ALL = false; const OTHERS_FIRST = 8;
 
 // ── 머지 순서 추천 ──
-// GitHub 가 알려 주는 것(CI 결과·충돌 여부·바뀐 파일)만으로 줄을 세운다. CI 가 통과했거나 도는 PR 과 CI 시작 전 PR 을 순서에 넣고(시작 전 PR 은 이 순서대로 CI 를 돌린다), 충돌·실패·초안인 PR 은 뺀다.
+// GitHub 가 알려 주는 것(CI 결과·충돌 여부·바뀐 파일)만으로 줄을 세운다. CI 가 통과했거나 도는 PR 과 CI 시작 전 PR 을 순서에 넣고(시작 전 PR 은 이 순서대로 CI 를 돌린다), 초안도 넣고(CI 를 돌릴 순서를 알 수 있게), 충돌·실패인 PR 은 뺀다.
 // ① 통과했고 다른 후보와 같은 파일이 없는 PR(언제 머지해도 다른 PR 에 영향 없음) → ② 통과했고 겹침이 있는 PR(먼저 통과한 순) → ③ CI 가 도는 PR(먼저 끝날 순)
 let MINE_SORT = store.get('prci.mineSort') === 'order' ? 'order' : 'new';
 function mergePlan(all) {
   const prs = all.filter((p) => p.mine); // 내 PR 만 줄 세운다
   // CI 시작 전(park) PR 도 넣는다 — 이 순서대로 CI 를 돌리면 머지 순서와 같아진다
-  const live = prs.filter((p) => !p.draft && !p.r.doomed && (p.r.state === 'wait' || p.r.state === 'run' || p.r.state === 'park'));
+  const live = prs.filter((p) => !p.r.doomed && (p.r.state === 'wait' || p.r.state === 'run' || p.r.state === 'park'));
   const mo = new Map(live.map((p) => [p, live.filter((o) => o !== p && overlap(p.files, o.files).length)]));
   const stRank = (p) => ({ wait: 0, run: 1, park: 2 }[p.r.state]);
   const key = (p) => (p.r.state === 'wait' ? p.r.end : p.r.state === 'run' ? p.r.eta : 0);
@@ -2040,6 +2057,10 @@ function mergePlan(all) {
 // ── 버전별 변경 내역 · 새 버전 알림 ──
 // 새 버전을 낼 때는 이 배열 맨 앞에 항목을 더한다. 화면의 버전 글자와 새 버전 알림이 맨 앞 항목을 따른다.
 const CHANGELOG = [
+  { v: '0.0.10', date: '2026-12-10', items: [
+    ['먼저 머지됨 미리 알림', '내 PR 의 CI 가 도는 동안 같은 파일로 다른 PR 이 먼저 머지되면, 충돌이 없어도 CI 가 끝나기 전에 알림이 뜹니다. 해당 레인은 주황 테두리와 「⚠ 먼저 머지됨」 표시가 붙고, 모든 탈것이 주황색으로 바뀌며 머리 위에 「!」 가 깜빡입니다.'],
+    ['머지 순서에 초안 포함', '초안 PR 도 머지 순서 추천에 들어가 CI 를 돌릴 순서를 알 수 있습니다. 순서에서 빠지는 것은 충돌·CI 실패 PR 뿐입니다.'],
+  ] },
   { v: '0.0.9', date: '2026-12-10', items: [
     ['토큰 다음에 저장소 고르기', '처음 화면에서는 토큰만 받습니다. 「다음」을 누르면 그 토큰으로 볼 수 있는 저장소가 최근 푸시 순 목록으로 나와 고르면 됩니다. 목록을 받지 못하거나 300개를 넘어 없으면 「직접 입력」으로 넣을 수 있습니다.'],
     ['토큰 명령 복사 버튼', '안내 문장의 gh auth token 옆 아이콘을 누르면 명령이 복사됩니다.'],
