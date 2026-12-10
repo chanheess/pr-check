@@ -167,9 +167,11 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 /* 글은 화면 읽기 프로그램용으로만 남긴다. 상태는 마우스를 올리면 나오는 설명과 색으로 보인다 */
 #notifyLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #notifyBtn.on{color:var(--blue);border-color:var(--blue-soft);background:var(--blue-soft)}
-#alerts{position:fixed;top:66px;right:20px;z-index:45;display:grid;gap:8px;width:min(360px,calc(100vw - 32px))}
+#alerts{position:fixed;bottom:56px;right:20px;z-index:45;display:flex;flex-direction:column-reverse;gap:8px;width:min(360px,calc(100vw - 32px))}
 .alert{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);animation:alertIn .35s ease-out}
-@keyframes alertIn{from{transform:translateX(16px);opacity:0}}
+@keyframes alertIn{from{transform:translateY(16px);opacity:0}}
+.alert.ok{border-left-color:var(--green)}
+.alert.ok .alert-act a:first-child{background:var(--green);border-color:var(--green)}
 .alert b{display:block;font-size:14px}
 .alert p{margin:4px 0 8px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .alert-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -1835,8 +1837,8 @@ function blinkTitle() {
 function alertOnce(key, a) {
   if (seen[key]) return; markSeen(key);
   const pr = safeUrl(a.url), run = a.run ? safeUrl(a.run) : '#';
-  const box = document.createElement('div'); box.className = 'alert';
-  box.innerHTML = `<b>${esc(a.title)}</b><p>${esc(a.body)}</p><div class="alert-act">${run !== '#' ? `<a href="${esc(run)}" target="_blank" rel="noopener noreferrer">CI 실행 보기 · 취소</a>` : ''}<a href="${esc(pr)}" target="_blank" rel="noopener noreferrer">PR 열기</a><button type="button">닫기</button></div>`;
+  const box = document.createElement('div'); box.className = 'alert' + (a.ok ? ' ok' : '');
+  box.innerHTML = `<b>${esc(a.title)}</b><p>${esc(a.body)}</p><div class="alert-act">${run !== '#' ? `<a href="${esc(run)}" target="_blank" rel="noopener noreferrer">${a.cancel ? 'CI 실행 보기 · 취소' : 'CI 실행 보기'}</a>` : ''}<a href="${esc(pr)}" target="_blank" rel="noopener noreferrer">PR 열기</a><button type="button">닫기</button></div>`;
   box.querySelector('button').onclick = () => box.remove();
   $('alerts').prepend(box);
   while ($('alerts').children.length > 4) $('alerts').lastElementChild.remove();
@@ -1851,9 +1853,9 @@ function checkAlerts(prs) {
     const v = p.verify, runKey = p.number + '@' + (v?.startedAt || p.committedDate), run = v?.detailsUrl;
     // 충돌은 처음 본 순간 바로 알린다(지난 일이라도). CI 결과는 끝난 지 15분 안의 것만 알린다 — 페이지를 처음 열 때 옛 결과가 쏟아지지 않게.
     const fresh = v?.completedAt && Date.now() - t(v.completedAt) < 15 * 60000;
-    if (p.r.doomed) alertOnce('doom:' + runKey, { title: `#${p.number} 충돌 — 이대로면 실패합니다`, body: 'main 과 같은 파일이 충돌합니다. CI 를 취소하고 main 을 받아 충돌을 풀어 주세요.', url: p.url, run, sticky: true });
+    if (p.r.doomed) alertOnce('doom:' + runKey, { title: `#${p.number} 충돌 — 이대로면 실패합니다`, body: 'main 과 같은 파일이 충돌합니다. CI 를 취소하고 main 을 받아 충돌을 풀어 주세요.', url: p.url, run, sticky: true, cancel: true });
     else if (p.r.state === 'crash') alertOnce('crash:' + runKey, { title: `#${p.number} main 과 충돌`, body: 'main 을 받아 충돌을 풀어야 머지됩니다.', url: p.url, run, sticky: true });
-    else if (p.r.state === 'wait' && fresh) alertOnce('pass:' + runKey, { title: `#${p.number} CI 통과`, body: `${mins(t(v.completedAt) - t(v.startedAt))}분 걸렸습니다${p.scope ? ' · ' + scopeText(p.scope) : ''}. 머지할 수 있습니다.`, url: p.url, run });
+    else if (p.r.state === 'wait' && fresh) alertOnce('pass:' + runKey, { title: `#${p.number} CI 통과`, body: `${mins(t(v.completedAt) - t(v.startedAt))}분 걸렸습니다${p.scope ? ' · ' + scopeText(p.scope) : ''}. 머지할 수 있습니다.`, url: p.url, run, ok: true });
     else if (p.r.state === 'fail' && fresh) alertOnce('fail:' + runKey, { title: `#${p.number} ${p.r.label}`, body: p.r.label === 'CI 취소' ? 'CI 가 취소됐습니다. 다시 돌려야 머지할 수 있습니다.' : 'CI 로그에서 실패한 단계를 확인하세요.', url: p.url, run });
     // 알림은 GitHub mergeable 이 CONFLICTING 일 때만 울린다(위 두 줄). 같은 파일 겹침·먼저 끝날 상대 같은 예측은 화면에만 보인다.
   }
