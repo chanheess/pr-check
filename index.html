@@ -695,7 +695,7 @@ body.calm :is(.lane,.lane *,.road){animation:none!important}
 body.calm .lane.ls-crash .car.crash{opacity:1}body.calm .lane.ls-crash .car.pre,body.calm .lane.ls-crash .car.oth{display:none!important}body.calm .lane.ls-crash .burst,body.calm .lane.ls-crash .db{display:none!important}
 /* ── v0.0.6 용사 대 몬스터: 꼬마 기사·마법사 슬라임. 차 자리에 용사, 오른쪽에 지금 CI 단계의 몬스터 ── */
 .hb-ch{position:absolute;top:50%;margin-top:-17px;width:68px;height:34px;pointer-events:none}.hb-ch svg{width:100%;height:100%;overflow:visible;display:block}
-.hb-hero{left:3%}.hb-mon{right:4%}
+.hb-hero{left:3%;z-index:1}.hb-mon{right:4%}
 .lane.ls-done .hb-hero{opacity:.45}
 .hb-lab{position:absolute;right:calc(4% + 66px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;white-space:nowrap;padding:0 6px;border-radius:99px;background:#fff;color:#111;height:18px}
 .hb-lab i{display:block;width:34px;height:5px;border-radius:3px;background:#d9dde4;overflow:hidden}.hb-lab i b{display:block;height:100%;background:#d62a20;transition:width .25s linear}
@@ -711,11 +711,12 @@ body.calm .lane.ls-crash .car.crash{opacity:1}body.calm .lane.ls-crash .car.pre,
 /* 꼬마 기사: 제자리에서 칼을 휘둘러(0.56초) 흰 초승달 검기를 날리고, 검기가 0.8초에 몬스터에 닿는다(마법사 슬라임의 구슬과 같은 시간표). 쓰러짐·필살기도 같은 자리에서 시작해 순간이동이 없다 */
 .ride-knight .hb-hero.fight svg{animation:hbSwing 1s infinite}@keyframes hbSwing{0%,48%,74%,100%{transform:none}55%{transform:translateX(7px) rotate(-8deg)}}
 .ride-knight .hb-arc{right:auto;left:calc(3% + 56px);margin-top:-20px;width:26px;height:40px;border:none;border-radius:0;filter:drop-shadow(0 0 2px #fff3b0) drop-shadow(0 0 6px #ffb02e);animation:hbWaveK 1s infinite}.ride-knight .hb-arc svg{width:100%;height:100%;display:block}
-.ride-knight .hb-arc.g1{--o:.45;animation-delay:.03s;filter:drop-shadow(0 0 4px #ffb02e)}.ride-knight .hb-arc.g2{--o:.2;animation-delay:.06s;filter:none}
 @keyframes hbWaveK{0%,55%{opacity:0;left:calc(3% + 50px);transform:scale(.5) rotate(-15deg)}58%{opacity:var(--o,1);left:calc(3% + 56px);transform:scale(.9) rotate(-8deg)}78%{opacity:var(--o,1);left:calc(96% - 72px);transform:scale(1.1) rotate(0)}84%,100%{opacity:0;left:calc(96% - 62px);transform:scale(1.6)}}
 /* 검기가 닿는 자리의 X 자 불꽃 */
 .hb-xs{position:absolute;right:calc(4% + 22px);top:50%;width:30px;height:30px;margin-top:-15px;pointer-events:none;opacity:0;animation:hbXs 1s infinite}
-.hb-xs::before,.hb-xs::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:3px;margin-top:-1.5px;background:#fff;border-radius:2px;box-shadow:0 0 4px #ffd23f,0 0 9px #ff9a2b;transform:rotate(40deg)}.hb-xs::after{transform:rotate(-40deg)}
+/* 맞는 자리: 필살기와 같은 사선 칼자국 하나. 가운데가 두껍고 양 끝이 뾰족하다 */
+.hb-xs{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #ffd23f) drop-shadow(0 0 8px #ff9a2b)}
+.hb-xs::before{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:4px;margin-top:-2px;background:#fff;clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);transform:rotate(-28deg)}
 @keyframes hbXs{0%,78%{opacity:0;transform:scale(.3)}81%{opacity:1;transform:scale(1.1)}92%,100%{opacity:0;transform:scale(1.3)}}
 .hb-arc{position:absolute;right:calc(4% + 8px);top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;border-right:3px solid #fff;border-top:2px solid transparent;opacity:0;pointer-events:none;filter:drop-shadow(0 0 1.5px #12301a) drop-shadow(0 0 1px #12301a);animation:hbArc 1s infinite}
 @keyframes hbArc{0%,79%{opacity:0;transform:rotate(-70deg) scale(.6)}80%{opacity:1;transform:rotate(-70deg) scale(.6)}95%,100%{opacity:0;transform:rotate(40deg) scale(1.1)}}
@@ -728,7 +729,8 @@ body.calm .lane.ls-crash .car.crash{opacity:1}body.calm .lane.ls-crash .car.pre,
 .hb-taunt{position:absolute;right:calc(4% + 66px);top:50%;transform:translateY(-50%);font-size:11px;font-weight:800;white-space:nowrap;padding:0 8px;height:18px;line-height:18px;border-radius:99px;background:#fff;color:#111}
 .hb-taunt::after{content:"";position:absolute;right:-9px;top:5px;border:4px solid transparent;border-left:6px solid #fff}
 .hb-kk{position:absolute;top:2px;font-style:normal;font-size:11px;font-weight:900;color:#ffd23f;text-shadow:0 1px 1px #000;pointer-events:none;opacity:0;animation:hbKk 1.2s ease-out infinite}@keyframes hbKk{0%{opacity:1;transform:none}100%{transform:translate(var(--dx),-16px) rotate(var(--r));opacity:0}}
-.hb-clr{position:absolute;right:4%;top:50%;transform:translateY(-50%);font-weight:800;color:#ffd23f;font-size:13px;letter-spacing:1px}
+.hb-clr{position:absolute;right:4%;top:50%;transform:translateY(-50%);font-weight:900;color:#ffd23f;font-size:14px;letter-spacing:1px;padding:1px 9px;border-radius:99px;background:rgba(28,40,20,.6);box-shadow:0 0 0 1px rgba(255,210,63,.55),0 0 10px rgba(255,176,46,.45)}
+.hb-clr.in{animation:hbClrIn .45s cubic-bezier(.2,1.6,.4,1)}@keyframes hbClrIn{from{transform:translateY(-50%) scale(2.2);opacity:0}}
 .hb-mon.hurt svg{transform:translateX(4px);filter:brightness(1.6)}
 .hb-mon.atk svg{animation:hbAtk .28s}@keyframes hbAtk{50%{transform:translateX(-52px)}}
 /* 실패 때 몬스터의 공격: 할퀸 자국 두 번 → 어둠 구슬 한 방. 맞은 용사는 붉게 번쩍이며 뒤로 밀린다 */
@@ -744,18 +746,34 @@ body.calm .lane.ls-crash .car.crash{opacity:1}body.calm .lane.ls-crash .car.pre,
 .hb-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.hb-flash.go{animation:hbFl .5s}@keyframes hbFl{15%{opacity:.8}100%{opacity:0}}
 .hb-sp{position:absolute;left:0;right:0;top:50%;margin-top:-10px;text-align:center;font-size:15px;font-weight:900;opacity:0;letter-spacing:2px;pointer-events:none;z-index:5}.hb-sp.go{animation:hbSp 1s forwards}@keyframes hbSp{0%{opacity:0;transform:scale(2)}25%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
 .hb-sp.k{color:#fff3b0;text-shadow:0 0 6px #ffd23f,0 0 14px #ff9a2b,0 2px 0 #7a3c00}.hb-sp.w{color:#e8dcff;text-shadow:0 0 6px #b48bff,0 0 14px #7be0ff,0 2px 0 #3a1a80}
-.lane.hb-shk{animation:hbShk .35s linear}@keyframes hbShk{20%{transform:translate(3px,-1px)}40%{transform:translate(-3px,1px)}60%{transform:translate(2px,1px)}80%{transform:translate(-2px,0)}}
+.lane.hb-shk,.track.hb-shk{animation:hbShk .35s linear}@keyframes hbShk{20%{transform:translate(3px,-1px)}40%{transform:translate(-3px,1px)}60%{transform:translate(2px,1px)}80%{transform:translate(-2px,0)}}
 .hb-star{position:absolute;top:14px;font-style:normal;font-size:11px;color:#ffd23f;pointer-events:none;animation:hbStar .6s forwards}@keyframes hbStar{to{transform:translate(var(--dx),var(--dy));opacity:0}}
 .hb-rise{position:absolute;bottom:6px;width:3px;height:3px;border-radius:50%;pointer-events:none;animation:hbRise .7s ease-out forwards}@keyframes hbRise{to{transform:translateY(-30px);opacity:0}}
-.hb-wave{position:absolute;top:-6px;left:calc(3% + 44px);width:40px;height:56px;border-radius:50%;border-right:7px solid #fff8d0;pointer-events:none;filter:drop-shadow(0 0 3px #ffd23f) drop-shadow(0 0 9px #ff9a2b);animation:hbWave .26s ease-in forwards}@keyframes hbWave{to{left:calc(96% - 74px)}}
-.hb-trail{position:absolute;top:50%;margin-top:-3px;left:calc(3% + 50px);right:calc(4% + 40px);height:6px;border-radius:3px;background:linear-gradient(90deg,transparent,#ffd23f 60%,#fff);transform-origin:left;pointer-events:none;animation:hbTrail .5s ease-out forwards}@keyframes hbTrail{0%{transform:scaleX(0);opacity:1}40%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1) scaleY(.2);opacity:0}}
-.hb-ring{position:absolute;right:calc(4% + 19px);top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;border:3px solid var(--rc,#fff3b0);pointer-events:none;animation:hbRing .55s ease-out forwards}@keyframes hbRing{from{transform:scale(.2);opacity:1}to{transform:scale(2.6);opacity:0}}
-.hb-xcut{position:absolute;right:calc(4% + 14px);top:50%;margin-top:-20px;width:40px;height:40px;pointer-events:none;animation:hbXcut .5s ease-out forwards}@keyframes hbXcut{0%{transform:scale(.3);opacity:1}30%{transform:scale(1.1);opacity:1}100%{transform:scale(1.25);opacity:0}}
-.hb-xcut::before,.hb-xcut::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:4px;margin-top:-2px;background:#fff;border-radius:2px;box-shadow:0 0 6px #ffd23f,0 0 12px #ff9a2b}.hb-xcut::before{transform:rotate(35deg)}.hb-xcut::after{transform:rotate(-35deg)}
-.hb-mc{position:absolute;right:calc(4% - 4px);bottom:1px;width:76px;height:13px;border-radius:50%;border:2px solid #b48bff;box-shadow:0 0 8px #7be0ff,inset 0 0 8px #b48bff;pointer-events:none;opacity:0;animation:hbMc 1.7s forwards}@keyframes hbMc{0%{opacity:0;transform:scaleX(.2)}15%{opacity:1;transform:scaleX(1)}85%{opacity:1}100%{opacity:0}}
-.hb-mc::after{content:"";position:absolute;inset:2px 10px;border-radius:50%;border:1.5px dashed #7be0ff}
-.hb-pillar{position:absolute;right:calc(4% + 14px);top:0;bottom:4px;width:40px;pointer-events:none;background:linear-gradient(transparent,rgba(180,139,255,.55) 60%,rgba(123,224,255,.8));opacity:0;animation:hbPil 1.5s .15s forwards}@keyframes hbPil{20%{opacity:.8}80%{opacity:.8}100%{opacity:0}}
-.hb-meteor{position:absolute;width:13px;height:13px;border-radius:50%;pointer-events:none;background:radial-gradient(#fff,#ffe27a 35%,#ff7a1f 70%);box-shadow:0 0 10px #ff7a2b,7px -7px 9px rgba(255,150,40,.7),14px -14px 11px rgba(255,120,40,.45);animation:hbMet .32s ease-in forwards}@keyframes hbMet{from{top:-22px;right:calc(4% - 30px + var(--o,0px))}to{top:15px;right:calc(4% + 25px + var(--o,0px))}}
+/* 꼬마 기사 필살기: 반가르기와 같은 칼날 — 흰 선 + 금빛 번짐. 용사에서 몬스터까지 한 줄로 긋고, 몬스터를 사선으로 한 번 벤다 */
+.hb-beam{position:absolute;top:50%;left:calc(3% + 50px);right:calc(4% + 34px);height:3px;margin-top:-1.5px;border-radius:2px;background:#fff;box-shadow:0 0 4px #fff,0 0 10px #ffd23f,0 0 18px #ff9a2b;pointer-events:none;animation:hbBeam .45s ease-out forwards}@keyframes hbBeam{0%{clip-path:inset(0 100% 0 0)}35%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 100%);opacity:.6}}
+.hb-slash{position:absolute;right:calc(4% - 2px);top:50%;width:72px;height:3px;margin-top:-1.5px;border-radius:2px;background:#fff;box-shadow:0 0 4px #fff,0 0 10px #ffd23f,0 0 18px #ff9a2b;transform:rotate(-28deg);pointer-events:none;z-index:3;animation:hbCut .5s ease-out forwards}
+.hb-slash.glow{height:14px;margin-top:-7px;border-radius:50%;background:rgba(255,210,63,.55);box-shadow:0 0 16px 4px rgba(255,170,40,.6);filter:blur(3px)}
+/* 칼날 끝을 뾰족하게: 선 자체는 가운데가 가장 두껍고 양 끝이 바늘처럼 가늘어지는 마름모. 번짐은 drop-shadow 로 모양을 따라간다 */
+.hb-beam,.hb-slash:not(.glow),.hb-cut:not(.glow){background:none!important;box-shadow:none!important;border-radius:0!important;height:14px!important;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #ffd23f) drop-shadow(0 0 9px #ff9a2b)}
+.hb-beam,.hb-slash:not(.glow){margin-top:-7px!important}.hb-cut:not(.glow){margin-bottom:-7px!important}
+.hb-beam::before,.hb-slash:not(.glow)::before,.hb-cut:not(.glow)::before{content:"";position:absolute;left:0;right:0;top:50%;height:5px;margin-top:-2.5px;background:#fff;clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%)}
+.hb-mc{position:absolute;z-index:0;left:calc(3% + 4px);top:calc(50% + 12px);width:60px;height:11px;border-radius:50%;border:1.5px solid #c9b4ff;pointer-events:none;opacity:0;animation:hbMc 1.5s forwards}@keyframes hbMc{0%{opacity:0;transform:scaleX(.2)}15%{opacity:1;transform:scaleX(1)}85%{opacity:1}100%{opacity:0}}
+.hb-mc::after{content:"";position:absolute;inset:2px 12px;border-radius:50%;border:1px solid #c9b4ff;opacity:.7}
+/* 거대 운석: 몬스터 발밑 그림자가 작게 생겨 천천히 넓어지고 짙어진 뒤, 운석이 그 위로 떨어진다 */
+.hb-shade{position:absolute;right:calc(4% - 22px);bottom:0;width:86px;height:16px;border-radius:50%;background:#000;pointer-events:none;opacity:.15;transform:scale(.08);animation:hbShade .9s cubic-bezier(.6,0,1,1) forwards}@keyframes hbShade{to{transform:scale(1);opacity:.6}}
+.hb-meteor{position:absolute;z-index:3;width:40px;height:40px;border-radius:50%;pointer-events:none;background:#e8742a;border:3px solid #ffd9a8;box-shadow:-16px -12px 0 -6px rgba(232,116,42,.5),-30px -22px 0 -11px rgba(232,116,42,.28);animation:hbMet .44s cubic-bezier(.55,0,1,.6) forwards}@keyframes hbMet{from{top:-26px;right:calc(4% + 170px);transform:scale(.6)}to{top:calc(50% - 20px);right:4%;transform:none}}
+.hb-boom.big{right:calc(4% - 24px);margin-top:-32px;width:92px;height:64px}
+.hb-dust{position:absolute;right:calc(4% - 40px);bottom:0;width:120px;height:18px;border-radius:50%;border:3px solid rgba(230,215,190,.8);pointer-events:none;animation:hbDust .7s ease-out forwards}@keyframes hbDust{from{transform:scale(.3);opacity:1}to{transform:scale(1.35);opacity:0}}
+.lane.hb-splitting{position:relative;overflow:visible;z-index:5}
+.hb-split{position:absolute;inset:0;z-index:21;overflow:hidden;border-radius:inherit;pointer-events:none}
+.hb-gap{position:absolute;inset:0;background:#ffc93c;box-shadow:inset 0 0 14px #fff6d0}
+.hb-half{position:absolute!important;inset:0;margin:0!important;box-shadow:none!important;animation:hbHalf .6s cubic-bezier(.2,.9,.3,1) forwards}
+.hb-half *{animation:none!important;transition:none!important}
+@keyframes hbHalf{0%{transform:none}15%,65%{transform:var(--d)}100%{transform:none}}
+.hb-cut{position:absolute;left:0;bottom:0;height:3px;margin-bottom:-1.5px;transform-origin:0 50%;border-radius:2px;background:#fff;box-shadow:0 0 4px #fff,0 0 10px #ffd23f,0 0 18px #ff9a2b;animation:hbCut .6s ease-out forwards}
+.hb-cut.glow{height:16px;margin-bottom:-8px;border-radius:50%;background:rgba(255,210,63,.55);box-shadow:0 0 16px 4px rgba(255,170,40,.6);filter:blur(3px)}
+.hb-spk{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 4px #ffd23f,0 0 8px #ff9a2b;opacity:0;animation:hbSpk .5s ease-out forwards}@keyframes hbSpk{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes hbCut{0%{clip-path:inset(0 100% 0 0)}18%{clip-path:inset(0 0 0 0);opacity:1}70%{opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
 .hb-boom{position:absolute;right:calc(4% + 10px);top:50%;margin-top:-20px;width:44px;height:40px;border-radius:50%;pointer-events:none;background:radial-gradient(#fff,#ffe27a 30%,#ff7a2b 55%,rgba(255,60,30,.4) 70%,transparent 74%);animation:hbBoom .4s ease-out forwards}@keyframes hbBoom{from{transform:scale(.2)}to{transform:scale(1.5);opacity:0}}
 /* 용사 모드 전투 줄 배경: 밝은 숲. 먼 숲 → 중간 나무 → 가까운 큰 나무 → 풀밭 네 겹. 겹마다 반복 폭이 달라(640·980·1500·263px) 같은 그림이 이어져 보이지 않고, --hbx 로 줄마다 시작 위치를 다르게 한다 */
 .ride-knight .lane .road,.ride-slime .lane .road{animation:none;background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22263%22%20height%3D%2244%22%20viewBox%3D%220%200%20263%2044%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M10%2044%20l2%20-6%20l2%206%20M60%2044%20l1.5%20-5%20l1.5%205%20M150%2044%20l2%20-7%20l2%207%20M200%2044%20l1.5%20-4%20l1.5%204%22%20stroke%3D%22%236fa85a%22%20stroke-width%3D%221.3%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E') calc(var(--hbx,0px) * 1.3) 0/263px 100% repeat-x,url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221500%22%20height%3D%2244%22%20viewBox%3D%220%200%201500%2044%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20x%3D%22177.7%22%20y%3D%223%22%20width%3D%224.6%22%20height%3D%2232.3%22%20fill%3D%22%234a3826%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%223%22%20r%3D%2219%22%20fill%3D%22%232f6a3e%22%2F%3E%3Ccircle%20cx%3D%22171.4%22%20cy%3D%228.7%22%20r%3D%2213.3%22%20fill%3D%22%232f6a3e%22%2F%3E%3Ccircle%20cx%3D%22189.5%22%20cy%3D%227.8%22%20r%3D%2212.3%22%20fill%3D%22%232f6a3e%22%2F%3E%3Crect%20x%3D%221037.5%22%20y%3D%221%22%20width%3D%225.0%22%20height%3D%2235.7%22%20fill%3D%22%234a3826%22%2F%3E%3Ccircle%20cx%3D%221040%22%20cy%3D%221%22%20r%3D%2221%22%20fill%3D%22%232f6a3e%22%2F%3E%3Ccircle%20cx%3D%221030.5%22%20cy%3D%227.3%22%20r%3D%2214.7%22%20fill%3D%22%232f6a3e%22%2F%3E%3Ccircle%20cx%3D%221050.5%22%20cy%3D%226.3%22%20r%3D%2213.7%22%20fill%3D%22%232f6a3e%22%2F%3E%3Ccircle%20cx%3D%22430%22%20cy%3D%2220%22%20r%3D%221.3%22%20fill%3D%22%23fff6b0%22%20opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22820%22%20cy%3D%2227%22%20r%3D%221.1%22%20fill%3D%22%23fff6b0%22%20opacity%3D%22.7%22%2F%3E%3Ccircle%20cx%3D%221320%22%20cy%3D%2216%22%20r%3D%221.2%22%20fill%3D%22%23fff6b0%22%20opacity%3D%22.75%22%2F%3E%3C%2Fsvg%3E') calc(var(--hbx,0px) * 1.1) 0/1500px 100% repeat-x,linear-gradient(180deg,transparent 74%,#5d9a4c 74%),url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22980%22%20height%3D%2244%22%20viewBox%3D%220%200%20980%2044%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20x%3D%2268.7%22%20y%3D%2215%22%20width%3D%222.6%22%20height%3D%2218.7%22%20fill%3D%22%235a4632%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2215%22%20r%3D%2211%22%20fill%3D%22%234f8a5c%22%2F%3E%3Ccircle%20cx%3D%2265.0%22%20cy%3D%2218.3%22%20r%3D%227.7%22%20fill%3D%22%234f8a5c%22%2F%3E%3Ccircle%20cx%3D%2275.5%22%20cy%3D%2217.8%22%20r%3D%227.2%22%20fill%3D%22%234f8a5c%22%2F%3E%3Crect%20x%3D%2295.0%22%20y%3D%2218%22%20width%3D%221.9%22%20height%3D%2213.6%22%20fill%3D%22%235a4632%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2218%22%20r%3D%228%22%20fill%3D%22%234f8a5c%22%2F%3E%3Ccircle%20cx%3D%2292.4%22%20cy%3D%2220.4%22%20r%3D%225.6%22%20fill%3D%22%234f8a5c%22%2F%3E%3Ccircle%20cx%3D%22100.0%22%20cy%3D%2220.0%22%20r%3D%225.2%22%20fill%3D%22%234f8a5c%22%2F%3E%3Crect%20x%3D%22328.6%22%20y%3D%2213%22%20width%3D%222.9%22%20height%3D%2220.4%22%20fill%3D%22%235a4632%22%2F%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%2213%22%20r%3D%2212%22%20fill%3D%22%234f8a5c%22%2F%3E%3Ccircle%20cx%3D%22324.6%22%20cy%3D%2216.6%22%20r%3D%228.4%22%20fill%3D%22%234f8a5c%22%2F%3E%3Ccircle%20cx%3D%22336.0%22%20cy%3D%2216.0%22%20r%3D%227.8%22%20fill%3D%22%234f8a5c%22%2F%3E%3Crect%20x%3D%22558.9%22%20y%3D%2217%22%20width%3D%222.2%22%20height%3D%2215.3%22%20fill%3D%22%235a4632%22%2F%3E%3Ccircle%20cx%3D%22560%22%20cy%3D%2217%22%20r%3D%229%22%20fill%3D%22%234f8a5c%22%2F%3E%3Ccircle%20cx%3D%22556.0%22%20cy%3D%2219.7%22%20r%3D%226.3%22%20fill%3D%22%234f8a5c%22%2F%3E%3Ccircle%20cx%3D%22564.5%22%20cy%3D%2219.3%22%20r%3D%225.9%22%20fill%3D%22%234f8a5c%22%2F%3E%3Crect%20x%3D%22758.4%22%20y%3D%2212%22%20width%3D%223.1%22%20height%3D%2222.1%22%20fill%3D%22%235a4632%22%2F%3E%3Ccircle%20cx%3D%22760%22%20cy%3D%2212%22%20r%3D%2213%22%20fill%3D%22%234f8a5c%22%2F%3E%3Ccircle%20cx%3D%22754.1%22%20cy%3D%2215.9%22%20r%3D%229.1%22%20fill%3D%22%234f8a5c%22%2F%3E%3Ccircle%20cx%3D%22766.5%22%20cy%3D%2215.3%22%20r%3D%228.5%22%20fill%3D%22%234f8a5c%22%2F%3E%3Crect%20x%3D%22788.9%22%20y%3D%2216%22%20width%3D%222.2%22%20height%3D%2215.3%22%20fill%3D%22%235a4632%22%2F%3E%3Ccircle%20cx%3D%22790%22%20cy%3D%2216%22%20r%3D%229%22%20fill%3D%22%234f8a5c%22%2F%3E%3Ccircle%20cx%3D%22786.0%22%20cy%3D%2218.7%22%20r%3D%226.3%22%20fill%3D%22%234f8a5c%22%2F%3E%3Ccircle%20cx%3D%22794.5%22%20cy%3D%2218.3%22%20r%3D%225.9%22%20fill%3D%22%234f8a5c%22%2F%3E%3C%2Fsvg%3E') calc(var(--hbx,0px) * .8) 0/980px 100% repeat-x,url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%2244%22%20viewBox%3D%220%200%20640%2044%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2022%20Q90%209%20190%2017%20Q300%2026%20380%2015%20Q480%205%20560%2016%20Q610%2021%20640%2022%20V44%20H0Z%22%20fill%3D%22%23a6ccbb%22%2F%3E%3Crect%20x%3D%2239.3%22%20y%3D%2217%22%20width%3D%221.4%22%20height%3D%2210.2%22%20fill%3D%22%237ea894%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2217%22%20r%3D%226%22%20fill%3D%22%238fbca6%22%2F%3E%3Ccircle%20cx%3D%2237.3%22%20cy%3D%2218.8%22%20r%3D%224.2%22%20fill%3D%22%238fbca6%22%2F%3E%3Ccircle%20cx%3D%2243.0%22%20cy%3D%2218.5%22%20r%3D%223.9%22%20fill%3D%22%238fbca6%22%2F%3E%3Crect%20x%3D%2257.5%22%20y%3D%2219%22%20width%3D%221.1%22%20height%3D%227.6%22%20fill%3D%22%237ea894%22%2F%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2219%22%20r%3D%224.5%22%20fill%3D%22%238fbca6%22%2F%3E%3Ccircle%20cx%3D%2256.0%22%20cy%3D%2220.4%22%20r%3D%223.1%22%20fill%3D%22%238fbca6%22%2F%3E%3Ccircle%20cx%3D%2260.3%22%20cy%3D%2220.1%22%20r%3D%222.9%22%20fill%3D%22%238fbca6%22%2F%3E%3Crect%20x%3D%22249.2%22%20y%3D%2218%22%20width%3D%221.7%22%20height%3D%2211.9%22%20fill%3D%22%237ea894%22%2F%3E%3Ccircle%20cx%3D%22250%22%20cy%3D%2218%22%20r%3D%227%22%20fill%3D%22%238fbca6%22%2F%3E%3Ccircle%20cx%3D%22246.8%22%20cy%3D%2220.1%22%20r%3D%224.9%22%20fill%3D%22%238fbca6%22%2F%3E%3Ccircle%20cx%3D%22253.5%22%20cy%3D%2219.8%22%20r%3D%224.5%22%20fill%3D%22%238fbca6%22%2F%3E%3Crect%20x%3D%22419.3%22%20y%3D%2213%22%20width%3D%221.4%22%20height%3D%2210.2%22%20fill%3D%22%237ea894%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%2213%22%20r%3D%226%22%20fill%3D%22%238fbca6%22%2F%3E%3Ccircle%20cx%3D%22417.3%22%20cy%3D%2214.8%22%20r%3D%224.2%22%20fill%3D%22%238fbca6%22%2F%3E%3Ccircle%20cx%3D%22423.0%22%20cy%3D%2214.5%22%20r%3D%223.9%22%20fill%3D%22%238fbca6%22%2F%3E%3Crect%20x%3D%22437.5%22%20y%3D%2215%22%20width%3D%221.1%22%20height%3D%227.6%22%20fill%3D%22%237ea894%22%2F%3E%3Ccircle%20cx%3D%22438%22%20cy%3D%2215%22%20r%3D%224.5%22%20fill%3D%22%238fbca6%22%2F%3E%3Ccircle%20cx%3D%22436.0%22%20cy%3D%2216.4%22%20r%3D%223.1%22%20fill%3D%22%238fbca6%22%2F%3E%3Ccircle%20cx%3D%22440.3%22%20cy%3D%2216.1%22%20r%3D%222.9%22%20fill%3D%22%238fbca6%22%2F%3E%3Crect%20x%3D%22589.3%22%20y%3D%2217%22%20width%3D%221.4%22%20height%3D%2210.2%22%20fill%3D%22%237ea894%22%2F%3E%3Ccircle%20cx%3D%22590%22%20cy%3D%2217%22%20r%3D%226%22%20fill%3D%22%238fbca6%22%2F%3E%3Ccircle%20cx%3D%22587.3%22%20cy%3D%2218.8%22%20r%3D%224.2%22%20fill%3D%22%238fbca6%22%2F%3E%3Ccircle%20cx%3D%22593.0%22%20cy%3D%2218.5%22%20r%3D%223.9%22%20fill%3D%22%238fbca6%22%2F%3E%3C%2Fsvg%3E') calc(var(--hbx,0px) * .5) 0/640px 100% repeat-x,linear-gradient(180deg,#bfe0dc,#cfe8d8)}
@@ -979,7 +997,7 @@ const DEMO_DESC = {
   crash: "#106 이 main 과 충돌한 순간(같은 파일이 main 에 먼저 들어감). 폭발 뒤 빨간 부서진 차로 남고, 오른쪽 칸에 「실패」가 나오고, 고르면 아래 상자에 충돌이 실패 이유로 나옵니다. main 을 받아 충돌을 풀어야 머지됩니다.",
   doomed: "#102 가 main 과 충돌했지만 CI 는 아직 도는 상황. 차는 계속 달리지만 결승선 앞에 바리케이드가 서고, 오른쪽 칸에 「충돌 · 실패 예상」이 나옵니다. main 을 받아 충돌을 풀어야 머지됩니다.",
   pass: "#102 가 통과한 순간. 결승선 부근에 폭죽이 터지고 줄이 초록으로 빛납니다.",
-  merge: "#105 가 머지된 순간. 경주로 전체에 폭죽과 머지 완료 알림이 나옵니다.",
+  merge: "#105·#106 이 머지된 순간. 경주로 전체에 폭죽과 머지 완료 알림이 나옵니다. #106 처럼 CI 가 끝나자마자 바로 머지돼 통과 상태를 못 본 PR 은 통과 장면을 한 번 보인 뒤 사라집니다.",
   beaten: "#101 검증 중에 같은 파일(src/RenderService.ts)을 고친 #99 가 먼저 머지된 상황. #99 는 보라색 빗금 줄에 「이미 머지됨」으로, 테두리는 빨강입니다.",
   overdue: "#101 이 지난 기록보다 오래 돌고 있는 상황. 오른쪽 칸에 지난 시각 대신 예상 초과 +N분이 나옵니다.",
   order: "「내 PR」 정렬을 「머지 순서 추천」으로 바꾼 화면(예시에서는 #101·#102·#103·#105 가 내 PR). 겹침 없이 통과한 #105 가 맨 앞이고, 같은 파일을 고치는 #101·#102 는 한 묶음으로 모여 통과한 #102 가 먼저입니다. 같은 파일이 없는 #103 은 CI 진행 중 묶음에 있습니다. 초안(#107)도 CI 시작 전 순서에 들어갑니다.",
@@ -990,14 +1008,15 @@ for (const b of document.querySelectorAll("#demobar [data-demo]")) b.querySelect
 function demoAct(kind) {
   document.body.classList.toggle("help-log", kind === "changelog");
   if (kind === "changelog") { markDemoOn(kind); scrollTo(0, 0); return; }
-  PREV = null; FX.clear(); CELEB.clear(); SELECTED = null; DATA = demoData(); render(); // 기준 상태를 먼저 기억시킨다
+  HB_BUSY = 0; clearTimeout(render.later); // 앞 예시의 필살기 연출을 끊는다
+  PREV = null; FX.clear(); CELEB.clear(); GHOST.clear(); SELECTED = null; DATA = demoData(); render(); // 기준 상태를 먼저 기억시킨다
   const now = new Date().toISOString(), find = (n) => DATA.open.find((p) => p.number === n);
   if (kind === "select") SELECTED = 101;
   if (kind === "fail") { const p = find(103); p.verify = { ...p.verify, status: "COMPLETED", conclusion: "FAILURE", completedAt: now }; }
   if (kind === "crash") { const p = find(106); p.conflicting = true; p.verify = { ...p.verify, status: "COMPLETED", conclusion: "FAILURE", completedAt: now }; }
   if (kind === "doomed") { SELECTED = 102; find(102).conflicting = true; }
   if (kind === "pass") { const p = find(102); p.verify = { ...p.verify, status: "COMPLETED", conclusion: "SUCCESS", completedAt: now }; }
-  if (kind === "merge") { const p = find(105); DATA.open = DATA.open.filter((x) => x !== p); DATA.merged.unshift({ ...p, mergedAt: now }); }
+  if (kind === "merge") for (const n of [105, 106]) { const p = find(n); DATA.open = DATA.open.filter((x) => x !== p); DATA.merged.unshift({ ...p, mergedAt: now, verify: { ...p.verify, status: "COMPLETED", conclusion: "SUCCESS", completedAt: now } }); }
   if (kind === "beaten") { SELECTED = 101; DATA.merged.unshift({ number: 99, title: "예시: 렌더 서비스 정리", url: "https://github.com/", mergedAt: new Date(Date.now() - 5 * 60000).toISOString(), author: "한개발", files: ["src/RenderService.ts"], verify: null }); }
   if (kind === "overdue") { SELECTED = 101; find(101).verify.startedAt = new Date(Date.now() - 48 * 60000).toISOString(); }
   if (kind === "order") { MINE_SORT = "order"; $("mineSort").value = "order"; for (const n of [102, 103, 105]) find(n).author = "나"; const p = find(102); p.verify = { ...p.verify, status: "COMPLETED", conclusion: "SUCCESS", completedAt: now }; }
@@ -1006,6 +1025,7 @@ function demoAct(kind) {
   if (kind === "order") $("mine").scrollIntoView({ block: "center" });
 }
 let PREV = null; const FX = new Map(); // 직전 갱신의 차 상태, 진행 중인 효과(번호 → {type, until})
+let PREV_P = new Map(); const GHOST = new Map(); // 직전 갱신의 열린 PR, 바로 머지돼 잠깐 다시 띄우는 레인(번호 → {p, until})
 let SELECTED = (() => { const m = /^#pr-(\d+)$/.exec(location.hash); return m ? Number(m[1]) : null; })();
 
 const CHECKS = `statusCheckRollup{ contexts(first:40){ nodes{ __typename ... on CheckRun{ name title summary status conclusion startedAt completedAt detailsUrl checkSuite{ workflowRun{ workflow{ name } } } } } } }`;
@@ -1601,8 +1621,9 @@ document.addEventListener('animationiteration', (e) => {
 });
 const hbLab = (mi, i, left, to) => `<div class="hb-lab" title="${i + 1}/${HB_STEPS.length} 단계 · ${HB_STEPS[i][1]} · 체력 ${hbHp(i)}"><span>${HB_NAMES[mi]}</span><i><b style="width:${(left * 100).toFixed(1)}%"${to != null && to < left ? ` data-l="${left}" data-to="${to}"` : ""}></b></i></div>`;
 // 꼬마 기사의 금빛 초승달 검기: 본체 + 잔상 두 개 + 맞는 자리의 X 자 불꽃
-const HB_CRES = '<svg viewBox="0 0 40 60"><path d="M8 2 Q46 30 8 58 Q30 30 8 2Z" fill="#ffc43d"/><path d="M14 10 Q40 30 14 50 Q30 30 14 10Z" fill="#fff"/></svg>';
-const HB_WAVE = ['', ' g1', ' g2'].map((g) => `<i class="hb-arc${g}">${HB_CRES}</i>`).join('') + '<i class="hb-xs"></i>';
+// 평타 검기: 양 끝이 바늘처럼 뾰족한 가는 초승달 하나(겹쳐 그리던 잔상 두 개는 발톱 자국처럼 보여 뺐다)
+const HB_CRES = '<svg viewBox="0 0 40 60"><path d="M5 0 Q46 30 5 60 Q30 30 5 0Z" fill="#ffc43d"/><path d="M9 7 Q39 30 9 53 Q29 30 9 7Z" fill="#fff"/></svg>';
+const HB_WAVE = `<i class="hb-arc">${HB_CRES}</i><i class="hb-xs"></i>`;
 const BANG = '<i class="stale-bang" title="먼저 머지된 PR 이 있어 낡은 코드를 검사 중">!</i>';
 const hbHero = (cls, color, bang) => `<div class="hb-ch hb-hero ${cls}" style="color:${color}">${rideMarkup(false)}${bang ? BANG : ''}</div>`;
 // 레인 도로 안 전투 장면. pend 면 처치·필살기·쓰러짐 연출을 돌릴 시작 장면을 낸다(연출은 hbPlay 가 돌린다)
@@ -1639,6 +1660,10 @@ function hbFx(road, cl, ms, st) { const e = document.createElement('i'); e.class
 const hbCls = (el, c, ms) => { if (!el) return; el.classList.add(c); setTimeout(() => el.classList.remove(c), ms); };
 const hbPop = (road, txt) => { hbFx(road, 'hb-pop big', 900).textContent = txt; };
 function hbStars(road, n, x) { for (let k = 0; k < n; k++) hbFx(road, 'hb-star', 600, `right:${x}%;--dx:${(Math.random() - .5) * 110}px;--dy:${-6 - Math.random() * 14}px`).textContent = k % 2 ? '★' : '✦'; }
+// 칼날이 닿은 자리(몬스터)에서 금빛 불꽃이 튄다 — 반가르기 불꽃과 같은 모양
+function hbSparks(road) {
+  for (let i = 0; i < 10; i++) { const a = Math.random() * Math.PI * 2, v = 10 + Math.random() * 20; hbFx(road, 'hb-spk', 500, `right:calc(4% + 32px);top:50%;--dx:${(Math.cos(a) * v).toFixed(1)}px;--dy:${(Math.sin(a) * v * .6).toFixed(1)}px`); }
+}
 function hbFinish(road) {
   road.querySelector('.hb-mon')?.classList.add('die'); const b = road.querySelector('.hb-lab b'); if (b) b.style.width = '0';
   hbStars(road, 12, 6); hbPop(road, '-9999'); hbCls(road.closest('.lane'), 'hb-shk', 350); road.querySelector('.hb-flash')?.classList.add('go');
@@ -1651,17 +1676,42 @@ function hbUltimate(road, end) {
     hero.classList.add('gold');
     for (let i = 0; i < 14; i++) hbAt(road, i * 45, () => hbFx(road, 'hb-rise', 700, `left:calc(3% + ${18 + Math.random() * 34}px);background:#ffd23f;box-shadow:0 0 5px #ffd23f`));
     hbAt(road, 650, () => { hero.classList.add('leap'); sp.classList.add('go'); });
-    hbAt(road, 900, () => { hero.classList.remove('leap'); hbCls(hero, 'fmv', 300); hbFx(road, 'hb-trail', 500); hbFx(road, 'hb-wave', 260); });
-    hbAt(road, 1160, () => { hbFx(road, 'hb-xcut', 500); hbFx(road, 'hb-ring', 550); hbAt(road, 120, () => hbFx(road, 'hb-ring', 550, '--rc:#ff9a2b')); hbFinish(road); });
+    hbAt(road, 900, () => { hero.classList.remove('leap'); hbCls(hero, 'fmv', 300); hbFx(road, 'hb-beam', 450); });
+    hbAt(road, 1160, () => { hbFx(road, 'hb-slash glow', 500); hbFx(road, 'hb-slash', 500); hbSparks(road); hbFinish(road); });
   } else {
     hero.classList.add('cyan');
     for (let i = 0; i < 10; i++) hbAt(road, i * 60, () => hbFx(road, 'hb-rise', 700, `left:calc(3% + ${30 + Math.random() * 30}px);background:#7be0ff;box-shadow:0 0 5px #b48bff`));
-    hbAt(road, 250, () => { hbFx(road, 'hb-mc', 1700); sp.classList.add('go'); });
-    hbAt(road, 500, () => hbFx(road, 'hb-pillar', 1650));
-    [[750, 0], [930, -14], [1110, 10]].forEach(([ms, o], i) => hbAt(road, ms, () => { hbFx(road, 'hb-meteor', 320, `--o:${o}px`); hbAt(road, 300, () => { hbFx(road, 'hb-boom', 400); hbCls(road.querySelector('.hb-mon'), 'hurt', 140); hbCls(road.closest('.lane'), 'hb-shk', 350); hbPop(road, '-' + (1200 + i * 900)); }); }));
-    hbAt(road, 1460, () => { hbFx(road, 'hb-ring', 550, '--rc:#b48bff'); hbAt(road, 110, () => hbFx(road, 'hb-ring', 550, '--rc:#7be0ff')); hbFinish(road); });
+    // 시전자 발밑에 마법진 → 몬스터 발밑에 거대한 그림자가 천천히 커지며 짙어진다 → 거대 운석이 떨어져 쾅(한 번에 끝낸다)
+    hbAt(road, 250, () => { hbFx(road, 'hb-mc', 1500); sp.classList.add('go'); });
+    hbAt(road, 300, () => hbFx(road, 'hb-shade', 900));
+    hbAt(road, 780, () => { hbFx(road, 'hb-meteor', 440); hbAt(road, 420, () => { hbFx(road, 'hb-boom big', 500); hbFx(road, 'hb-dust', 700); hbFinish(road); }); });
   }
-  hbAt(road, 2300, () => { road.innerHTML = end; hbStars(road, 6, 30); });
+  hbAt(road, 2300, () => { road.innerHTML = end; road.querySelector('.hb-clr')?.classList.add('in'); hbStars(road, 6, 30); });
+}
+// 꼬마 기사 반가르기: 통과한 그 레인만. 금빛 칼날이 레인을 왼쪽 아래→오른쪽 위로 긋고, 레인이 그 선을 따라 위아래로 갈라졌다 붙는다
+const HB_SPLIT_MS = 650;
+function hbSplit(lane) {
+  if (!lane || document.hidden) return;
+  const W = lane.clientWidth, H = lane.clientHeight, len = Math.hypot(W, H), ux = W / len, uy = H / len;
+  const deg = (Math.atan2(H, W) * 180 / Math.PI).toFixed(2);
+  const box = document.createElement('div'); box.className = 'hb-split';
+  box.innerHTML = '<i class="hb-gap"></i>';
+  [['polygon(0 0,100% 0,0 100%)', -1], ['polygon(100% 0,100% 100%,0 100%)', 1]].forEach(([clip, s]) => {
+    const k = lane.cloneNode(true);
+    k.querySelector('.hb-split')?.remove(); k.classList.add('hb-half'); k.removeAttribute('tabindex');
+    // 선과 수직으로 벌어지며(위 조각은 위로, 아래 조각은 아래로) 선 방향으로 조금 미끄러진다
+    k.style.cssText = `clip-path:${clip};--d:translate(${(s * (ux * 14 + uy * 5)).toFixed(1)}px,${(s * (-uy * 14 + ux * 5)).toFixed(1)}px)`;
+    box.appendChild(k);
+  });
+  const rot = `width:${len.toFixed(0)}px;transform:rotate(-${deg}deg)`;
+  box.insertAdjacentHTML('beforeend', `<i class="hb-cut glow" style="${rot}"></i><i class="hb-cut" style="${rot}"></i>`);
+  // 선을 따라 금빛 불꽃이 튄다
+  for (let i = 0; i < 12; i++) {
+    const t = Math.random(), s = Math.random() < .5 ? -1 : 1, v = 10 + Math.random() * 22;
+    box.insertAdjacentHTML('beforeend', `<i class="hb-spk" style="left:${(t * W).toFixed(0)}px;top:${(H * (1 - t)).toFixed(0)}px;--dx:${(s * uy * v + ux * 8).toFixed(1)}px;--dy:${(s * ux * v).toFixed(1)}px;animation-delay:${(t * .1).toFixed(3)}s"></i>`);
+  }
+  lane.classList.add('hb-splitting'); lane.appendChild(box);
+  setTimeout(() => { box.remove(); lane.classList.remove('hb-splitting'); }, HB_SPLIT_MS);
 }
 // 맞은 자리(용사)의 폭발 색: 붉은색
 const HB_HURT_BOOM = 'right:auto;left:calc(3% + 10px);background:radial-gradient(#fff,#ffb0b0 30%,#d4142e 55%,rgba(120,0,40,.4) 70%,transparent 74%)';
@@ -1685,7 +1735,9 @@ function hbLose(road, end) {
   hit();
 }
 // 상태가 막 바뀐 레인에서 한 번만: run→wait 는 필살기, run→fail·crash 는 쓰러짐. 움직임 줄이기를 켜면 끝난 장면만 보인다
-const hbPend = (p, s, fx) => !!fx && !fx.hb && !document.body.classList.contains('calm') && ((fx.type === 'pass' && s === 'wait') || (fx.type === 'boom' && (s === 'fail' || s === 'crash')));
+let HB_BUSY = 0; // 필살기 연출이 끝나는 시각. 그 전에는 render 가 레인을 다시 만들지 않는다
+// 탭이 가려져 있으면 연출을 쓰지 않고 남겨 둔다(가려진 탭에서는 requestAnimationFrame 이 돌지 않는다)
+const hbPend = (p, s, fx) => !!fx && !fx.hb && !fx.hold && !document.hidden && !document.body.classList.contains('calm') && ((fx.type === 'pass' && s === 'wait') || (fx.type === 'boom' && (s === 'fail' || s === 'crash')));
 const RIDE_KEY = 'prci.ride';
 const IMG_KEY = 'prci.rideImg';
 const IMG_OK = /^data:image\/(png|gif|webp|jpeg|svg\+xml);base64,[A-Za-z0-9+/=]+$/;
@@ -1881,6 +1933,9 @@ function checkAlerts(prs) {
 
 function render() {
   if (!DATA) return;
+  // 필살기 연출 도중에는 레인을 다시 만들지 않는다(다시 만들면 연출이 중간에 잘린다). 끝난 뒤 한 번 렌더링한다
+  const busy = HB_BUSY - Date.now();
+  if (busy > 0) { clearTimeout(render.later); render.later = setTimeout(render, busy + 30); return; }
   const now = Date.now(), med = medianMs(DATA);
   const prs = DATA.open.map((p) => ({ ...p, mine: p.author === DATA.viewer }));
   prs.forEach((p) => { p.r = race(p, med, now); });
@@ -1888,19 +1943,32 @@ function render() {
   // 직전 갱신과 상태를 비교해 바뀐 순간에만 효과를 건다 (처음 열 때는 없음)
   if (DATA.fetchedAt !== render.seenAt) {
     const cur = new Map(prs.map((p) => [p.number, p.r.state]));
+    // 탭이 가려진 동안 바뀐 상태는 효과를 붙잡아 두었다가(hold), 탭을 다시 볼 때 그때부터 시간을 센다
+    const fxSet = (n, type, ms) => FX.set(n, { type, ms, until: now + ms, hold: document.hidden });
     if (PREV) for (const [n, st] of cur) {
       const was = PREV.get(n);
-      if (was === "run" && (st === "fail" || st === "crash")) FX.set(n, { type: "boom", until: now + 8000 });
-      else if (was && was !== "crash" && st === "crash") FX.set(n, { type: "boom", until: now + 8000 });
-      else if (was === "run" && st === "wait") FX.set(n, { type: "pass", until: now + 6000 });
+      if (was === "run" && (st === "fail" || st === "crash")) fxSet(n, "boom", 8000);
+      else if (was && was !== "crash" && st === "crash") fxSet(n, "boom", 8000);
+      else if (was === "run" && st === "wait") fxSet(n, "pass", 6000);
     }
     if (PREV) for (const [n, was] of PREV) {
-      if (!cur.has(n) && (was === "wait" || was === "run") && DATA.merged.some((m) => m.number === n)) CELEB.set(n, now + 7000);
+      if (!cur.has(n) && (was === "wait" || was === "run") && DATA.merged.some((m) => m.number === n)) {
+        CELEB.set(n, document.hidden ? Infinity : now + 7000);
+        // CI 가 끝나자마자 바로 머지돼 「통과」 상태를 한 번도 못 본 PR: 통과한 레인으로 8초 동안 다시 띄워 통과 연출을 보인다
+        const old = PREV_P.get(n);
+        if (was === "run" && old) { GHOST.set(n, { p: old, ms: 8000, until: now + 8000, hold: document.hidden }); fxSet(n, "pass", 6000); setTimeout(render, 8100); }
+      }
     }
-    PREV = cur; render.seenAt = DATA.fetchedAt;
+    PREV = cur; PREV_P = new Map(DATA.open.map((p) => [p.number, p])); render.seenAt = DATA.fetchedAt;
     checkAlerts(prs);
   }
-  for (const [n, fx] of FX) if (fx.until < now) FX.delete(n);
+  if (!document.hidden) {
+    for (const fx of FX.values()) if (fx.hold) { fx.hold = false; fx.until = now + (fx.ms || 6000); }
+    for (const [n, u] of CELEB) if (u === Infinity) CELEB.set(n, now + 7000);
+    for (const g of GHOST.values()) if (g.hold) { g.hold = false; g.until = now + g.ms; }
+  }
+  for (const [n, g] of GHOST) if ((!g.hold && g.until < now) || prs.some((p) => p.number === n)) GHOST.delete(n);
+  for (const [n, fx] of FX) if (!fx.hold && fx.until < now) FX.delete(n);
   for (const [n, u] of CELEB) if (u < now) CELEB.delete(n);
   $('updated').textContent = `${DATA.viewer} · ${hhmm(DATA.fetchedAt)} 갱신`;
 
@@ -1913,6 +1981,7 @@ function render() {
   const rivalOf = new Map(selRivals.map((x) => [x.who.number, x]));
   // 고르면 그 PR 과 라이벌만, 안 고르면 최근 움직인 전체
   const field = sel ? prs.filter((p) => p === sel || rivalOf.has(p.number)) : prs.filter(recent);
+  if (!sel) for (const g of GHOST.values()) field.push({ ...g.p, mine: g.p.author === DATA.viewer, ghost: true, r: { state: 'wait', prog: 1, label: '통과', end: now } });
   // 먼저 머지된 라이벌은 결승선에 도착한 차로 올린다
   for (const x of selRivals.filter((x) => x.merged)) {
     field.push({ ...x.who, r: { state: 'done', prog: 1, label: `${hhmm(t(x.who.mergedAt))} 머지됨` } });
@@ -1942,13 +2011,13 @@ function render() {
     const rv = rivalOf.get(p.number);
     const fx = FX.get(p.number);
     const carLeft = p.r.state === 'wait' ? 'calc(100% + var(--fin) - 10px)' : p.r.state === 'crash' ? 'calc(var(--p) + 30px)' : pos;
-    const play =(p.r.state === 'wait' || p.r.state === 'crash') && fxFirst(p.r.state, p.number);
+    const play = !document.hidden &&(p.r.state === 'wait' || p.r.state === 'crash') && fxFirst(p.r.state, p.number);
     const stale = p.stale;
     const cls = ['lane', 'ls-' + p.r.state, play ? 'play' : '', stale ? 'stale' : '', p.r.doomed ? 'doom' : '', fx ? 'fx-' + fx.type : '', p === sel ? 'sel' : '', rv ? 'rival' : '', rv?.level === 'red' || p.r.state === 'crash' ? 'crashy' : ''].join(' ');
     const s = p.r.state;
     const byTxt = p.r.by ? `충돌 · #${esc(p.r.by.number)}` : '충돌';
     const fin = p.r.doomed ? `<small>${byTxt}</small><b class="st-doom">실패 예상</b>` : s === 'run' ? (p.r.overdue ? `<small>예상 초과</small><b>+${mins(now - p.r.start - p.r.med)}분</b>` : `<small>${p.r.prog === 0 ? '대기 · ' : ''}완료 예상</small><b>${hhmm(p.r.eta)}</b>`)
-      : s === 'wait' ? '<small>통과</small><b>머지 대기</b>'
+      : s === 'wait' ? `<small>통과</small><b>${p.ghost ? '✓ 머지됨' : '머지 대기'}</b>`
       : s === 'done' ? '<b class="st-done">✓ 머지됨</b>'
       : s === 'fail' ? `<small>${esc(p.r.why || '')}</small><b class="st-fail">${esc(p.r.label)}</b>`
       : s === 'crash' ? `<small>${byTxt}</small><b class="st-crash">실패</b>`
@@ -1960,18 +2029,31 @@ function render() {
       <div class="road${s === 'run' ? ' rd-run' : ''}" style="--p:${s === 'crash' ? 'min(' + pos + ', calc(100% - 84px))' : pos}${hero ? `;--hbx:-${(Number(p.number) * 389) % 1500}px` : ''}">${hero ? heroRoad(p, s, rideColor(p), hbPend(p, s, fx)) : laneFx(p, s, play, pos) + `<div class="car ${p.r.state}${p.r.prog > .5 ? ' lab-l' : ''}" style="left:${carLeft}">${s === 'run' && p.r.prog > 0 ? `<span class="label">${esc(p.r.label)}</span>` : ''}${carish(s) ? (s === 'run' || s === 'wait' ? TL + (s === 'run' ? EXH : '') : '') : (s === 'run' ? DUSTI : '')}${carSvg(p)}</div>`}${p.r.doomed ? '<span class="barrier" title="main 과 충돌 — 이대로면 머지되지 않음"><svg><use href="#barrier"/></svg></span>' : ''}${s === 'done' ? `<span class="donetxt">✓ ${hhmm(t(p.mergedAt))}에 이미 머지됨</span>` : ''}${fx?.type === 'pass' && !hero ? fireworks([[78, 30], [90, 65], [66, 70]], 22) : ''}</div>
       <div class="finish" title="${esc(stale ? stale.why : whyLong(p))}">${finAll}</div></div>`;
   }).join('') : '<div class="nowrace">지금 실행 중인 CI 가 없습니다.</div>';
-  for (const [n, fx] of FX) {
-    if (fx.type !== "boom" || fx.played) continue;
+  if (!document.hidden) for (const [n, fx] of FX) {
+    if (fx.type !== "boom" || fx.played || fx.hold) continue;
     const car = $("track").querySelector("[data-pr=\"" + n + "\"] .car");
     if (car) requestAnimationFrame(() => { if (!fx.played && boomAt(car)) fx.played = true; });
   }
   // 용사 탈것: 상태가 막 바뀐 레인에서 한 번만 필살기(통과)·쓰러짐(실패·충돌)을 돌리고, 끝나면 남는 장면으로 바꾼다
-  if (hero) for (const p of field) {
-    const fx = FX.get(p.number);
-    if (!hbPend(p, p.r.state, fx)) continue;
-    fx.hb = true;
-    const road = $('track').querySelector(`[data-pr="${p.number}"] .road`), end = heroRoad(p, p.r.state, rideColor(p), false);
-    if (road) requestAnimationFrame(() => (fx.type === 'pass' ? hbUltimate : hbLose)(road, end));
+  // 통과는 그 레인 안 필살기만 돈다
+  if (hero) {
+    for (const p of field) {
+      const fx = FX.get(p.number);
+      if (!hbPend(p, p.r.state, fx)) continue;
+      fx.hb = true;
+      const road = $('track').querySelector(`[data-pr="${p.number}"] .road`), end = heroRoad(p, p.r.state, rideColor(p), false);
+      if (!road) continue;
+      if (fx.type === 'pass') {
+        // 꼬마 기사는 먼저 경주로 상자를 사선으로 한 번 갈랐다 붙이고(0.6초), 그 뒤 레인 필살기. 다른 용사는 레인 필살기만
+        const lead = RIDE === 'knight' ? HB_SPLIT_MS : 0;
+        if (lead) requestAnimationFrame(() => hbSplit(road.closest('.lane')));
+        HB_BUSY = Math.max(HB_BUSY, now + lead + 2500);
+        setTimeout(() => { if (road.isConnected) hbUltimate(road, end); }, lead);
+      } else {
+        HB_BUSY = Math.max(HB_BUSY, now + 1900);
+        requestAnimationFrame(() => hbLose(road, end));
+      }
+    }
   }
   // 방금 머지된 PR: 경주로 전체에 폭죽 + 알림
   if (CELEB.size) $("track").insertAdjacentHTML("beforeend", fireworks([[20, 25], [50, 15], [80, 30], [35, 70], [65, 75]], 46));
@@ -2062,6 +2144,12 @@ function mergePlan(all) {
 // ── 버전별 변경 내역 · 새 버전 알림 ──
 // 새 버전을 낼 때는 이 배열 맨 앞에 항목을 더한다. 화면의 버전 글자와 새 버전 알림이 맨 앞 항목을 따른다.
 const CHANGELOG = [
+  { v: '0.0.11', date: '2026-12-11', items: [
+    ['다른 탭에 있어도 연출 보존', '다른 탭을 보는 동안 통과·실패·머지가 일어나면 연출을 아껴 두었다가, 이 탭으로 돌아왔을 때 보여 줍니다. 전에는 돌아와도 끝난 장면(CLEAR)만 보였습니다.'],
+    ['바로 머지된 PR 도 통과 장면', 'CI 가 끝나자마자 바로 머지돼 「통과」 상태를 거치지 않은 PR 도 레인을 8초 동안 다시 띄워 통과 장면을 보인 뒤 사라집니다.'],
+    ['연출이 중간에 끊기지 않음', '필살기가 도는 동안에는 20초 주기 화면 갱신을 미뤄, 연출이 중간에 잘려 CLEAR 로 바뀌던 일을 막았습니다. CLEAR 글자는 어두운 배경을 깔아 숲 배경에서도 잘 보이게 했습니다.'],
+    ['용사 필살기 다듬기', '꼬마 기사는 통과한 그 레인을 금빛 칼날로 사선으로 갈랐다 붙인 뒤 필살기를 씁니다. 칼날 끝을 뾰족하게 하고 평타 검기·맞는 자리도 같은 모양으로 맞췄습니다. 마법사 슬라임은 발밑 마법진 → 몬스터 발밑 그림자가 커짐 → 거대 운석이 떨어져 한 번에 끝냅니다.'],
+  ] },
   { v: '0.0.10', date: '2026-12-10', items: [
     ['먼저 머지됨 미리 알림', '내 PR 의 CI 가 도는 동안 같은 파일로 다른 PR 이 먼저 머지되면, 충돌이 없어도 CI 가 끝나기 전에 알림이 뜹니다. 해당 레인은 이름 칸과 완료 칸 배경이 붉은색으로 바뀌고 「⚠ 먼저 머지됨」 표시가 붙으며, 모든 탈것이 주황색으로 바뀌며 머리 위에 「!」 가 깜빡입니다.'],
     ['머지 순서에 초안 포함', '초안 PR 도 머지 순서 추천에 들어가 CI 를 돌릴 순서를 알 수 있습니다. 순서에서 빠지는 것은 충돌·CI 실패 PR 뿐입니다.'],
@@ -2185,7 +2273,7 @@ function openHelp() {
 function closeHelp() {
   if (!DEMO) return;
   DEMO = false; $("demobar").hidden = true; $("helpBtn").innerHTML = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M6.25 6.25a1.75 1.75 0 1 1 2.45 1.6c-.45.2-.7.6-.7 1.1v.3M8 11.25h.01"/></svg>'; $("helpBtn").setAttribute("aria-label", "도움말"); $("helpBtn").title = "도움말 · 상황별 예시"; document.body.classList.remove("helpmode", "help-log");
-  PREV = null; FX.clear(); CELEB.clear(); DATA = SAVED?.data || null; SELECTED = SAVED?.sel ?? null; SAVED = null; $("updated").textContent = "";
+  PREV = null; FX.clear(); CELEB.clear(); GHOST.clear(); DATA = SAVED?.data || null; SELECTED = SAVED?.sel ?? null; SAVED = null; $("updated").textContent = "";
   if (TOKEN) { if (DATA) render(); start(); } else showApp(false);
 }
 function logout() {
